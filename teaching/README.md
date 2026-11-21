@@ -1,29 +1,29 @@
-# Battleship Lab: a 20-hour beginner Python course
+# Battleship Lab
 
-For a small class of 3–5 students, around age 15. Ten lessons, two hours each. This is the English edition on the `English` branch. Week 1 builds the scene and board; Week 2 completes the rules, computer opponent and multiplayer game.
+An English Python course for a small K–12 group, designed for ten two-hour lessons. Each lesson opens with the result students will build. They predict what a small change will do, edit a few lines and check it on the board or in the terminal.
 
 ## Course materials
 
-| Lesson | One core concept | Game application | Materials |
+| Day | Main idea | Reference result | Classroom materials |
 |---|---|---|---|
-| 1 | **Data and operations** | Display and transform a ship | [Lesson](days/day01/README.md), [slides](slides/day01.html), [teacher guide](slides/day01_teacher.md) |
-| 2 | **Data structures** | Organize and control two ship records | [Lesson](days/day02/README.md), [slides](slides/day02.html), [teacher guide](slides/day02_teacher.md) |
-| 3 | **Loops** | Draw the board | [Lesson](days/day03/README.md), [slides](slides/day03.html), [teacher guide](slides/day03_teacher.md) |
-| 4 | **Functions** | Validate fleet placement | [Lesson](days/day04/README.md), [slides](slides/day04.html), [teacher guide](slides/day04_teacher.md) |
-| 5 | **Conditional branching** | Choose shot feedback | [Lesson](days/day05/README.md), [slides](slides/day05.html), [teacher guide](slides/day05_teacher.md) |
-| 6 | **State machines** | Finish a practice game | [Lesson](days/day06/README.md), [slides](slides/day06.html), [teacher guide](slides/day06_teacher.md) |
-| 7 | **Algorithms** | Select an untried computer target | [Lesson](days/day07/README.md), [slides](slides/day07.html), [teacher guide](slides/day07_teacher.md) |
-| 8 | **Serialization** | Exchange JSON messages | [Lesson](days/day08/README.md), [slides](slides/day08.html), [teacher guide](slides/day08_teacher.md) |
-| 9 | **Interfaces** | Play through a shared interface | [Lesson](days/day09/README.md), [slides](slides/day09.html), [teacher guide](slides/day09_teacher.md) |
-| 10 | **Testing** | Verify statistics and demonstrate | [Lesson](days/day10/README.md), [slides](slides/day10.html), [teacher guide](slides/day10_teacher.md) |
+| 1 | Data and operations | Draw, rotate and scale a ship | [Tasks](days/day01/increments/README.md) · [Slides](slides/day01.html) · [Teacher guide](slides/day01_teacher.md) |
+| 2 | Data structures | Use tuples, dictionaries and lists to control two ships | [Tasks](days/day02/increments/README.md) · [Slides](slides/day02.html) · [Teacher guide](slides/day02_teacher.md) |
+| 3 | Classes and objects | Give two Ship objects independent orders | [Tasks](days/day03/increments/README.md) · [Slides](slides/day03.html) · [Teacher guide](slides/day03_teacher.md) |
+| 4 | Object composition | Place a fleet on a shared Board | [Tasks](days/day04/increments/README.md) · [Slides](slides/day04.html) · [Teacher guide](slides/day04_teacher.md) |
+| 5 | Encapsulation | Ask the Board for a hit, miss or sunk result | [Tasks](days/day05/increments/README.md) · [Slides](slides/day05.html) · [Teacher guide](slides/day05_teacher.md) |
+| 6 | State machines | Take turns and finish a Match | [Tasks](days/day06/increments/README.md) · [Slides](slides/day06.html) · [Teacher guide](slides/day06_teacher.md) |
+| 7 | Algorithms | Play a computer opponent that picks untried cells | [Tasks](days/day07/increments/README.md) · [Slides](slides/day07.html) · [Teacher guide](slides/day07_teacher.md) |
+| 8 | Serialization | Exchange JSON shot coordinates with a teammate | [Tasks](days/day08/increments/README.md) · [Slides](slides/day08.html) · [Teacher guide](slides/day08_teacher.md) |
+| 9 | Interfaces | Use the same game screen for solo and multiplayer | [Tasks](days/day09/increments/README.md) · [Slides](slides/day09.html) · [Teacher guide](slides/day09_teacher.md) |
+| 10 | Testing | Reproduce a bug, prove the fix and demo the completed game | [Tasks](days/day10/increments/README.md) · [Slides](slides/day10.html) · [Teacher guide](slides/day10_teacher.md) |
 
-[Week 2 teaching plan](week02.md) includes preparation, pacing, assessment and an offline fallback. Every lesson has an English HTML deck with a definition, worked example, prediction exercise, application and concept check. The game feature gives the concept a concrete use; other syntax is review or teacher-supplied support.
+Open any HTML deck in a browser and keep the whole `slides/` directory together. Use arrows to change slides, **N** for speaker notes, **O** for the overview and **F** for full screen. Decks work offline. Open **Check your guess** after students have shared a prediction.
 
-Open any HTML deck directly in a browser. No network or web server is needed. Keep the whole `slides/` directory together: decks share `theme.css` and `presentation.js`. Day 1's images are embedded. Arrow keys change slides; **N** toggles teacher notes, **O** opens the overview, **F** toggles full screen. Day 1 ends with optional syntax references. Print from the browser for a static copy.
+Give each learner a copy of the full `teaching/` folder. Keep its directory structure for the shared window, drawing support and assets. Each increment contains its own game definitions so students can read and change the code they are running. Open the relevant day folder and run `python starter.py` or `python main.py`. The named checkpoints run directly from `increments/`. Follow each task map for the exact file, edit and expected result. Days 8–9 include the server commands. [Days 6–10 teaching plan](week02.md)
 
-## Setup and completed game
+## Setup
 
-Use Python 3.13 and Pygame 2.6.1. From the repository root:
+From the repository root, use Python 3.13 and Pygame 2.6.1.
 
 ```bash
 python3.13 -m venv .venv
@@ -32,17 +32,13 @@ python -m pip install --only-binary=:all: -r teaching/requirements.txt
 python teaching/refactored/main.py
 ```
 
-On Windows, activate with `.venv\Scripts\activate` instead. If the environment is already active, only install the requirements and run the game. With `uv`, the equivalent install is `uv pip install --only-binary=:all: -r teaching/requirements.txt`.
+On Windows, activate with `.venv\Scripts\activate`. The Day 8 terminal lab uses only the standard library.
 
-The default opponent is the computer; Tkinter is not required. Both boards are visible. Place three ships, with lengths 4, 3 and 2. Click to place, use 1/2/3 to select a ship, and R to rotate. Select an existing ship and click a valid new position to move it. Previewing overlap is allowed, but invalid placement cannot be submitted. Ready locks the fleet. Buttons also randomize or clear the fleet.
+## Play the completed game
 
-Each first hit earns 10 points, each first sinking earns an additional 50, and victory adds 100. Misses and hits both leave markers. A repeat shot costs no turn. Every valid shot ends the turn, including a hit. The highest score is `9 × 10 + 3 × 50 + 100 = 340`. Accuracy is hits divided by valid shots, rounded to a whole percent; with no shots it is 0%.
+Place Carrier, Cruiser and Scout, with lengths 4, 3 and 2. Click on the left board to place a ship, use **1/2/3** to select it, and **R** to rotate before placing. Click **Ready** to lock the fleet. **Random fleet** and **Clear** help set up another layout. During battle, fire at the right board. Each valid shot ends the turn, including a hit. A repeated target leaves the turn and score as they were. A hit earns 10 points, a sinking adds 50 and victory adds 100. Sinking the full fleet gives the winner 340 points. Accuracy is the percentage of valid shots that hit.
 
-Placement uses clicks. Continuous dragging can be a later extension once students understand cell rules.
-
-## Multiplayer
-
-Run each command in a separate terminal with the same Python environment active:
+The default opponent is the computer. For multiplayer, run each command in its own terminal using the same Python environment.
 
 ```bash
 python teaching/refactored/server.py
@@ -50,58 +46,32 @@ python teaching/refactored/main.py --connect 127.0.0.1 --name Alice
 python teaching/refactored/main.py --connect 127.0.0.1 --name Bob
 ```
 
-For a LAN game, start the server with `--host 0.0.0.0` and replace the clients' `127.0.0.1` with the server computer's LAN IP. Allow inbound connections through its firewall and use the same port on all computers (default **65432**). Day 8's separate message lab uses **65433** and client option `--host`; Days 9–10 use `--connect`.
+For LAN play, start the server with `--host 0.0.0.0` and replace `127.0.0.1` with the server computer's classroom IP on both clients. Use the same port on all computers. The game defaults to **65432**. The Day 8 radio lab uses **65433**. The game server hosts one room for two players. Both vote to rematch, and the first player alternates each round. After a disconnect, close both clients and reconnect.
 
-The server hosts one room for two players. Both must vote for a rematch; the first player alternates each round. After a disconnect, close and reconnect both clients; the room clears when both players leave. Automatic reconnection and internet room discovery are outside this course.
+## How the objects fit together
 
-The server validates fleets, phases, turns, coordinates and repeated shots, and computes sinking, victory and scores. Background I/O keeps the Pygame loop responsive. Newline-delimited JSON handles TCP fragmentation and preserves Unicode and asterisks.
-
-## Code responsibilities
-
-| File | Responsibility |
+| Code | Responsibility |
 |---|---|
-| `refactored/board.py` | Occupied cells, valid layouts, shot results, statistics |
-| `refactored/match.py` | Players, readiness, turns, victory and rematch votes |
-| `refactored/main.py` | Pygame drawing, controls and solo mode |
-| `refactored/network.py` | Teacher-supplied framing, sending, receiving and background thread |
-| `refactored/server.py` | One multiplayer room, connections and match lock |
+| [Ship](refactored/ship.py) | Knows its starting cell, direction and occupied cells. |
+| [Board](refactored/board.py) | Holds ships, accepts valid moves and records incoming shots. |
+| [Match](refactored/match.py) | Manages two players, their boards, readiness, turns, victory and rematch. |
+| [ComputerOpponent](refactored/opponent.py) | Chooses an untried target. |
+| [Window](window.py) | Opens Pygame, loads the shared assets, polls events and displays each frame. |
+| [BoardView](board_view.py) and [Lab](lab.py) | Render the board and markers for the game and the guided experiments. |
+| [Game](refactored/game.py) | Draws the latest view and sends actions through the current session. |
+| [LocalSession](refactored/session.py) and [Connection](refactored/network.py) | Offer the same operations to the screen. LocalSession runs Match locally. Connection sends JSON to the server. |
+| [GameServer](refactored/server.py) | Runs one authoritative Match for both connected clients. |
 
-The repository-root entry points still run the original game. Use the commands above for the teaching edition.
-
-## Independent daily projects
-
-Each directory from `days/day01` to `days/day10` contains its own source and assets. Copy a whole directory to a student; it has no dependency on neighboring days or `refactored/`. Enter that directory and run `python starter.py` for the class starting point or `python main.py` for the reference result. See each day's README for exact edits.
-
-Day 2 applies data structures to the game board. A tuple selects a cell, a dictionary controls ship placement and orientation, and a list organizes the fleet. Sets are an extension. Day 3 returns to a simplified independent scene to focus on loops.
-
-Days 5–6 are shooting practice without an opponent taking turns. Day 7 adds the computer. Day 8 deliberately leaves the graphics behind to make messages visible. Days 9–10 use teacher-supplied networking: students trace requests and change focused pieces of display code. Random fleet placement and two-vote rematches are supplied on Day 9.
-
-Suggested two-hour rhythm: 15 minutes play/review, 20 for the core concept, 40 implementation, 10 break, 25 challenge, 10 demonstration. Explain concepts between short experiments.
-
-## Day 1 routes
-
-- Recommended: [three incremental experiments](days/day01/increments/README.md), beginning with a short play of the combined version.
-- Original basic task: `days/day01/starter.py`, initially showing only the sea.
-- Combined reference: `days/day01/main.py`, with movement, rotation, scaling and reset.
-- Syntax experiments: `days/day01/python_basics.py`, without Pygame; predict before running.
-- [HTML slides](slides/day01.html): concepts, coordinate lab, tasks, debugging and notes.
-- [Teacher guide](slides/day01_teacher.md): 120-minute schedule and teaching choices.
-
-The browser coordinate lab is a demonstration, not a Python interpreter. Students edit Python in their editor. All course explanations, comments and UI labels are in English.
-
-## Day 2 incremental route
-
-Use the [Day 2 task map](days/day02/increments/README.md) with the [English slides](slides/day02.html). A ten-minute scalar/tuple warm-up leads to the dictionary and fleet tasks. Every task names its file, edit lines, replacement values and expected board cells. EDIT/READ comments locate the same instructions in the source. The map also distinguishes saved source edits from runtime checks and gives the 120-minute schedule.
-
-## Pre-class checks
+## Prepare before class
 
 ```bash
 python -m unittest discover -s teaching/tests -v
-python teaching/refactored/main.py
+python teaching/days/day10/increments/check_game.py
+python teaching/refactored/main.py --smoke
 ```
 
-Check closing the window, rotating and repositioning all ships, rejection of invalid placement, fleet locking, miss markers, repeat shots, sinking and the final score. Then complete a real two-client match, a rematch and a disconnect. Test the LAN on two classroom computers before teaching. Automated rules and local connection checks do not replace that classroom check.
+For a live rehearsal, place a fleet and verify the shot markers, repeat behavior and end-of-round score. Connect two clients, finish a match, vote for a rematch from both clients and check the disconnect screen. Try the LAN on the actual classroom computers before class.
 
 ## Assets
 
-The sea comes from the original project's [Water+ by ninjikin](https://ninjikin.itch.io/water); ships come from [Sea Warfare set](https://opengameart.org/content/sea-warfare-set-ships-and-more). Keep these credits. This directory does not relicense the assets. See the repository-root README for the original project.
+The sea comes from [Water+ by ninjikin](https://ninjikin.itch.io/water). Ships come from the [Sea Warfare set](https://opengameart.org/content/sea-warfare-set-ships-and-more). Keep these credits when sharing the projects.

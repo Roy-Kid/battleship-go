@@ -1,7 +1,7 @@
 import pygame
 from typing import Tuple
 
-pygame.font.init()
+from teaching.window import Window
 
 
 class TextBubble:
@@ -22,8 +22,7 @@ class TextBubble:
         self.pos_y = pos_y
         self.width = width
         self.height = height
-        self.font = pygame.font.Font(
-            'assets/fonts/CascadiaCode-SemiBold.ttf', 14)
+        self.font = Window.font(14)
 
         # Define colors
         self.bubble_color = bubble_color

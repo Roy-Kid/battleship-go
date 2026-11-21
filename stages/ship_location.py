@@ -1,5 +1,4 @@
 from http.client import responses
-import sys
 import pygame
 from typing import Tuple, List
 
@@ -66,16 +65,9 @@ class ShipLocation:
             else:
                 self.map_widget.enemy_map.draw_selected_tile(window)
 
-        pygame.display.update()
-
     def load_client(self, client: Client) -> None:
         """ This function loads connected client to current stage. """
         self.states['client'] = client
-
-    def is_client_disconnected(self) -> bool:
-        """ This function checks if client is disconnected. """
-        return ((self.states['client'] and self.states['client'].is_disconnected)
-                or not self.states['client'])
 
     def is_game_started(self) -> bool:
         """
@@ -101,24 +93,13 @@ class ShipLocation:
             self.gui_items['conn_label']['enabled'] = True
             self.gui_items['lock_ships']['enabled'] = False
 
-    def process_events(self) -> dict:
+    def process_events(self, events) -> dict:
         """
           This function handles pygame events related
           to current stage.
         """
 
-        if self.is_client_disconnected():
-            pygame.quit()
-            sys.exit()
-
-        for event in pygame.event.get():
-            if event.type == pygame.QUIT:
-                if self.states['client']:
-                    self.states['client'].disconnect()
-
-                pygame.quit()
-                sys.exit()
-
+        for event in events:
             if self.__ally_tab_selected():
                 self.gui_items['ships']['enabled'] = True
                 selected_ship = self.states['last_selected_ship']

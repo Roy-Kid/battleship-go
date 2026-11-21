@@ -36,10 +36,10 @@ Run each experiment, change its angle, dimensions and coordinates, and observe t
 
 ## Teacher supplied
 
-Window setup and loops are supplied in every experiment. Focus on the marked sections. `main.py` and `03_combined.py` are combined reference solutions.
+All experiments use the shared [window](../../window.py). Focus on the marked sections. `main.py` and `03_combined.py` are combined reference solutions.
 
 ## Challenge and checks
 
 Change the title, draw another ship at a different location, or comment out the sea drawing before changing the background color. Predict, run, explain, and save a working version after each step.
 
-This directory includes independent assets; copy the whole folder. Sea: Water+ / ninjikin. Ships: Sea Warfare set. See [course credits](../../README.md#assets).
+Keep this lesson inside the full teaching folder to use the shared assets. Sea: Water+ / ninjikin. Ships: Sea Warfare set. See [course credits](../../README.md#assets).

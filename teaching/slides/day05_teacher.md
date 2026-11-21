@@ -1,39 +1,33 @@
-# Day 5 teacher guide: Conditional branching
+# Day 5 teacher guide · Encapsulation
 
-**One core concept: conditional branching.** A conditional chooses which block of instructions runs according to whether a condition is true or false.
+**Classroom question.** Fire one shot and let the board keep the record.
 
-[Student lesson](../days/day05/README.md) · [Slides](day05.html). Audience: 3–5 beginner students around age 15. Duration: 120 minutes.
+Practice task A with both coordinates. Point out the water, hit and sunk markers before students try the edits. Tuples and dictionaries are review from Day 2.
 
-## Preparation
+Open the complete checkpoint file with the class. Its game definitions are included above the experiment. Point to the relevant definition, follow the object being created and then run the marked edit. The shared window and rendering support the experiment.
 
-Copy the entire daily directory, including assets. Run its starter and reference with the course Python environment. Open the HTML deck with the shared theme.css and presentation.js alongside it. N shows slide notes. Introduce the definition before showing game code.
+## Two-hour plan
 
-## Two-hour schedule
+| Minutes | Pages | Activity |
+|---|---:|---|
+| 0–10 | 1 | Play the reference result and predict one action. |
+| 10–25 | 2–4 | Warm-up, worked example and mission map. |
+| 25–45 | 5 | Task A. Predict, edit, run and compare. |
+| 45–70 | 6–7 | Task B. Predict, edit, run and trace the reason. |
+| 70–80 | 8 | Ten-minute break. |
+| 80–100 | 9 | Task C. Apply the idea to the bigger result. |
+| 100–110 | 10–11 | Partner challenge and debugging. |
+| 110–120 | 12 | Individual show-and-tell. |
 
-| Minutes | Activity | Evidence |
-|---|---|---|
-| 0–15 | Recall the previous concept and show today's game result | Student identifies the data being changed |
-| 15–35 | Evaluate true/false comparisons | Prediction before execution |
-| 35–75 | Choose feedback after fire returns a result | Working student change |
-| 75–85 | Break | Saved source |
-| 85–110 | Trace miss, hit and sunk branches | Recorded expected/actual behavior |
-| 110–120 | Explain the concept and demonstrate | Independent exit answer |
+## What to listen for
 
-## Example and explanation
+- **Task A.** The water marker at (0, 0) is replaced in the new run by a red hit marker at (4, 1).
+- **Task B.** It starts at 1, stays at 1 on the repeat, then rises to 2 for the new target.
+- **Task C.** The first shot is a hit. The second sinks Scout. The final total is 2 × 10 + 50 = 70.
+- **Partner challenge.** Hit, rejected repeat, sunk. There are two recorded hits and 70 points.
+- **Individual check.** Show the method the click handler calls. Explain which object owns the shot history and how it protects the count.
 
-```python
-result = {'kind': 'miss', 'ship': None}
-if result['kind'] == 'miss':
-    message = 'Try another cell'
-else:
-    message = 'Ship hit!'
-print(message)
-```
+Collect two predictions before opening the answer on each slide.
+Ask students to show the changed line and the effect before moving on.
 
-Ask students to predict, run and explain this example before applying it to the game. Keep unfamiliar event, drawing and timing support supplied. Use the student lesson for the exact game edits.
-
-Exit question: Predict which branch runs for miss, hit and sunk. Does assigning = test equality?
-
-## Assessment
-
-Minimum: explain the definition in their own words and complete the smallest example with guidance. Standard: independently apply it to the game and justify the expected result. Extension: transfer the concept to a second example. Ask questions while a partner diagnoses; each student saves and explains their own file.
+[Open the deck](day05.html) · [Files and exact edits](../days/day05/increments/README.md)

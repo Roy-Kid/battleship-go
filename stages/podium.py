@@ -1,4 +1,3 @@
-import sys
 import pygame
 
 # Import client
@@ -46,8 +45,6 @@ class Podium:
             else:
                 gui_item['item'].draw(window)
 
-        pygame.display.update()
-
     def load_client(self, client: Client) -> None:
         """ This function loads connected client to current stage. """
         self.states['client'] = client
@@ -58,11 +55,6 @@ class Podium:
         self.states['winner_name'] = winner_name
         self.gui_items['winner_label']['item'].change_text(
             f'The winner is: {winner_name}')
-
-    def is_client_disconnected(self) -> bool:
-        """ This function checks if client is disconnected. """
-        return ((self.states['client'] and self.states['client'].is_disconnected)
-                or not self.states['client'])
 
     def is_game_reseted(self) -> bool:
         """ This function checks if game is reseted. """
@@ -78,18 +70,6 @@ class Podium:
           This function handles pygame events related
           to current stage.
         """
-
-        if self.is_client_disconnected():
-            pygame.quit()
-            sys.exit()
-
-        for event in pygame.event.get():
-            if event.type == pygame.QUIT:
-                if self.states['client']:
-                    self.states['client'].disconnect()
-
-                pygame.quit()
-                sys.exit()
 
         if self.handle_buttom_click(self.gui_items['reset_button']):
             self.states['client'].reset_game()

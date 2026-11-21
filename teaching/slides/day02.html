@@ -13,6 +13,10 @@
 .slide .compact { margin: 20px 0; }
 .slide .compact td, .slide .compact th { padding: 10px 14px; }
 .slide pre { margin: 18px 0; }
+.slide.placement-check .compact { margin: 14px 0; }
+.slide.placement-check pre { margin: 12px 0; }
+.slide.placement-check details { margin-top: 10px; }
+
 .game-shot { width: 100%; height: 230px; object-fit: contain; background: #091c2a; }
 .slide.k12-cover .content {
     display: grid;
@@ -55,16 +59,16 @@
 <section class="slide " aria-label="A1/A2 · Can you find the cell?">
 <div class="content">
 <h2>A1/A2 · Can you find the cell?</h2>
-<p class="muted"><code>increments/01_position.py</code> · Edit line 24</p><pre><code>position = (2, 3)
+<p class="muted"><code>increments/01_position.py</code> · Edit line 15</p><pre><code>position = (2, 3)
 # A1 — change to (4, 1), then run.
-# A2 — change to (1, 4), then run.</code></pre><p class="predict">Point first! Will swapping the numbers move the outline?</p><details><summary>Check your guess</summary><p class="">A1 selects column <strong>4</strong>, row <strong>1</strong>.<br>A2 selects column <strong>1</strong>, row <strong>4</strong>.<br>Index 0 gives the column. Index 1 gives the row.</p></details><p class="muted">Quick look · 00_scalars.py line 23 stores <code>col, row = 2, 3</code>. A tuple keeps that pair together.</p>
+# A2 — change to (1, 4), then run.</code></pre><p class="predict">Point first! Will swapping the numbers move the outline?</p><details><summary>Check your guess</summary><p class="">A1 selects column <strong>4</strong>, row <strong>1</strong>.<br>A2 selects column <strong>1</strong>, row <strong>4</strong>.<br>Index 0 gives the column. Index 1 gives the row.</p></details><p class="muted">Quick look · 00_scalars.py line 14 stores <code>col, row = 2, 3</code>. A tuple keeps that pair together.</p>
 </div>
 <aside>10–20 minutes total. Spend at most two minutes comparing the scalar file. Ask students to point before editing. Save and restart after A1, then repeat for A2. A tuple is an ordered sequence whose entries cannot be replaced individually. These edits assign a new tuple.</aside>
 </section>
 <section class="slide " aria-label="B1 · Scout, sail to (4, 1)!">
 <div class="content">
 <h2>B1 · Scout, sail to (4, 1)!</h2>
-<p class="muted"><code>increments/02_ship_record.py</code> · Edit lines 26–27</p><p class="">Start with the original ship data. Change these two fields inside <code>ship</code>.</p><pre><code>&#x27;x&#x27;: 4,
+<p class="muted"><code>increments/02_ship_record.py</code> · Edit lines 49–50</p><p class="">Start with the original ship data. Change these two fields inside <code>ship</code>.</p><pre><code>&#x27;x&#x27;: 4,
 &#x27;y&#x27;: 1,</code></pre><p class="predict">Scout is two cells long. Which two cells will it cover?</p><details><summary>Check your guess</summary><p class="">Before the edit · <code>[(2, 3), (3, 3)]</code><br>After the edit · <code>[(4, 1), (5, 1)]</code><br>The ship is still horizontal.</p></details><p class="muted">Save your edit → close the game → run the same file again.</p>
 </div>
 <aside>20–35 minutes. Ask a student to show x and y inside the dictionary. Keep name Scout and vertical False. Students draw or point to the predicted cells before running. Keep B1 edits for B2.</aside>
@@ -72,21 +76,21 @@
 <section class="slide " aria-label="B2 · Turn the Scout!">
 <div class="content">
 <h2>B2 · Turn the Scout!</h2>
-<p class="muted"><code>increments/02_ship_record.py</code> · Edit line 28</p><div class="two"><div><img class="game-shot" src="day02_ship_after.png" alt="Vertical Scout at column 4 row 1"></div><div><pre><code>&#x27;vertical&#x27;: True,</code></pre><p class="">Keep x=4 and y=1 from B1.</p><p class="predict">Which cell stays? Which cell moves?</p></div></div><details><summary>Check your guess</summary><p class="">The first cell stays at <code>(4, 1)</code>.<br>The other moves from <code>(5, 1)</code> to <code>(4, 2)</code>.</p></details><p class="muted">Save your edit → close the game → run the same file again.</p>
+<p class="muted"><code>increments/02_ship_record.py</code> · Edit line 51</p><div class="two"><div><img class="game-shot" src="day02_ship_after.png" alt="Vertical Scout at column 4 row 1"></div><div><pre><code>&#x27;vertical&#x27;: True,</code></pre><p class="">Keep x=4 and y=1 from B1.</p><p class="predict">Which cell stays? Which cell moves?</p></div></div><details><summary>Check your guess</summary><p class="">The first cell stays at <code>(4, 1)</code>.<br>The other moves from <code>(5, 1)</code> to <code>(4, 2)</code>.</p></details><p class="muted">Save your edit → close the game → run the same file again.</p>
 </div>
 <aside>35–45 minutes. Change only vertical from False to True. Use the screenshot after students predict, then compare with their own running game. Ask what True means for this field. R updates the same field during the game.</aside>
 </section>
 <section class="slide " aria-label="B3 · Bring in the Cruiser!">
 <div class="content">
 <h2>B3 · Bring in the Cruiser!</h2>
-<p class="muted"><code>increments/02_ship_record.py</code> · Edit line 25</p><pre><code>&#x27;name&#x27;: &#x27;Cruiser&#x27;,</code></pre><p class="">Keep the position and direction from B1 and B2.</p><p class="predict">Scout uses 2 cells. Cruiser uses 3. Where does the extra cell go?</p><details><summary>Check your guess</summary><p class="">Your vertical Cruiser covers<br><code>[(4, 1), (4, 2), (4, 3)]</code>.</p></details><p class="muted">Save your edit → close the game → run the same file again.</p>
+<p class="muted"><code>increments/02_ship_record.py</code> · Edit line 48</p><pre><code>&#x27;name&#x27;: &#x27;Cruiser&#x27;,</code></pre><p class="">Keep the position and direction from B1 and B2.</p><p class="predict">Scout uses 2 cells. Cruiser uses 3. Where does the extra cell go?</p><details><summary>Check your guess</summary><p class="">Your vertical Cruiser covers<br><code>[(4, 1), (4, 2), (4, 3)]</code>.</p></details><p class="muted">Save your edit → close the game → run the same file again.</p>
 </div>
 <aside>45–60 minutes. The existing LENGTHS mapping associates the name with ship length. Have students name the extra cell before they run. Keep B3 source data for the next mission.</aside>
 </section>
 <section class="slide " aria-label="B4 · Follow the click!">
 <div class="content">
 <h2>B4 · Follow the click!</h2>
-<p class="muted"><code>increments/02_ship_record.py</code> · Read line 56</p><p class="">Run your B3 file. Click column <strong>6</strong>, row <strong>2</strong>.</p><pre><code>current[&#x27;x&#x27;], current[&#x27;y&#x27;] = clicked</code></pre><p class="predict">Look at the ship, then the data panel. What changed together?</p><details><summary>Check your guess</summary><p class="">The panel shows <code>x=6</code> and <code>y=2</code>.<br>The Cruiser covers <code>[(6, 2), (6, 3), (6, 4)]</code>.</p></details><p class="muted">Read this line and try the click. Restarting uses your saved starting position (4, 1).</p>
+<p class="muted"><code>increments/02_ship_record.py</code> · Read line 60</p><p class="">Run your B3 file. Click column <strong>6</strong>, row <strong>2</strong>.</p><pre><code>ship[&#x27;x&#x27;], ship[&#x27;y&#x27;] = x, y</code></pre><p class="predict">Look at the ship, then the data panel. What changed together?</p><details><summary>Check your guess</summary><p class="">The panel shows <code>x=6</code> and <code>y=2</code>.<br>The Cruiser covers <code>[(6, 2), (6, 3), (6, 4)]</code>.</p></details><p class="muted">Read this line and try the click. Restarting uses your saved starting position (4, 1).</p>
 </div>
 <aside>60–75 minutes. This task requires no source edit. Ask students to trace the click into the two fields and back to the board. current refers to the ship dictionary. Ask where the ship will appear after restarting, then verify.</aside>
 </section>
@@ -100,29 +104,29 @@
 <section class="slide " aria-label="C1 · Send the Cruiser to (6, 2)">
 <div class="content">
 <h2>C1 · Send the Cruiser to (6, 2)</h2>
-<p class="muted"><code>increments/03_fleet.py</code> · Edit line 26</p><p class="">Start with this file’s original fleet. Edit the <strong>second</strong> ship record.</p><pre><code>{&#x27;name&#x27;: &#x27;Cruiser&#x27;, &#x27;x&#x27;: 6, &#x27;y&#x27;: 2, &#x27;vertical&#x27;: True},</code></pre><p class="predict">Will Scout follow Cruiser? Make your prediction.</p><details><summary>Check your guess</summary><p class="">Cruiser moves to <code>[(6, 2), (6, 3), (6, 4)]</code>.<br>Scout stays at <code>[(2, 3), (3, 3)]</code>. Each ship has its own record.</p></details><p class="muted">Save your edit → close the game → run the same file again.</p>
+<p class="muted"><code>increments/03_fleet.py</code> · Edit line 49</p><p class="">Start with this file’s original fleet. Edit the <strong>second</strong> ship record.</p><pre><code>{&#x27;name&#x27;: &#x27;Cruiser&#x27;, &#x27;x&#x27;: 6, &#x27;y&#x27;: 2, &#x27;vertical&#x27;: True},</code></pre><p class="predict">Will Scout follow Cruiser? Make your prediction.</p><details><summary>Check your guess</summary><p class="">Cruiser moves to <code>[(6, 2), (6, 3), (6, 4)]</code>.<br>Scout stays at <code>[(2, 3), (3, 3)]</code>. Each ship has its own record.</p></details><p class="muted">Save your edit → close the game → run the same file again.</p>
 </div>
 <aside>85–93 minutes. Emphasize that the second file has its own initial data. In 03_fleet.py Scout begins as Scout, even though students changed the name in the separate one-ship file. Edit the second record only. Keep C1 for C2.</aside>
 </section>
 <section class="slide " aria-label="C2 · Who is the captain selecting?">
 <div class="content">
 <h2>C2 · Who is the captain selecting?</h2>
-<p class="muted"><code>increments/03_fleet.py</code> · Edit line 29</p><div class="two"><div><img class="game-shot" src="day02_fleet.png" alt="Cruiser selected with a gold outline while Scout stays in place"></div><div><pre><code>selected = 1</code></pre><p class="">Keep C1. Change the starting selection from 0 to 1.</p><p class="predict">Which ship gets the gold outline?</p></div></div><details><summary>Check your guess</summary><p class="">Cruiser is <code>fleet[1]</code>, so it gets the gold outline.<br>Scout is <code>fleet[0]</code>. Both ships keep their cells.</p></details><p class="muted">Save your edit → close the game → run the same file again.</p>
+<p class="muted"><code>increments/03_fleet.py</code> · Edit line 52</p><div class="two"><div><img class="game-shot" src="day02_fleet.png" alt="Cruiser selected with a gold outline while Scout stays in place"></div><div><pre><code>selected = 1</code></pre><p class="">Keep C1. Change the starting selection from 0 to 1.</p><p class="predict">Which ship gets the gold outline?</p></div></div><details><summary>Check your guess</summary><p class="">Cruiser is <code>fleet[1]</code>, so it gets the gold outline.<br>Scout is <code>fleet[0]</code>. Both ships keep their cells.</p></details><p class="muted">Save your edit → close the game → run the same file again.</p>
 </div>
 <aside>93–100 minutes. Connect the visible choice with the zero-based list index. Ask students to press 1 and 2 in the running game and read selected in the panel. Key 1 selects index 0, key 2 selects index 1.</aside>
 </section>
 <section class="slide " aria-label="C3 · Scout gets its own orders">
 <div class="content">
 <h2>C3 · Scout gets its own orders</h2>
-<p class="muted"><code>increments/03_fleet.py</code> · Edit line 25</p><p class="">Keep C1 and C2. Now edit the <strong>first</strong> ship record.</p><pre><code>{&#x27;name&#x27;: &#x27;Scout&#x27;, &#x27;x&#x27;: 4, &#x27;y&#x27;: 1, &#x27;vertical&#x27;: False},</code></pre><p class="predict">Point to Scout’s new cells. Where will Cruiser be?</p><details><summary>Check your guess</summary><p class="">Scout moves to <code>[(4, 1), (5, 1)]</code>.<br>Cruiser stays at <code>[(6, 2), (6, 3), (6, 4)]</code>.<br>Press 1 to inspect Scout in the panel.</p></details><p class="muted">Save your edit → close the game → run the same file again.</p>
+<p class="muted"><code>increments/03_fleet.py</code> · Edit line 48</p><p class="">Keep C1 and C2. Now edit the <strong>first</strong> ship record.</p><pre><code>{&#x27;name&#x27;: &#x27;Scout&#x27;, &#x27;x&#x27;: 4, &#x27;y&#x27;: 1, &#x27;vertical&#x27;: False},</code></pre><p class="predict">Point to Scout’s new cells. Where will Cruiser be?</p><details><summary>Check your guess</summary><p class="">Scout moves to <code>[(4, 1), (5, 1)]</code>.<br>Cruiser stays at <code>[(6, 2), (6, 3), (6, 4)]</code>.<br>Press 1 to inspect Scout in the panel.</p></details><p class="muted">Save your edit → close the game → run the same file again.</p>
 </div>
 <aside>100–105 minutes. Ask students to point to the first and second dictionaries in the list. Each is a separate record. Have each learner say which fields they changed and show the other ship staying in its cells.</aside>
 </section>
-<section class="slide " aria-label="D · Try to break the placement rule">
+<section class="slide placement-check" aria-label="D · Try to break the placement rule">
 <div class="content">
 <h2>D · Try to break the placement rule</h2>
-<p class="muted"><code>increments/03_fleet.py</code> · Read lines 55–57</p><p class="">Keep your C3 data. Press <strong>1</strong> to choose Scout.</p><table class="compact"><thead><tr><th>Try this</th><th>Predict before clicking</th></tr></thead><tbody><tr><td>Click (6, 2)</td><td>Can Scout share a cell with Cruiser?</td></tr><tr><td>Click (9, 9)</td><td>Can a two-cell ship fit from here?</td></tr></tbody></table><details><summary>Check your guess</summary><p class="">Both moves are rejected.<br>Scout stays at <code>(4, 1)</code> and still covers <code>[(4, 1), (5, 1)]</code>.</p></details><pre><code>if can_place(fleet, candidate, ignore=current[&#x27;name&#x27;]):
-    current[&#x27;x&#x27;], current[&#x27;y&#x27;] = clicked</code></pre>
+<p class="muted"><code>increments/03_fleet.py</code> · Read lines 59–61</p><p class="">Keep your C3 data. Press <strong>1</strong> to choose Scout.</p><table class="compact"><thead><tr><th>Try this</th><th>Predict before clicking</th></tr></thead><tbody><tr><td>Click (6, 2)</td><td>Can Scout share a cell with Cruiser?</td></tr><tr><td>Click (9, 9)</td><td>Can a two-cell ship fit from here?</td></tr></tbody></table><details><summary>Check your guess</summary><p class="">Both moves are rejected.<br>Scout stays at <code>(4, 1)</code> and still covers <code>[(4, 1), (5, 1)]</code>.</p></details><pre><code>if can_place(fleet, candidate, ignore=current[&#x27;name&#x27;]):
+    current[&#x27;x&#x27;], current[&#x27;y&#x27;] = x, y</code></pre>
 </div>
 <aside>105–110 minutes. Students read the supplied check and run two experiments. No source edit is needed. Rejection must preserve both the record and the board position. Ask them to name the rule after each attempt.</aside>
 </section>

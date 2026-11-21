@@ -1,37 +1,79 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Day 10: Testing · Battleship Lab</title><link rel="stylesheet" href="theme.css"></head><body><main id="stage">
-<section class="slide cover lesson-cover" aria-label="Day 10: Testing"><div class="content"><p class="chapter">Battleship Lab · Week 2 · Day 10</p><h1>Testing</h1><p class="lead">Add clear statistics and recent reports, then demonstrate a change you can explain.</p><p class="muted">Python + Pygame · 120 minutes</p></div><aside>0–5 minutes: show today’s reference result briefly, then ask students to name the new behavior. Follow the linked teacher guide for the full lesson schedule.</aside></section>
-<section class="slide " aria-label="Core concept: testing"><div class="content"><h2>Core concept: testing</h2><p class="lead">A test compares observed behavior with an expected result for a chosen input or action.</p><p class="callout">The game is our worked example of this programming concept.</p></div><aside>Begin with this definition. Ask the learner to restate it before tracing the example. Other syntax is review or teacher-supplied support.</aside></section>
-<section class="slide " aria-label="Worked example: testing"><div class="content"><h2>Worked example: testing</h2><pre><code>reports = [&#x27;A1 miss&#x27;, &#x27;B2 hit&#x27;, &#x27;C3 miss&#x27;, &#x27;D4 sunk&#x27;]
-expected = [&#x27;B2 hit&#x27;, &#x27;C3 miss&#x27;, &#x27;D4 sunk&#x27;]
-actual = reports[-3:]
-print(actual == expected)  # True</code></pre><p class="callout">Choose a normal case and an edge case, predict each result, then record actual behavior and decide whether it passes.</p></div><aside>Predict first, then run or trace the example. Ask the student to identify the input, operation and result. Use the daily README for the runnable context.</aside></section>
-<section class="slide " aria-label="Choose a normal case and an edge case"><div class="content"><h2>Choose a normal case and an edge case</h2><table class="compact"><thead><tr><th>Input</th><th>Expected latest-three result</th><th>Why test it?</th></tr></thead><tbody><tr><td>Four reports</td><td>Last three in original order</td><td>Normal working example</td></tr><tr><td>No reports</td><td>Empty list</td><td>Empty-data boundary</td></tr><tr><td>One report</td><td>The one report</td><td>Fewer than three items</td></tr><tr><td>Exactly three reports</td><td>All three</td><td>Boundary at the requested count</td></tr></tbody></table><p class="callout">Write the expected result before running your change.</p></div><aside>Make these predictions before editing the display. After the change, compare actual behavior to the predictions. The test checks a contract rather than copying the implementation.</aside></section>
-<section class="slide " aria-label="Today’s result"><div class="content"><h2>Today’s result</h2><ol class="task"><li>Display score, hits, shots and accuracy.</li><li>Show up to three recent battle reports.</li><li>Test a personal change and demonstrate it.</li></ol><p class="callout">Edit day10/starter.py · Compare with main.py</p></div><aside>5–10 minutes: the starter is Day 9’s integrated game. The rules and statistics are already supplied.</aside></section>
-<section class="slide " aria-label="Two-hour plan"><div class="content"><h2>Two-hour plan</h2><table class="compact"><thead><tr><th>Minutes</th><th>Activity</th></tr></thead><tbody><tr><td>0–15</td><td>Choose a personal change</td></tr><tr><td>15–35</td><td>Read snapshot values and slices</td></tr><tr><td>35–75</td><td>Add statistics and reports</td></tr><tr><td>75–85</td><td>Break</td></tr><tr><td>85–110</td><td>Partner checks and fixes</td></tr><tr><td>110–120</td><td>Two-minute demonstrations</td></tr></tbody></table></div><aside>10–15 minutes: decide on a title, color or statistics wording change small enough to verify today.</aside></section>
-<section class="slide " aria-label="Read statistics from the snapshot"><div class="content"><h2>Read statistics from the snapshot</h2><pre><code>me = state[&#x27;me&#x27;]
-# Already provided:
-# me[&#x27;score&#x27;], me[&#x27;hits&#x27;], me[&#x27;shots&#x27;], me[&#x27;accuracy&#x27;]</code></pre><p class="lead">Match.view uses the existing rules to compute these values.</p><p class="callout">The integrated client displays the returned values directly.</p></div><aside>15–20 minutes: find the placeholder Battle statistics arrive in Day 10. Reusing me avoids another score implementation.</aside></section>
-<section class="slide " aria-label="Core edit 1: replace the placeholder"><div class="content"><h2>Core edit 1: replace the placeholder</h2><pre><code>text(f&quot;Score {me[&#x27;score&#x27;]}   &quot;
-     f&quot;Hits {me[&#x27;hits&#x27;]}/{me[&#x27;shots&#x27;]}   &quot;
-     f&quot;Accuracy {me[&#x27;accuracy&#x27;]}%&quot;,
-     60, 520, face=small)</code></pre><p class="callout">Use the existing text helper and small font. Keep it inside the state block.</p></div><aside>20–25 minutes: show f-string substitutions. The win bonus is already included; adding 100 here would produce 440.</aside></section>
-<section class="slide " aria-label="A slice selects recent reports"><div class="content"><h2>A slice selects recent reports</h2><pre><code>reports = [&#x27;A1 miss&#x27;, &#x27;B2 hit&#x27;, &#x27;C3 miss&#x27;, &#x27;D4 sunk&#x27;]
-print(reports[-3:])
-# [&#x27;B2 hit&#x27;, &#x27;C3 miss&#x27;, &#x27;D4 sunk&#x27;]</code></pre><details><summary>What happens with no reports?</summary><p class="">An empty list gives an empty slice. The drawing loop runs zero times.</p></details></div><aside>25–30 minutes: [-3:] means from three items before the end through the end. It also works with one or two items.</aside></section>
-<section class="slide " aria-label="Core edit 2: draw up to three reports"><div class="content"><h2>Core edit 2: draw up to three reports</h2><pre><code>if not editable:
-    for i, line in enumerate(state[&#x27;log&#x27;][-3:]):
-        text(line, 60, 565 + i * 24, face=small)</code></pre><p class="callout">Change [-1:] to [-3:] in the existing loop. Keep its guard and spacing.</p></div><aside>30–35 minutes: enumerate yields index and text. The y positions are 565, 589 and 613. The guard avoids placement controls.</aside></section>
-<section class="slide " aria-label="Work on your own edition"><div class="content"><h2>Work on your own edition</h2><ol class="task"><li>Run python starter.py in solo mode.</li><li>Add the statistics line.</li><li>Expand the existing report slice.</li><li>Make one title, color or wording change.</li><li>Compare only the relevant sections with main.py.</li></ol></div><aside>35–55 minutes: students attempt the change before viewing the reference. Keep ready, turn and win feedback clear.</aside></section>
-<section class="slide " aria-label="Predict the report count"><div class="content"><h2>Predict the report count</h2><table class="compact"><thead><tr><th>Reports available</th><th>Reports displayed</th><th>Order</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>Nothing drawn</td></tr><tr><td>1</td><td>1</td><td>The one available report</td></tr><tr><td>2</td><td>2</td><td>Original order</td></tr><tr><td>4</td><td>3</td><td>Latest three, oldest first</td></tr></tbody></table><p class="callout">The server keeps up to four reports; your UI shows three.</p></div><aside>55–60 minutes: hand-check the slice. The display should not create its own persistent history.</aside></section>
-<section class="slide " aria-label="Use two clients for the final check"><div class="content"><h2>Use two clients for the final check</h2><pre><code>python server.py
-
-python starter.py --connect 127.0.0.1 --name Alice
-
-python starter.py --connect 127.0.0.1 --name Bob</code></pre><p class="callout">Separate terminals. Port 65432. Use main.py for the reference result.</p></div><aside>60–75 minutes: check the student-edited starter, not only main.py. Use integrated solo mode if peer networking is unavailable.</aside></section>
-<section class="slide " aria-label="Break · ten minutes"><div class="content"><h2>Break · ten minutes</h2><p class="lead">Save your source before exchanging it with a partner.</p><div class="break-number">10:00</div></div><aside>75–85 minutes: have the partner review sheet ready on return.</aside></section>
-<section class="slide " aria-label="Partner review: data and layout"><div class="content"><h2>Partner review: data and layout</h2><table class="compact"><thead><tr><th>Check</th><th>Expected</th></tr></thead><tbody><tr><td>No shots</td><td>0 shots and 0% accuracy</td></tr><tr><td>Known hits/misses</td><td>Counts and accuracy match records</td></tr><tr><td>Final win</td><td>340 points, unchanged while waiting</td></tr><tr><td>Short and long logs</td><td>Up to three reports, no overlap</td></tr><tr><td>Placement</td><td>Reports stay clear of controls</td></tr></tbody></table></div><aside>85–95 minutes: record expected and actual results. Test the edited file. A screenshot alone does not prove turn or score rules.</aside></section>
-<section class="slide " aria-label="Partner review: existing behavior"><div class="content"><h2>Partner review: existing behavior</h2><ol class="task"><li>Place, rotate and lock all three ships.</li><li>Check alternating turns and repeated targets.</li><li>Finish a match and vote for a rematch from both sides.</li><li>Confirm new-round statistics reset and wins persist.</li><li>Check disconnect feedback and exit.</li></ol></div><aside>95–100 minutes: personal styling must keep these behaviors working. Record any check still pending on classroom hardware.</aside></section>
-<section class="slide " aria-label="Fix the observed problem"><div class="content"><h2>Fix the observed problem</h2><table class="compact"><thead><tr><th>Observation</th><th>Check the cause</th></tr></thead><tbody><tr><td>Winning score is 440</td><td>UI added another victory bonus.</td></tr><tr><td>Reports cover buttons</td><td>Missing not-editable guard.</td></tr><tr><td>Only one report appears</td><td>Slice still uses [-1:].</td></tr><tr><td>Old reports survive a new round</td><td>Display is using a separate local history.</td></tr></tbody></table><p class="callout">Rerun the failed check after the fix.</p></div><aside>100–110 minutes: fix an observed issue rather than inventing more features. Save a before/after explanation.</aside></section>
-<section class="slide " aria-label="Your two-minute demonstration"><div class="content"><h2>Your two-minute demonstration</h2><ol class="task"><li>Introduce the game and show it running.</li><li>Show one personal change and its code.</li><li>Explain one rule using an example.</li><li>Describe one bug, the fix and the check.</li></ol><p class="callout">Save source, a screenshot and a short reflection.</p></div><aside>110–120 minutes: in a class of five allow two minutes each. Assess working behavior, explanation and independent editing; decoration is optional. Concept check: Choose a normal case and an edge case, predict each result, then record actual behavior and decide whether it passes.</aside></section><div id="footer"><span>Battleship Lab · Day 10</span><span id="page"></span></div><div id="progress"></div></main>
-<nav id="toolbar" aria-label="Presentation controls"><button id="previous" aria-label="Previous slide">←</button><button id="next" aria-label="Next slide">→</button><button id="noteButton">Notes N</button><button id="overviewButton">Overview O</button><button id="fullButton">Full screen F</button></nav><div id="notes" aria-live="polite"></div><div id="overview" aria-label="Slide overview"></div><script src="presentation.js"></script></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 10 · Testing · Battleship Lab</title>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<main id="stage">
+<section class="slide cover later-cover" aria-label="Can your partner break it?">
+<div class="content"><div><p class="chapter">Lesson 10 · Testing</p><h1>Can your partner break it?</h1><p class="lead">Make a prediction. Catch a bug. Prove the fix.</p></div><figure><img src="day10_game.png" alt="Battleship Lab game screen for lesson 10"><figcaption>Run the reference and try the mission.</figcaption></figure></div>
+<aside>0–10 min. Start with the known assertion failure in 02_find_a_bug.py. Prepare a saved fleet for a quick test win. In any multiplayer demonstration close both clients before opening a fresh room.</aside>
+</section>
+<section class="slide later-slide" aria-label="Today’s idea · Testing">
+<div class="content"><h2>Today’s idea · Testing</h2><p class="prompt">Ask for predictions when Scout takes its first hit, then when that exact cell is tried again.</p><p class="definition">A test starts from known data, performs an action and checks an expected outcome. An assertion fails when the actual result differs from the expectation.</p></div>
+<aside>10–17 min. Let students answer with a sketch, a gesture or an example before introducing the terms.</aside>
+</section>
+<section class="slide later-slide" aria-label="Read an example together">
+<div class="content"><h2>Read an example together</h2><pre><code>board = scout_board()
+actual = board.receive_shot(4, 1)[&#x27;kind&#x27;]
+expected = &#x27;hit&#x27;
+assert actual == expected</code></pre></div>
+<aside>17–22 min. Read one line at a time and ask which value or object changes. Leave the example visible while students answer.</aside>
+</section>
+<section class="slide later-slide" aria-label="Three missions">
+<div class="content"><h2>Three missions</h2><table class="compact"><thead><tr><th>Mission</th><th>Open this file</th></tr></thead><tbody><tr><td>A · Turn a prediction into a check</td><td><code>01_predict_a_result.py</code></td></tr><tr><td>B · Find and fix a counting bug</td><td><code>02_find_a_bug.py</code></td></tr><tr><td>C · Hand over a tested game</td><td><code>03_play_battleship.py</code></td></tr></tbody></table><p class="prompt">Predict → edit → save → run → explain.</p></div>
+<aside>22–25 min. Open teaching/days/day10/increments and point to the labels in the task map.</aside>
+</section>
+<section class="slide later-slide" aria-label="A · Turn a prediction into a check">
+<div class="content"><h2>A · Turn a prediction into a check</h2><p class="mission-file"><code>01_predict_a_result.py</code> · Line 168 · Task A</p><p class="edit-card">Change expected = &#x27;hit&#x27; to expected = &#x27;sunk&#x27;. Read the error, then restore &#x27;hit&#x27;.</p><p class="prompt">What will the board actually report for the first cell?</p><details><summary>Check your guess</summary><p>The first shot reports hit. The mistaken expectation raises AssertionError. Restoring hit prints PASS.</p></details></div>
+<aside>25–45 min. Ask for two guesses before clicking the reveal. The first shot reports hit. The mistaken expectation raises AssertionError. Restoring hit prints PASS.</aside>
+</section>
+<section class="slide later-slide" aria-label="B · Find and fix a counting bug">
+<div class="content"><h2>B · Find and fix a counting bug</h2><p class="mission-file"><code>02_find_a_bug.py</code> · Line 170–171 · Task B</p><p class="edit-card">Move self.count += 1 from above to below self.board.receive_shot(x, y).</p><p class="prompt">How will the printed actual count change?</p><details><summary>Check your guess</summary><p>The supplied bug prints actual count 2 and fails. After the edit it prints actual count 1 and passes.</p></details></div>
+<aside>45–62 min. Ask for two guesses before clicking the reveal. The supplied bug prints actual count 2 and fails. After the edit it prints actual count 1 and passes.</aside>
+</section>
+<section class="slide later-slide" aria-label="Trace it before you run">
+<div class="content"><h2>Trace it before you run</h2><p class="prompt">If receive_shot() rejects a repeat, what does the counter show with this order?</p><pre><code>def shoot(self, x, y):
+    self.count += 1
+    self.board.receive_shot(x, y)</code></pre><details><summary>Check your guess</summary><p>It shows 2 after a valid shot and its repeat. Move the increment after receive_shot() so an error skips the increment.</p></details></div>
+<aside>62–70 min. Have one student point to the deciding line and another explain it.</aside>
+</section>
+<section class="slide later-slide" aria-label="Save. Stretch. Come back.">
+<div class="content"><h2>Save. Stretch. Come back.</h2><p class="break-number">10:00</p></div>
+<aside>70–80 min. Break. Leave task A or B visible in the editor for later comparison.</aside>
+</section>
+<section class="slide later-slide" aria-label="C · Hand over a tested game">
+<div class="content"><h2>C · Hand over a tested game</h2><p class="mission-file"><code>check_game.py</code> · Line 57 · Task C</p><p class="edit-card">Run python check_game.py to check 03_play_battleship.py before opening the game. Find READ C in check_game.py and explain the winning score assertion.</p><p class="prompt">What must happen after the first rematch vote, then after the second?</p><details><summary>Check your guess</summary><p>The first vote keeps the match finished. The second returns it to placement. All three supplied checks pass.</p></details></div>
+<aside>80–100 min. Ask for two guesses before clicking the reveal. The first vote keeps the match finished. The second returns it to placement. All three supplied checks pass.</aside>
+</section>
+<section class="slide later-slide" aria-label="Try it with a partner">
+<div class="content"><h2>Try it with a partner</h2><p class="definition">Swap games. Try a rejected placement, a valid shot, a repeated target on the same turn after it comes back, a win and a rematch. Record what you expected and what happened.</p><details><summary>Check your guess</summary><p>Rejected actions preserve the prior board and turn. A win shows 340 points. In multiplayer the room returns to placement after both votes.</p></details></div>
+<aside>100–107 min. Swap who predicts and who runs the program. Compare the observed and expected result.</aside>
+</section>
+<section class="slide later-slide" aria-label="Follow the clue">
+<div class="content"><h2>Follow the clue</h2><p class="definition">A test fails. Read the expected and actual values first, then reproduce the same starting board and the same actions.</p></div>
+<aside>107–110 min. Ask for the smallest action that reproduces the symptom. Inspect a single condition or value.</aside>
+</section>
+<section class="slide later-slide" aria-label="Captain’s show-and-tell">
+<div class="content"><h2>Captain’s show-and-tell</h2><p class="definition">Show one change and the check that proved it works. Explain the initial state, action and expected result.</p><p class="callout">Show your line, say what you expected and run it once.</p></div>
+<aside>110–120 min. Give every learner a turn. Accept a spoken explanation or a trace on the board.</aside>
+</section>
+<div id="footer"><span>Battleship Lab · Day 10</span><span id="page"></span></div>
+<div id="progress"></div>
+</main>
+<div id="toolbar" aria-label="Slide controls">
+  <button type="button" id="previous">Previous</button>
+  <button type="button" id="next">Next</button>
+  <button type="button" id="noteButton">Notes</button>
+  <button type="button" id="overviewButton">Overview</button>
+  <button type="button" id="fullButton">Full screen</button>
+</div>
+<div id="notes" role="status"></div>
+<div id="overview"></div>
+<script src="presentation.js"></script>
+</body>
+</html>

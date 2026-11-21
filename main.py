@@ -1,4 +1,4 @@
-import pygame
+from teaching.window import Window
 
 # Import stages
 from stages.intro import Intro
@@ -9,8 +9,6 @@ from stages.podium import Podium
 
 FPS = 30
 WIDTH, HEIGHT = 500, 500
-WIN = pygame.display.set_mode((WIDTH, HEIGHT))
-pygame.display.set_caption('Battleship')
 
 
 class GameState:
@@ -20,7 +18,8 @@ class GameState:
       Resource: https://www.youtube.com/watch?v=j9yMFG3D7fg
     """
 
-    def __init__(self) -> None:
+    def __init__(self, screen) -> None:
+        self.screen = screen
         self.client = None
         self.state = 'intro'
         self.intro_stage = Intro()
@@ -28,12 +27,12 @@ class GameState:
         self.battle_stage: Battle = None
         self.podium_stage: Podium = Podium()
 
-    def intro(self) -> None:
+    def intro(self, events) -> None:
         """ Intro stage state handler. """
 
         try:
-            states = self.intro_stage.process_events()
-            self.intro_stage.draw(WIN)
+            states = self.intro_stage.process_events(events)
+            self.intro_stage.draw(self.screen)
 
             if states['players_connected']:
                 self.state = 'ship_location'
@@ -49,11 +48,11 @@ class GameState:
             if self.intro_stage: 
                 self.intro_stage.status_message = "Connection failed. Please check server."
 
-    def ship_location(self) -> None:
+    def ship_location(self, events) -> None:
         """ Ship location stage state handler. """
 
-        states = self.ship_location_stage.process_events()
-        self.ship_location_stage.draw(WIN)
+        states = self.ship_location_stage.process_events(events)
+        self.ship_location_stage.draw(self.screen)
 
         if states['ship_locked']:
             self.state = 'battle'
@@ -66,11 +65,11 @@ class GameState:
 
             self.ship_location_stage = None
 
-    def battle(self) -> None:
+    def battle(self, events) -> None:
         """ Battle stage state handler. """
 
-        states = self.battle_stage.process_events()
-        self.battle_stage.draw(WIN)
+        states = self.battle_stage.process_events(events)
+        self.battle_stage.draw(self.screen)
 
         if states['game_finished']:
             self.state = 'podium'
@@ -85,7 +84,7 @@ class GameState:
         """ Podium stage state handler. """
 
         states = self.podium_stage.process_events()
-        self.podium_stage.draw(WIN)
+        self.podium_stage.draw(self.screen)
 
         if states['reset_game']:
             self.state = 'ship_location'
@@ -95,26 +94,39 @@ class GameState:
 
             self.podium_stage = None
 
-    def state_manager(self) -> None:
-        """ This function keeps tracking of current game state. """
+    def current_client(self):
+        if self.intro_stage is not None:
+            return self.intro_stage.states['client']
+        return self.client
+
+    def close(self):
+        client = self.current_client()
+        if client and not client.is_disconnected:
+            client.disconnect()
+
+    def state_manager(self, events):
+        """Draw one frame of the current stage."""
+        client = self.current_client()
+        if client and client.is_disconnected:
+            return False
 
         if self.state == 'intro':
-            self.intro()
+            self.intro(events)
         elif self.state == 'ship_location':
-            self.ship_location()
+            self.ship_location(events)
         elif self.state == 'battle':
-            self.battle()
+            self.battle(events)
         elif self.state == 'podium':
             self.podium()
 
 
 def main() -> None:
-    game_state = GameState()
-    clock = pygame.time.Clock()
-
-    while True:
-        clock.tick(FPS)  # Force game loop to run at FPS limit
-        game_state.state_manager()
+    window = Window((WIDTH, HEIGHT), 'Battleship', fps=FPS)
+    game = GameState(window.screen)
+    try:
+        window.run(game.state_manager, escape=False)
+    finally:
+        game.close()
 
 
 if __name__ == '__main__':

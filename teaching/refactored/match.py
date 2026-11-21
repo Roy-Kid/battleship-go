@@ -1,5 +1,23 @@
-"""Match rules shared by the server and solo mode; callers handle locking."""
-from board import validate_fleet, fire, statistics
+"""The same Match decides turns and wins for both play modes."""
+from teaching.refactored.board import Board
+from teaching.refactored.ship import LENGTHS
+
+
+class Player:
+    def __init__(self, name):
+        self.name = name
+        self.board = None
+        self.wins = 0
+
+    @property
+    def ready(self):
+        return self.board is not None
+
+    def summary(self, target, won):
+        stats = target.board.statistics() if target and target.ready else Board().statistics()
+        if won:
+            stats['score'] += 100
+        return {'name': self.name, 'ready': self.ready, 'wins': self.wins, **stats}
 
 
 class Match:
@@ -13,22 +31,22 @@ class Match:
         self.votes = set()
 
     def join(self, identity, name):
-        if len(self.players) >= 2 or self.phase != 'lobby':
+        if len(self.players) >= 2 or self.phase != 'lobby' or identity in self.players:
             raise ValueError('Room is full. Wait for both players to leave.')
         if not isinstance(name, str) or not name.strip() or len(name) > 16:
             raise ValueError('Name must contain 1 to 16 characters.')
-        if any(p['name'] == name for p in self.players.values()):
+        if any(player.name == name for player in self.players.values()):
             raise ValueError('This name is already in use.')
-        self.players[identity] = {'name': name, 'fleet': [], 'shots': {}, 'ready': False, 'wins': 0}
+        self.players[identity] = Player(name)
         if len(self.players) == 2:
             self.phase = 'placement'
 
     def ready(self, identity, fleet):
-        if self.phase != 'placement' or self.players[identity]['ready']:
+        player = self.players[identity]
+        if self.phase != 'placement' or player.ready:
             raise ValueError('Fleet is already locked or placement is unavailable.')
-        self.players[identity]['fleet'] = validate_fleet(fleet)
-        self.players[identity]['ready'] = True
-        if all(p['ready'] for p in self.players.values()):
+        player.board = Board.from_fleet(fleet)
+        if all(player.ready for player in self.players.values()):
             self.phase = 'battle'
             self.turn = list(self.players)[(self.round - 1) % 2]
             self.log = ['Battle started.']
@@ -36,25 +54,30 @@ class Match:
     def attack(self, identity, x, y):
         if self.phase != 'battle' or self.turn != identity:
             raise ValueError('Wait for your turn.')
-        enemy = next(i for i in self.players if i != identity)
-        player = self.players[identity]
-        result = fire(self.players[enemy]['fleet'], player['shots'], x, y)
-        self.log.append(f"{player['name']}: {chr(65+x)}{y+1} — {result['kind']}")
+        enemy_id = self._opponent(identity)
+        target = self.players[enemy_id].board
+        result = target.receive_shot(x, y)
+        name = self.players[identity].name
+        self.log.append(f"{name}: {chr(65 + x)}{y + 1} — {result['kind']}")
         self.log = self.log[-4:]
-        if statistics(player['shots'])['sunk'] == 3:
+        if target.statistics()['sunk'] == len(LENGTHS):
             self.phase, self.winner, self.turn = 'finished', identity, None
-            player['wins'] += 1
+            self.players[identity].wins += 1
         else:
-            self.turn = enemy
+            self.turn = enemy_id
         return result
+
+    def previous_targets(self, identity):
+        enemy = self.players.get(self._opponent(identity))
+        return enemy.board.targeted_cells if enemy and enemy.ready else set()
 
     def rematch(self, identity):
         if self.phase != 'finished':
             raise ValueError('Finish the current battle first.')
         self.votes.add(identity)
         if len(self.votes) == 2:
-            for p in self.players.values():
-                p.update(fleet=[], shots={}, ready=False)
+            for player in self.players.values():
+                player.board = None
             self.round += 1
             self.phase, self.winner, self.turn = 'placement', None, None
             self.votes.clear()
@@ -67,15 +90,23 @@ class Match:
 
     def view(self, identity):
         me = self.players[identity]
-        other_id = next((i for i in self.players if i != identity), None)
-        other = self.players.get(other_id)
-        def summary(p, pid):
-            stats = statistics(p['shots'])
-            stats['score'] += 100 if self.winner == pid else 0
-            return {'name': p['name'], 'ready': p['ready'], 'wins': p['wins'], **stats}
-        return {'phase': self.phase, 'round': self.round, 'my_turn': self.turn == identity,
-                'won': self.winner == identity, 'me': summary(me, identity),
-                'enemy': summary(other, other_id) if other else None,
-                'fleet': me['fleet'], 'shots': me['shots'],
-                'incoming': other['shots'] if other else {},
-                'log': list(self.log), 'rematch_votes': len(self.votes)}
+        enemy_id = self._opponent(identity)
+        enemy = self.players.get(enemy_id)
+        won = self.winner == identity
+        return {
+            'phase': self.phase,
+            'round': self.round,
+            'my_turn': self.turn == identity,
+            'won': won,
+            'me': me.summary(enemy, won),
+            'enemy': enemy.summary(me, self.winner == enemy_id) if enemy else None,
+            'fleet': me.board.fleet_records() if me.ready else [],
+            'shots': enemy.board.shot_report() if enemy and enemy.ready else {},
+            'incoming': me.board.shot_report() if me.ready else {},
+            'log': self.log.copy(),
+            'rematch_votes': len(self.votes),
+            'voted_rematch': identity in self.votes,
+        }
+
+    def _opponent(self, identity):
+        return next((other for other in self.players if other != identity), None)

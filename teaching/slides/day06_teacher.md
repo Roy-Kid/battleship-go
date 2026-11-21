@@ -1,52 +1,33 @@
-# Day 6 teacher guide: State machines
+# Day 6 teacher guide · State machines
 
-**One core concept: state machines.** A state machine represents a program as named states and transitions. An event changes state only when its transition rule allows it.
+**Classroom question.** The same click can be allowed or blocked. What changed?
 
-Begin with the definition, work through the example in the student lesson, ask for a prediction, then apply it to the game. Treat other syntax as review or supplied support. The exit explanation is: Name the states before and after victory, the event that triggers the transition, and an action forbidden after it.
+Use coins or cards for the hands-on turn trace. Practice with the visible three-ship training fleet. Give students time to play a perfect and a one-miss round.
 
-Audience: beginner students around age 15, 3–5 learners. Duration: 120 minutes. [Student lesson](../days/day06/README.md) · [Slide deck](day06.html) · [Week 2 plan](../week02.md).
+Open the complete checkpoint file with the class. Its game definitions are included above the experiment. Point to the relevant definition, follow the object being created and then run the marked edit. The shared window and rendering support the experiment.
 
-## Learning outcome
+## Two-hour plan
 
-Finish a shooting practice game with sinking, victory, score and accuracy. Assess the student's explanation as well as the working result.
+| Minutes | Pages | Activity |
+|---|---:|---|
+| 0–10 | 1 | Play the reference result and predict one action. |
+| 10–25 | 2–4 | Warm-up, worked example and mission map. |
+| 25–45 | 5 | Task A. Predict, edit, run and compare. |
+| 45–70 | 6–7 | Task B. Predict, edit, run and trace the reason. |
+| 70–80 | 8 | Ten-minute break. |
+| 80–100 | 9 | Task C. Apply the idea to the bigger result. |
+| 100–110 | 10–11 | Partner challenge and debugging. |
+| 110–120 | 12 | Individual show-and-tell. |
 
-## Before class
+## What to listen for
 
-Copy the whole day06 directory, including assets. Run the starter and reference in the prepared Python 3.13/Pygame 2.6.1 environment. Open the deck offline; N shows notes, O opens the overview. Check the student tasks against the supplied code before distributing it.
+- **Task A.** The original opens in placement with no turn. The edited version opens in battle with Gold's turn. Pressing Space in the original has the same runtime effect.
+- **Task B.** Gold hits and the turn passes to Blue. The second Gold click is blocked. Space gives Blue a hit at (0, 0), then the turn returns to Gold.
+- **Task C.** Gold wins at 340 points. Further clicks cannot change the score. With blue_row = 0, Blue opens at (0, 0) and hits.
+- **Partner challenge.** Gold still scores 340. The one-miss run records 10 shots. That water shot earns zero points and gives Blue a turn.
+- **Individual check.** Name the event that starts battle, the event that ends it and one action that is disallowed in each phase.
 
-The Day 5 shooting practice: ships can be placed and targets can be fired on, but no final score or win state is shown.
+Collect two predictions before opening the answer on each slide.
+Ask students to show the changed line and the effect before moving on.
 
-The local board.py already provides fire and statistics. Read and call them directly. This lesson still has no computer turn and no networking.
-
-## 120-minute lesson
-
-| Minutes | Activity | Evidence |
-|---|---|---|
-| 0–15 | Review hits, misses and duplicate targets | A working Day 5 baseline |
-| 15–35 | Trace fire and predict statistics | Hand-calculated score and accuracy |
-| 35–75 | Add finished phase and statistics display | One full practice game |
-| 75–85 | Break | Save working code |
-| 85–110 | Run the fixed-fleet experiment and partner checks | Evidence for each acceptance case |
-| 110–120 | Demonstrate and explain the bonus | One code-based explanation per student |
-
-Use the deck for short explanations, then return to the editor. Notes on every slide provide prompts and expected answers. If time runs short, finish the core changes and acceptance checks before the optional challenge.
-
-## Demonstration and answer key
-
-A Carrier gives 4×10+50=90. The whole fleet gives 9×10+3×50=240 before the 100-point victory bonus. Any number of misses leaves the final score at 340 but lowers accuracy.
-
-Have students predict before you run the guided experiment in the student lesson. Ask them to point to the responsible line rather than only describe the screen.
-
-## Common difficulties
-
-If score increases every frame, the student is accumulating a display value: derive it from statistics and phase. If sinking is counted twice, check that sunk is one recorded result, not a second shot. If accuracy crashes on an empty dictionary, use the supplied statistics function.
-
-## Assessment and support
-
-Minimum: run the supplied code, make the core edit with guidance, and explain one input/output example. Standard: complete the core task independently and verify the acceptance list. Extension: finish the optional challenge and help a partner diagnose a problem through questions.
-
-For pairs, use driver and navigator roles and swap halfway through the implementation block. Each learner saves their own result. With an odd number, the third student records predictions and checks, then rotates roles.
-
-Exit question: Explain how a sunk result differs from a hit, and why the victory bonus stays 100 even after many frames.
-
-Save the working source, a screenshot or terminal transcript, and one expected/actual check. Use these for the next lesson's recap.
+[Open the deck](day06.html) · [Files and exact edits](../days/day06/increments/README.md)

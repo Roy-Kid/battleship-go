@@ -1,4 +1,3 @@
-import sys
 import pygame
 
 # Import client
@@ -46,8 +45,6 @@ class Intro:
             else:
                 gui_item['item'].draw(window)
 
-        pygame.display.update()
-
     def connect_to_server(self) -> None:
         """ This function creates a client to connect to game server. """
 
@@ -90,10 +87,6 @@ class Intro:
 
         self.gui_items['conn_label']['item'].move_label(label_offset)
     
-    def is_client_disconnected(self) -> bool:
-        """ This function checks if client is disconnected. """
-        return self.states['client'] and self.states['client'].is_disconnected
-    
     def all_players_connected(self) -> bool:
         """
           This function fetchs game status from server
@@ -106,24 +99,13 @@ class Intro:
         
         return False
     
-    def process_events(self) -> None:
+    def process_events(self, events) -> dict:
         """
           This function handles pygame events related
           to current stage.
         """
         
-        if self.is_client_disconnected():
-            pygame.quit()
-            sys.exit()
-
-        for event in pygame.event.get():
-            if event.type == pygame.QUIT:
-                if self.states['client']:
-                    self.states['client'].disconnect()
-
-                pygame.quit()
-                sys.exit()
-            
+        for event in events:
             if self.gui_items['username_input']['enabled']:
                 self.gui_items['username_input']['item'].handle_input_events(
                     event)

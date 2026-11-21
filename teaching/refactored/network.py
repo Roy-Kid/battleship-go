@@ -28,46 +28,71 @@ def receive_message(stream):
 
 
 class Connection:
+    """Remote session. The game thread applies incoming snapshots in tick()."""
+
     def __init__(self, host, port, name):
         self.state = None
         self.error = ''
         self.fatal = False
+        self.pending = set()
         self.commands = queue.Queue(maxsize=8)
+        self.responses = queue.Queue()
         self.stop = threading.Event()
         self.socket = None
         self.thread = threading.Thread(target=self._run, args=(host, port, name), daemon=True)
         self.thread.start()
 
-    def submit(self, action, **data):
-        try:
-            self.commands.put_nowait({'action': action, **data})
-        except queue.Full:
-            self.error = 'Please wait for the server.'
+    def ready(self, fleet):
+        return self._submit('ready', fleet=fleet)
+
+    def attack(self, x, y):
+        return self._submit('attack', x=x, y=y)
+
+    def rematch(self):
+        return self._submit('rematch')
+
+    def _submit(self, action, **data):
+        if self.fatal or self.pending:
+            return False
+        self.error = ''
+        self.pending.add(action)
+        self.commands.put_nowait({'action': action, **data})
+        return True
+
+    def tick(self):
+        while True:
+            try:
+                action, response = self.responses.get_nowait()
+            except queue.Empty:
+                return
+            self.pending.discard(action)
+            if 'state' in response:
+                self.state = response['state']
+            if action != 'state' or response.get('error'):
+                self.error = response.get('error', '')
+            if response.get('fatal'):
+                self.fatal = True
+                self.pending.clear()
 
     def _run(self, host, port, name):
         try:
             with socket.create_connection((host, port), timeout=5) as sock:
                 self.socket = sock
-                sock.settimeout(5)
                 with sock.makefile('rwb') as stream:
-                    send_message(stream, {'action': 'join', 'name': name})
+                    command = {'action': 'join', 'name': name}
                     while not self.stop.is_set():
+                        send_message(stream, command)
                         response = receive_message(stream)
-                        if response.get('state'):
-                            self.state = response['state']
-                        self.error = response.get('error', '')
+                        self.responses.put((command['action'], response))
                         if response.get('fatal'):
-                            self.fatal = True
                             break
                         try:
                             command = self.commands.get(timeout=0.15)
                         except queue.Empty:
                             command = {'action': 'state'}
-                        send_message(stream, command)
-        except (OSError, ValueError, ConnectionError) as error:
+        except (OSError, ValueError) as error:
             if not self.stop.is_set():
-                self.error = f'Disconnected: {error}'
-                self.fatal = True
+                self.responses.put(('', {'error': f'Disconnected: {error}', 'fatal': True}))
 
     def close(self):
         self.stop.set()

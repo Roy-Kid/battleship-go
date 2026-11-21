@@ -1,0 +1,31 @@
+/* The later lessons use the same 1280 × 720 stage and navigation as Day 2. */
+.later-cover .content {
+    grid-template-columns: 1fr 530px;
+    gap: 40px;
+}
+.later-cover h1 { font-size: 62px; line-height: 1.08; }
+.later-cover figure { margin: 0; min-width: 0; }
+.later-cover img {
+    width: 100%;
+    border: 2px solid #83b9c2;
+    border-radius: 10px;
+}
+.later-cover figcaption { color: #c3e0e7; font-size: 19px; margin-top: 12px; }
+.later-cover pre { font-size: 21px; background: #0b2637; }
+.later-slide .prompt {
+    border-left: 5px solid #ef8069;
+    color: #00666d;
+    font-size: 26px;
+    font-weight: 650;
+    padding: 0 16px;
+}
+.later-slide h2 { margin-bottom: 20px; }
+.later-slide .mission-file { color: #4d6a79; font-size: 19px; margin: 12px 0; }
+.later-slide .mission-file code { font-size: 1em; }
+.later-slide .edit-card { color: #10374a; background: #deecee; border-radius: 7px; padding: 15px 19px; }
+.later-slide pre { font-size: 23px; line-height: 1.38; padding: 18px 24px; margin: 16px 0; }
+.later-slide details { font-size: 22px; padding: 12px 18px; margin-top: 16px; }
+.later-slide details p { font-size: 22px; line-height: 1.42; }
+.later-slide .compact td, .later-slide .compact th { padding: 11px 12px; }
+.later-slide .definition { font-size: 30px; max-width: 990px; line-height: 1.55; }
+.later-slide .break-number { line-height: 1.1; }

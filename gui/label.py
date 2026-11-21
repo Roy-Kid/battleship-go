@@ -1,7 +1,7 @@
 import pygame
 from typing import Tuple
 
-pygame.font.init()
+from teaching.window import Window
 
 
 class Label:
@@ -18,8 +18,7 @@ class Label:
         self.pos_x = pos_x
         self.pos_y = pos_y
         self.font_size = font_size
-        self.font = pygame.font.Font(
-            'assets/fonts/CascadiaCode-SemiBold.ttf', self.font_size)
+        self.font = Window.font(self.font_size)
 
         # Define colors
         self.text_color = text_color

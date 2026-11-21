@@ -1,56 +1,50 @@
-# Day 8 teacher guide: Serialization
+# Day 8 teacher guide · Serialization
 
-**One core concept: serialization.** Serialization converts structured data into a representation that can be stored or transmitted. Deserialization reconstructs the data from that representation.
+**Classroom question.** Can another computer decode your target?
 
-Begin with the definition, work through the example in the student lesson, ask for a prediction, then apply it to the game. Treat other syntax as review or supplied support. The exit explanation is: Distinguish a Python dictionary, JSON text and encoded bytes. Which step reconstructs the dictionary?
+Use three terminals. From increments run python server.py, then python 03_radio_a_partner.py --name Scout and the same command with --name Cruiser. Keep traffic local or use the documented LAN settings. With no connection, act out A and B with partners handing over JSON text.
 
-Audience: beginner students around age 15, 3–5 learners. Duration: 120 minutes. [Student lesson](../days/day08/README.md) · [Slide deck](day08.html) · [Week 2 plan](../week02.md).
+Open the complete checkpoint file with the class. Its game definitions are included above the experiment. Point to the relevant definition, follow the object being created and then run the marked edit. The shared window and rendering support the experiment.
 
-## Learning outcome
+## Two-hour plan
 
-Send named messages between two terminals, then try two classroom computers. Assess the student's explanation as well as the working result.
+| Minutes | Pages | Activity |
+|---|---:|---|
+| 0–10 | 1 | Play the reference result and predict one action. |
+| 10–25 | 2–4 | Warm-up, worked example and mission map. |
+| 25–45 | 5 | Task A. Predict, edit, run and compare. |
+| 45–70 | 6–7 | Task B. Predict, edit, run and trace the reason. |
+| 70–80 | 8 | Ten-minute break. |
+| 80–100 | 9 | Task C. Apply the idea to the bigger result. |
+| 100–110 | 10–11 | Partner challenge and debugging. |
+| 110–120 | 12 | Individual show-and-tell. |
 
-## Before class
+## What to listen for
 
-Copy the whole day08 directory, including assets. Run the starter and reference in the prepared Python 3.13/Pygame 2.6.1 environment. Open the deck offline; N shows notes, O opens the overview. Check the student tasks against the supplied code before distributing it.
+- **Task A.** The JSON text reads {"action": "attack", "x": 6, "y": 2}. The final printed type is str.
+- **Task B.** The decoded target is (8, 2) and the decoded x type is int.
+- **Task C.** When both are connected, the sender sees ACK and the partner sees SIGNAL for the same coordinate. Type 6 2 again to repeat the exchange.
+- **Partner challenge.** The other client should see Båt*Scout and (9, 0) intact. The name and coordinates occupy their own fields.
+- **Individual check.** Point to the Python command, the JSON text and the recovered coordinate. Name which function converts each way.
 
-This is a separate terminal experiment. starter.py already includes connection and receiver support; it does not open a Pygame window.
+Collect two predictions before opening the answer on each slide.
+Ask students to show the changed line and the effect before moving on.
+## Radio room
 
-server.py, network.py, sockets, threads, locking and newline framing are teacher supplied. Students edit the message dictionary and printed text. Keep the name/text schema intact.
+Use three terminals in this directory. Start the server first.
 
-## 120-minute lesson
+```bash
+python server.py
+python 03_radio_a_partner.py --name Scout
+python 03_radio_a_partner.py --name Cruiser
+```
 
-| Minutes | Activity | Evidence |
-|---|---|---|
-| 0–15 | Trace sender → server → receivers | Predict who sees a broadcast |
-| 15–35 | Run three terminals locally | Two clients exchanging messages |
-| 35–75 | Edit text, inspect dictionary/JSON and test Unicode | Saved before/after message |
-| 75–85 | Break | Leave clients or save notes |
-| 85–110 | Teacher-guided LAN connection or local fallback | A partner receives a coordinate report |
-| 110–120 | Explain fields and close clients | One message traced by each student |
+Wait for both clients. Type `6 2` in Scout's terminal. Scout sees ACK and Cruiser sees SIGNAL.
+Type `q` to leave a client. For another computer, start the server with
+`--host 0.0.0.0` and add `--host SERVER_IP` to each client command.
+The default port is 65433. For a single acknowledgement, run
+`python 03_radio_a_partner.py --name Scout --once 6 2` while the server is running.
 
-Use the deck for short explanations, then return to the editor. Notes on every slide provide prompts and expected answers. If time runs short, finish the core changes and acceptance checks before the optional challenge.
+With no network, hand the JSON text from task A to a partner, use that exact text in task B and explain the coordinate recovered.
 
-## Demonstration and answer key
-
-The broadcast goes to all current members, including its sender. A coordinate inside text has no game meaning yet. The newline is framing for the supplied protocol; packet boundaries are not message boundaries.
-
-Have students predict before you run the guided experiment in the student lesson. Ask them to point to the responsible line rather than only describe the screen.
-
-## Common difficulties
-
-Connection refused usually means no server is listening at that address/port. A timeout on the LAN calls for address and firewall checks. Students often run terminal commands inside Python files or forget which file they edited. Keep the local three-terminal fallback ready.
-
-## Assessment and support
-
-Minimum: run the supplied code, make the core edit with guidance, and explain one input/output example. Standard: complete the core task independently and verify the acceptance list. Extension: finish the optional challenge and help a partner diagnose a problem through questions.
-
-For pairs, use driver and navigator roles and swap halfway through the implementation block. Each learner saves their own result. With an odd number, the third student records predictions and checks, then rotates roles.
-
-Exit question: Point to the message dictionary and explain the roles of name, text, server address and port.
-
-Save the working source, a screenshot or terminal transcript, and one expected/actual check. Use these for the next lesson's recap.
-
-## Connection preparation and fallback
-
-Test local connections first, then two classroom computers. Day 8 uses port 65433 and client --host; Days 9–10 use 65432 and --connect. Keep a server plus two clients on one computer as the LAN fallback. If networking is unavailable altogether, use the message trace on paper for Day 8 or integrated solo mode for Days 9–10. Record that a real peer match is still pending; a paper trace or solo game does not establish LAN success.
+[Open the deck](day08.html) · [Files and exact edits](../days/day08/increments/README.md)

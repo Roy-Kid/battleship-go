@@ -3,8 +3,15 @@ import argparse
 import socketserver
 import threading
 import uuid
-from match import Match
-from network import send_message, receive_message
+# Allow both the file path and the package entry point.
+if not __package__:
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from teaching.refactored.match import Match
+from teaching.refactored.network import send_message, receive_message
 
 
 class GameServer(socketserver.ThreadingTCPServer):
@@ -65,14 +72,19 @@ class Handler(socketserver.StreamRequestHandler):
                         self.server.match = Match()
 
 
-if __name__ == '__main__':
+def run():
     parser = argparse.ArgumentParser(description='Battleship classroom server')
     parser.add_argument('--host', default='127.0.0.1')
     parser.add_argument('--port', type=int, default=65432)
     args = parser.parse_args()
     with GameServer((args.host, args.port)) as server:
-        print(f'Server listening on {args.host}:{args.port}. Ctrl+C to stop.', flush=True)
+        host, port = server.server_address
+        print(f'Server listening on {host}:{port}. Ctrl+C to stop.', flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:
             pass
+
+
+if __name__ == '__main__':
+    run()

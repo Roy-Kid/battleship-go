@@ -1,6 +1,6 @@
 import pygame
 
-pygame.font.init()
+from teaching.window import Window
 
 
 class Input:
@@ -22,8 +22,7 @@ class Input:
         self.pos_y = pos_y
         self.width = width
         self.height = height
-        self.font = pygame.font.Font(
-            'assets/fonts/CascadiaCode-SemiBold.ttf', 14)
+        self.font = Window.font(14)
 
         # Input tracking variable
         self.input_text: str = ''

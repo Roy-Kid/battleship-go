@@ -1,73 +1,100 @@
-"""Board rules using plain Python data, without Pygame. Coordinates: (column, row)."""
+"""A board manages placement, occupied cells and incoming shots."""
 import random
 
+from teaching.refactored.ship import LENGTHS, Ship
+
 SIZE = 10
-LENGTHS = {'Carrier': 4, 'Cruiser': 3, 'Scout': 2}
 
 
-def cells(ship):
-    """A ship stores its name, start cell and orientation; the rules determine its length."""
-    length = LENGTHS[ship['name']]
-    return [(ship['x'] + (0 if ship['vertical'] else i),
-             ship['y'] + (i if ship['vertical'] else 0)) for i in range(length)]
-
-
-def can_place(fleet, ship, ignore=None):
-    proposed = cells(ship)
-    occupied = {p for s in fleet if s['name'] != ignore for p in cells(s)}
+def cells_fit(proposed, occupied):
     return all(0 <= x < SIZE and 0 <= y < SIZE and (x, y) not in occupied
                for x, y in proposed)
 
 
-def validate_fleet(fleet):
-    if not isinstance(fleet, list) or len(fleet) != len(LENGTHS):
-        raise ValueError('Place all three ships first.')
-    checked = []
-    for ship in fleet:
-        if not isinstance(ship, dict) or ship.get('name') not in LENGTHS:
-            raise ValueError('Unknown ship.')
-        if any(s['name'] == ship['name'] for s in checked):
-            raise ValueError('Duplicate ship.')
-        if any(type(ship.get(k)) is not int for k in ('x', 'y')) or type(ship.get('vertical')) is not bool:
-            raise ValueError('Invalid ship coordinates.')
-        if not can_place(checked, ship):
-            raise ValueError('Ships overlap or leave the board.')
-        checked.append({k: ship[k] for k in ('name', 'x', 'y', 'vertical')})
-    return checked
+class Board:
+    def __init__(self):
+        self._ships = {}
+        self._shots = {}
 
+    @property
+    def ships(self):
+        return tuple(ship.copy() for ship in self._ships.values())
 
-def random_fleet(rng=None):
-    rng = rng or random
-    fleet = []
-    for name in LENGTHS:
-        choices = [{'name': name, 'x': x, 'y': y, 'vertical': vertical}
-                   for x in range(SIZE) for y in range(SIZE)
-                   for vertical in (False, True)]
-        choices = [s for s in choices if can_place(fleet, s)]
-        fleet.append(rng.choice(choices))
-    return fleet
+    @property
+    def complete(self):
+        return len(self._ships) == len(LENGTHS)
 
+    def inside(self, x, y):
+        return 0 <= x < SIZE and 0 <= y < SIZE
 
-def fire(fleet, shots, x, y):
-    """Record only valid shots. String keys in shots can travel as JSON."""
-    if type(x) is not int or type(y) is not int or not (0 <= x < SIZE and 0 <= y < SIZE):
-        raise ValueError('Aim inside the board.')
-    key = f'{x},{y}'
-    if key in shots:
-        raise ValueError('Already fired here. Choose another cell.')
-    ship = next((s for s in fleet if (x, y) in cells(s)), None)
-    result = {'kind': 'miss', 'ship': None}
-    if ship:
-        result = {'kind': 'hit', 'ship': ship['name']}
-        if all(f'{a},{b}' in shots or (a, b) == (x, y) for a, b in cells(ship)):
-            result['kind'] = 'sunk'
-    shots[key] = result
-    return result
+    def can_place(self, ship):
+        occupied = {cell for other in self._ships.values()
+                    if other.name != ship.name for cell in other.cells()}
+        return cells_fit(ship.cells(), occupied)
 
+    def place(self, ship):
+        if self._shots or not self.can_place(ship):
+            return False
+        self._ships[ship.name] = ship.copy()
+        return True
 
-def statistics(shots):
-    hits = sum(s['kind'] != 'miss' for s in shots.values())
-    sunk = sum(s['kind'] == 'sunk' for s in shots.values())
-    return {'shots': len(shots), 'hits': hits, 'sunk': sunk,
-            'accuracy': round(100 * hits / len(shots)) if shots else 0,
-            'score': hits * 10 + sunk * 50}
+    def fleet_records(self):
+        return [ship.to_record() for ship in self._ships.values()]
+
+    @classmethod
+    def from_fleet(cls, records):
+        if not isinstance(records, list) or len(records) != len(LENGTHS):
+            raise ValueError('Place all three ships first.')
+        board = cls()
+        for record in records:
+            ship = Ship.from_record(record)
+            if ship.name in board._ships:
+                raise ValueError('Duplicate ship.')
+            if not board.place(ship):
+                raise ValueError('Ships overlap or leave the board.')
+        return board
+
+    @classmethod
+    def random_fleet(cls, rng=None):
+        rng = random if rng is None else rng
+        board = cls()
+        for name in LENGTHS:
+            candidates = [Ship(name, x, y, vertical)
+                          for x in range(SIZE) for y in range(SIZE)
+                          for vertical in (False, True)]
+            choices = [ship for ship in candidates if board.can_place(ship)]
+            board.place(rng.choice(choices))
+        return board
+
+    @property
+    def targeted_cells(self):
+        return set(self._shots)
+
+    def receive_shot(self, x, y):
+        if type(x) is not int or type(y) is not int or not self.inside(x, y):
+            raise ValueError('Aim inside the board.')
+        target = (x, y)
+        # Reject a repeat before changing the board.
+        if target in self._shots:
+            raise ValueError('Already fired here. Choose another cell.')
+        result = {'kind': 'miss', 'ship': None}
+        for ship in self._ships.values():
+            covered = ship.cells()
+            if target in covered:
+                result = {'kind': 'hit', 'ship': ship.name}
+                if all(cell == target or cell in self._shots for cell in covered):
+                    result['kind'] = 'sunk'
+                break
+        self._shots[target] = result
+        return result.copy()
+
+    def shot_report(self):
+        return {f'{x},{y}': shot.copy() for (x, y), shot in self._shots.items()}
+
+    def statistics(self):
+        shots = len(self._shots)
+        hits = sum(shot['kind'] != 'miss' for shot in self._shots.values())
+        sunk = sum(shot['kind'] == 'sunk' for shot in self._shots.values())
+        return {'shots': shots, 'hits': hits, 'sunk': sunk,
+                'accuracy': round(100 * hits / shots) if shots else 0,
+                'score': hits * 10 + sunk * 50}

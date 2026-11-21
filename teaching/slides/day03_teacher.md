@@ -1,35 +1,33 @@
-# Day 3 teacher guide: Loops
+# Day 3 teacher guide · Classes and objects
 
-**One core concept: loops.** A loop repeats a block of instructions. A for loop visits each item in an iterable, such as range(11).
+**Classroom question.** Two ships. One class. Whose orders are these?
 
-[Student lesson](../days/day03/README.md) · [Slides](day03.html). Audience: 3–5 beginner students around age 15. Duration: 120 minutes.
+Start with the Day 2 fleet screenshot available. Show the two forms of cells lookup on page 3. Read the Ship.__init__ example with the class. The Pygame drawing is provided.
 
-## Preparation
+Open the complete checkpoint file with the class. Its game definitions are included above the experiment. Point to the relevant definition, follow the object being created and then run the marked edit. The shared window and rendering support the experiment.
 
-Copy the entire daily directory, including assets. Run its starter and reference with the course Python environment. Open the HTML deck with the shared theme.css and presentation.js alongside it. N shows slide notes. Introduce the definition before showing game code.
+## Two-hour plan
 
-## Two-hour schedule
+| Minutes | Pages | Activity |
+|---|---:|---|
+| 0–10 | 1 | Play the reference result and predict one action. |
+| 10–25 | 2–4 | Warm-up, worked example and mission map. |
+| 25–45 | 5 | Task A. Predict, edit, run and compare. |
+| 45–70 | 6–7 | Task B. Predict, edit, run and trace the reason. |
+| 70–80 | 8 | Ten-minute break. |
+| 80–100 | 9 | Task C. Apply the idea to the bigger result. |
+| 100–110 | 10–11 | Partner challenge and debugging. |
+| 110–120 | 12 | Individual show-and-tell. |
 
-| Minutes | Activity | Evidence |
-|---|---|---|
-| 0–15 | Recall the previous concept and show today's game result | Student identifies the data being changed |
-| 15–35 | Trace range and count repetitions | Prediction before execution |
-| 35–75 | Draw board lines using a loop | Working student change |
-| 75–85 | Break | Saved source |
-| 85–110 | Predict line counts and highlight valid cells | Recorded expected/actual behavior |
-| 110–120 | Explain the concept and demonstrate | Independent exit answer |
+## What to listen for
 
-## Example and explanation
+- **Task A.** The two cells become (2, 3) and (3, 3). The name and direction stay the same.
+- **Task B.** The anchor stays at (4, 1) and the second cell becomes (4, 2). Press R to rotate back.
+- **Task C.** Cruiser is gold. It turns to (6, 2), (7, 2), (8, 2). Scout still covers (4, 1) and (5, 1).
+- **Partner challenge.** Scout turns to (4, 1) and (4, 2). Cruiser stays at (6, 2), (7, 2), (8, 2) after task C.
+- **Individual check.** Point to the class, one object, an attribute and one method call. Explain what self refers to during that call.
 
-```python
-for i in range(11):
-    print(i)  # 0 through 10: eleven iterations
-```
+Collect two predictions before opening the answer on each slide.
+Ask students to show the changed line and the effect before moving on.
 
-Ask students to predict, run and explain this example before applying it to the game. Keep unfamiliar event, drawing and timing support supplied. Use the student lesson for the exact game edits.
-
-Exit question: Why does a ten-cell board need eleven boundary lines? What changes if range(11) becomes range(10)?
-
-## Assessment
-
-Minimum: explain the definition in their own words and complete the smallest example with guidance. Standard: independently apply it to the game and justify the expected result. Extension: transfer the concept to a second example. Ask questions while a partner diagnoses; each student saves and explains their own file.
+[Open the deck](day03.html) · [Files and exact edits](../days/day03/increments/README.md)

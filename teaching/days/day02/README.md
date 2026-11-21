@@ -6,7 +6,7 @@ The main route is 01_position.py → 02_ship_record.py → 03_fleet.py. The scal
 
 | PPT pages | File | Focus |
 |---|---|---|
-| 4 | increments/01_position.py line 24 | Select a board cell with a tuple |
+| 4 | increments/01_position.py line 15 | Select a board cell with a tuple |
 | 5–8 | increments/02_ship_record.py | Move, rotate and change the type of one ship |
 | 10–13 | increments/03_fleet.py | Change selected fleet records and verify independence |
 | 15–17, optional | increments/data_structures.py | List operations, shared references and sets |
@@ -19,4 +19,4 @@ Run the files in the order above using the course Python environment. Save and r
 
 [Teacher guide](../../slides/day02_teacher.md)
 
-main.py is the fleet reference. starter.py and increments/00_scalars.py provide the short scalar comparison. Keep the supplied assets, board.py and requirements.txt with the code.
+main.py is the fleet reference. starter.py and increments/00_scalars.py provide the short scalar comparison. Keep this lesson inside the full teaching folder.

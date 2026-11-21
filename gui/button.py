@@ -1,7 +1,7 @@
 import pygame
 from typing import Tuple
 
-pygame.font.init()
+from teaching.window import Window
 
 
 class Button:
@@ -32,8 +32,7 @@ class Button:
         self.current_top_color = btn_color
         self.top_hover_color = btn_hover_color
         self.bottom_color = btn_bottom_color
-        self.font = pygame.font.Font(
-            'assets/fonts/CascadiaCode-SemiBold.ttf', 14)
+        self.font = Window.font(14)
 
         # Elevation and radius
         self.elevation = elevation

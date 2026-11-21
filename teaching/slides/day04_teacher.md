@@ -1,36 +1,33 @@
-# Day 4 teacher guide: Functions
+# Day 4 teacher guide · Object composition
 
-**One core concept: functions.** A function is a named block of instructions that can receive arguments and return a result.
+**Classroom question.** Can these ships share one board without colliding?
 
-[Student lesson](../days/day04/README.md) · [Slides](day04.html). Audience: 3–5 beginner students around age 15. Duration: 120 minutes.
+Draw a small paper grid and use two strips as ships. Review tuple coordinates. If a student asks, show how place() writes to the collection only after validation.
 
-## Preparation
+Open the complete checkpoint file with the class. Its game definitions are included above the experiment. Point to the relevant definition, follow the object being created and then run the marked edit. The shared window and rendering support the experiment.
 
-Copy the entire daily directory, including assets. Run its starter and reference with the course Python environment. Open the HTML deck with the shared theme.css and presentation.js alongside it. N shows slide notes. Introduce the definition before showing game code.
+## Two-hour plan
 
-## Two-hour schedule
+| Minutes | Pages | Activity |
+|---|---:|---|
+| 0–10 | 1 | Play the reference result and predict one action. |
+| 10–25 | 2–4 | Warm-up, worked example and mission map. |
+| 25–45 | 5 | Task A. Predict, edit, run and compare. |
+| 45–70 | 6–7 | Task B. Predict, edit, run and trace the reason. |
+| 70–80 | 8 | Ten-minute break. |
+| 80–100 | 9 | Task C. Apply the idea to the bigger result. |
+| 100–110 | 10–11 | Partner challenge and debugging. |
+| 110–120 | 12 | Individual show-and-tell. |
 
-| Minutes | Activity | Evidence |
-|---|---|---|
-| 0–15 | Recall the previous concept and show today's game result | Student identifies the data being changed |
-| 15–35 | Trace arguments and returned values | Prediction before execution |
-| 35–75 | Call cells and can_place for placement | Working student change |
-| 75–85 | Break | Saved source |
-| 85–110 | Explain a successful and rejected placement | Recorded expected/actual behavior |
-| 110–120 | Explain the concept and demonstrate | Independent exit answer |
+## What to listen for
 
-## Example and explanation
+- **Task A.** One board holds two ships. The panel lists Scout and Cruiser.
+- **Task B.** The new Scout covers (8, 1) and (9, 1). A start at (9, 1) would need column 10.
+- **Task C.** The first overlaps Cruiser at (6, 2). The second succeeds, giving Scout (4, 5) and (5, 5).
+- **Partner challenge.** Row 7 works and uses rows 7, 8 and 9. Row 8 needs row 10, so the board rejects it.
+- **Individual check.** Explain what the Ship can calculate by itself and what the Board checks before accepting a placement.
 
-```python
-from board import cells
-ship = {'name': 'Scout', 'x': 2, 'y': 3, 'vertical': False}
-print(cells(ship))  # [(2, 3), (3, 3)]
-```
+Collect two predictions before opening the answer on each slide.
+Ask students to show the changed line and the effect before moving on.
 
-Ask students to predict, run and explain this example before applying it to the game. Keep unfamiliar event, drawing and timing support supplied. Use the student lesson for the exact game edits.
-
-Exit question: Identify the argument and returned value in cells(ship). Explain how can_place uses its result.
-
-## Assessment
-
-Minimum: explain the definition in their own words and complete the smallest example with guidance. Standard: independently apply it to the game and justify the expected result. Extension: transfer the concept to a second example. Ask questions while a partner diagnoses; each student saves and explains their own file.
+[Open the deck](day04.html) · [Files and exact edits](../days/day04/increments/README.md)

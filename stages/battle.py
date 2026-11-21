@@ -1,4 +1,3 @@
-import sys
 import pygame
 from typing import List, Union
 
@@ -57,16 +56,9 @@ class Battle:
             else:
                 self.map_widget.enemy_map.draw_selected_tile(window)
 
-        pygame.display.update()
-
     def load_client(self, client: Client) -> None:
         """ This function loads connected client to current stage. """
         self.states['client'] = client
-
-    def is_client_disconnected(self) -> bool:
-        """ This function checks if client is disconnected. """
-        return ((self.states['client'] and self.states['client'].is_disconnected)
-                or not self.states['client'])
 
     def attack_enemy_ship(self, event: pygame.event.Event, grid: Grid) -> None:
         """
@@ -148,26 +140,15 @@ class Battle:
 
         self.gui_items['turn_label']['item'].move_label(label_offset)
 
-    def process_events(self) -> dict:
+    def process_events(self, events) -> dict:
         """
           This function handles pygame events related
           to current stage.
         """
 
-        if self.is_client_disconnected():
-            pygame.quit()
-            sys.exit()
-
         is_my_turn = self.states['client'].is_my_turn()
 
-        for event in pygame.event.get():
-            if event.type == pygame.QUIT:
-                if self.states['client']:
-                    self.states['client'].disconnect()
-
-                pygame.quit()
-                sys.exit()
-
+        for event in events:
             if self.states['maps_ships_loaded']:
                 if self.__ally_tab_selected():
                     self.gui_items['ships']['enabled'] = True

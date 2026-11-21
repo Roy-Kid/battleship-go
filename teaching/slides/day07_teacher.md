@@ -1,52 +1,33 @@
-# Day 7 teacher guide: Algorithms
+# Day 7 teacher guide · Algorithms
 
-**One core concept: algorithms.** An algorithm is a precise sequence of steps for solving a problem. Its inputs and rules determine the permitted outputs.
+**Classroom question.** The computer has a hundred cells to choose from. Which ones should it skip?
 
-Begin with the definition, work through the example in the student lesson, ask for a prediction, then apply it to the game. Treat other syntax as review or supplied support. The exit explanation is: Explain the select-untried-target algorithm as input, steps and output. Why can it never repeat a recorded target?
+Have four paper cards for the warm-up. The first two tasks use a fixed random seed so the classroom examples can be replayed. Allow a full solo round after task C.
 
-Audience: beginner students around age 15, 3–5 learners. Duration: 120 minutes. [Student lesson](../days/day07/README.md) · [Slide deck](day07.html) · [Week 2 plan](../week02.md).
+Open the complete checkpoint file with the class. Its game definitions are included above the experiment. Point to the relevant definition, follow the object being created and then run the marked edit. The shared window and rendering support the experiment.
 
-## Learning outcome
+## Two-hour plan
 
-Alternate valid shots with a computer that chooses an untried cell. Assess the student's explanation as well as the working result.
+| Minutes | Pages | Activity |
+|---|---:|---|
+| 0–10 | 1 | Play the reference result and predict one action. |
+| 10–25 | 2–4 | Warm-up, worked example and mission map. |
+| 25–45 | 5 | Task A. Predict, edit, run and compare. |
+| 45–70 | 6–7 | Task B. Predict, edit, run and trace the reason. |
+| 70–80 | 8 | Ten-minute break. |
+| 80–100 | 9 | Task C. Apply the idea to the bigger result. |
+| 100–110 | 10–11 | Partner challenge and debugging. |
+| 110–120 | 12 | Individual show-and-tell. |
 
-## Before class
+## What to listen for
 
-Copy the whole day07 directory, including assets. Run the starter and reference in the prepared Python 3.13/Pygame 2.6.1 environment. Open the deck offline; N shows notes, O opens the overview. Check the student tasks against the supplied code before distributing it.
+- **Task A.** The candidate outlines are (0, 0), (2, 3) and (8, 2). The marker never lands at (4, 4).
+- **Task B.** The original water marker is now at (9, 9). Three new picks leave 96 candidates.
+- **Task C.** Enemy turn stays visible until the response. The next incoming marker is at a new cell. Then your turn resumes.
+- **Partner challenge.** The three incoming cells are distinct. LocalSession gives ComputerOpponent the set of previous targets before each choice.
+- **Individual check.** Say the two steps of the targeting algorithm. Explain what information LocalSession gives the opponent.
 
-The completed Day 6 game, including score and victory, is provided in starter.py.
+Collect two predictions before opening the answer on each slide.
+Ask students to show the changed line and the effect before moving on.
 
-Keep drawing and board.py. The teacher supplies the candidate-list comprehension and explains its meaning. Use pygame.time.get_ticks for the 600 ms delay; the game loop must keep processing events.
-
-## 120-minute lesson
-
-| Minutes | Activity | Evidence |
-|---|---|---|
-| 0–15 | Replay Day 6 and identify missing opponent behavior | Baseline win and score |
-| 15–35 | Trace two turns on paper | Correct shots/incoming distinction |
-| 35–75 | Add turn guard, deadline and computer attack | One player/computer exchange |
-| 75–85 | Break | Save |
-| 85–110 | Check duplicates, timing and both outcomes | Partner records results |
-| 110–120 | Demonstrate turn control | Explain one guard and one state update |
-
-Use the deck for short explanations, then return to the editor. Notes on every slide provide prompts and expected answers. If time runs short, finish the core changes and acceptance checks before the optional challenge.
-
-## Demonstration and answer key
-
-The enemy chooses cells on your board, so incoming is its history. After n distinct incoming shots there are 100−n candidates. The 600 ms deadline delays the action while the main loop keeps handling input and drawing.
-
-Have students predict before you run the guided experiment in the student lesson. Ask them to point to the responsible line rather than only describe the screen.
-
-## Common difficulties
-
-If the computer fires every frame, check the my_turn update. If nothing happens until the mouse moves, the computer block is nested inside the event loop. If an incoming marker is hidden, draw it after the ship. Keep the phase guard so no response occurs after a winning shot.
-
-## Assessment and support
-
-Minimum: run the supplied code, make the core edit with guidance, and explain one input/output example. Standard: complete the core task independently and verify the acceptance list. Extension: finish the optional challenge and help a partner diagnose a problem through questions.
-
-For pairs, use driver and navigator roles and swap halfway through the implementation block. Each learner saves their own result. With an odd number, the third student records predictions and checks, then rotates roles.
-
-Exit question: Why does the computer choose from incoming rather than shots? Why is the deadline check outside the event loop?
-
-Save the working source, a screenshot or terminal transcript, and one expected/actual check. Use these for the next lesson's recap.
+[Open the deck](day07.html) · [Files and exact edits](../days/day07/increments/README.md)

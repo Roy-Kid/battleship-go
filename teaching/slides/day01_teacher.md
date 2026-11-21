@@ -4,16 +4,16 @@
 
 Begin with the definition, work through the example in the student lesson, ask for a prediction, then apply it to the game. Treat other syntax as review or supplied support. The exit explanation is: Identify the data, operation and result in x = x + 40. Predict before running.
 
-Use the [incremental experiments](../days/day01/increments/README.md) and their 120-minute schedule by default. Play 03 first, then teach the complete scene in 01, transforms in 02, and combination and controls in 03. The single-file route below remains an alternative; choose slides as needed.
+Use the [incremental experiments](../days/day01/increments/README.md) and their 120-minute schedule by default. Play 03 first. Slides 29, 30 and 32 match the scene, transform and controls experiments. Slide 31 is the break reminder. The single-file route below remains an alternative; choose slides as needed.
 
 Goal: each student runs a program, displays a ship, changes its coordinates and explains the result. Optional extensions are not required for passing the lesson.
 
 ## Before class
 
 1. Prepare Python 3.13, Pygame 2.6.1 and an editor on each machine. Run `python teaching/days/day01/starter.py` to see the sea, then main.py to see the ship.
-2. Copy the whole day01 folder, including assets, to each student's workspace. Supply a working starting point rather than asking them to copy initialization code.
+2. Give each student a working copy of the full teaching folder. Supply a working starting point rather than asking them to copy initialization code.
 3. Open day01.html in a browser. Arrows navigate, N shows notes, O opens the overview, F toggles full screen. Keep the slides folder together for offline use.
-4. The game loop, asset paths and initial scaling are supplied support. Leave time for independent editing.
+4. The shared window and assets are supplied support. Leave time for independent editing.
 
 ## Alternative single-file schedule
 
@@ -32,7 +32,7 @@ The deck has 48 slides. Its core teaches data and operations; the final eleven s
 ## Files and teaching prompts
 
 - `python_basics.py`: use print, numbers/strings, arithmetic and assignment for the core concept. Tuple syntax is preview; conditionals, loops and function definitions are optional references.
-- `starter.py`: insert `screen.blit(ship, (x, y))` after the sea drawing and before refresh.
+- `starter.py`: insert `screen.blit(ship, (x, y))` after the sea drawing inside draw.
 - `main.py`: combined reference for demonstration; students first make their own edits.
 
 Ask why `x = x + 40` works: read the old value, calculate, then assign. Ask where print appears (terminal) and where blit draws (window). If background color changes are invisible, the sea covers it; comment out the sea drawing. Change one value at a time to explain cause and effect. `(200, 180)` locates the top-left corner, not the center. A top-left corner at `(0,0)` does not place the entire ship off screen; its dimensions also matter.
@@ -47,4 +47,4 @@ For 3–5 students, allow around a minute each to demonstrate. Assess whether th
 
 ## After class
 
-Save each student's starter.py and a screenshot. Continue from their own version next lesson; day02/starter.py is a recovery point. Do not require memorization of the event loop or networking concepts.
+Save each student's edited experiment or starter.py and a screenshot. Continue from their own version next lesson; day02/starter.py is a recovery point. Do not require memorization of the event loop or networking concepts.

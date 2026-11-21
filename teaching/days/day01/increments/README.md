@@ -19,7 +19,7 @@ Run `python 01_scene.py` to see the sea and ship.
 - Swap the two drawing lines: drawing order and occlusion.
 - Comment out the sea drawing, then change background: comments and RGB colors.
 
-Position means the image's top-left corner here. The supplied window setup and loop keep the scene visible.
+Position gives the top-left corner. The ship sails right one pixel per frame. Comment out `x = x + 1` to compare still frames.
 
 ## Stage 2: transform an image
 
@@ -42,7 +42,7 @@ Run `python 03_combined.py` or `python main.py` in the parent folder. Follow the
 4. E: draw sea, then ship, then refresh.
 5. C is optional: check held arrows each frame to preview Day 2 movement.
 
-Keep one window and one loop. Move the core statements instead of pasting three complete programs together. Initialize variables before while; handle key presses inside the event loop; draw outside for but inside while.
+Keep the one supplied `window.run(frame)` call. Set the starting values before frame. Inside frame, handle key presses and then draw using the updated values.
 
 The combined version positions the image by its center so rotation and scaling keep the center fixed. Stage 1 uses the top-left corner: explain this change explicitly. Scale ranges from 0.5 to 4.0. Moving off screen is allowed; Space resets. The teacher explains int, min/max and %360 as supporting tools.
 
@@ -61,6 +61,6 @@ Use the [HTML deck](../../../slides/day01.html) and `../python_basics.py` as ref
 
 ## Environment and assets
 
-Python 3.13 + Pygame 2.6.1. Copy the entire increments folder, including assets. All three programs accept the teacher-only `--smoke` option to render one frame and exit.
+Python 3.13 + Pygame 2.6.1. Keep the complete teaching folder. Open a terminal in this increments folder. All three programs accept the teacher-only `--smoke` option to render one frame and exit.
 
 Sea: Water+ / ninjikin. Ships: Sea Warfare set. See [course credits](../../../README.md#assets).

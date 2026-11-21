@@ -1,43 +1,81 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Day 6: State machines · Battleship Lab</title><link rel="stylesheet" href="theme.css"></head><body><main id="stage">
-<section class="slide cover lesson-cover" aria-label="Day 6: State machines"><div class="content"><p class="chapter">Battleship Lab · Week 2 · Day 6</p><h1>State machines</h1><p class="lead">Know when a ship sinks, when the game ends, and where the score comes from.</p><p class="muted">Python + Pygame · 120 minutes</p></div><aside>0–5 minutes: show today’s reference result briefly, then ask students to name the new behavior. Follow the linked teacher guide for the full lesson schedule.</aside></section>
-<section class="slide " aria-label="Core concept: state machines"><div class="content"><h2>Core concept: state machines</h2><p class="lead">A state machine represents a program as named states and transitions. An event changes state only when its transition rule allows it.</p><p class="callout">The game is our worked example of this programming concept.</p></div><aside>Begin with this definition. Ask the learner to restate it before tracing the example. Other syntax is review or teacher-supplied support.</aside></section>
-<section class="slide " aria-label="Worked example: state machines"><div class="content"><h2>Worked example: state machines</h2><pre><code>phase = &#x27;battle&#x27;
-sunk = 3
-if phase == &#x27;battle&#x27; and sunk == 3:
-    phase = &#x27;finished&#x27;
-print(phase)  # finished</code></pre><p class="callout">Name the states before and after victory, the event that triggers the transition, and an action forbidden after it.</p></div><aside>Predict first, then run or trace the example. Ask the student to identify the input, operation and result. Use the daily README for the runnable context.</aside></section>
-<section class="slide " aria-label="States, events and transitions"><div class="content"><h2>States, events and transitions</h2><table class="compact"><thead><tr><th>Current state</th><th>Event / condition</th><th>Next state</th></tr></thead><tbody><tr><td>placement</td><td>Enter, with three placed ships</td><td>battle</td></tr><tr><td>placement</td><td>Enter, with an incomplete fleet</td><td>placement</td></tr><tr><td>battle</td><td>Valid shot, fewer than three ships sunk</td><td>battle</td></tr><tr><td>battle</td><td>Valid shot sinks the last ship</td><td>finished</td></tr><tr><td>finished</td><td>Another board click</td><td>finished; attack blocked</td></tr></tbody></table><p class="callout">A state machine defines both permitted changes and actions that must wait.</p></div><aside>Before the coding task: have students trace a sequence of events through the table. The game has an explicit starting state and guarded transitions.</aside></section>
-<section class="slide " aria-label="Trace a legal and an illegal action"><div class="content"><h2>Trace a legal and an illegal action</h2><pre><code>phase = &#x27;placement&#x27;
-# A click is a placement action here.
-phase = &#x27;battle&#x27;
-# A valid target click can now request a shot.
-phase = &#x27;finished&#x27;
-# The same target click must no longer fire.</code></pre><p class="callout">Your phase guard interprets an action in the context of the current state.</p></div><aside>Ask students why the same mouse click can mean different things in different states. Derive the displayed victory bonus from the finished state instead of accumulating it.</aside></section>
-<section class="slide " aria-label="Today’s result"><div class="content"><h2>Today’s result</h2><ol class="task"><li>Recognize miss, hit and sunk.</li><li>End the game when all three ships are sunk.</li><li>Show score, shot count and accuracy.</li></ol><p class="callout">Starting point: day06/starter.py · Reference: main.py</p></div><aside>5–10 minutes: open the starter. It is Day 5 shooting practice. This lesson still has no computer turn.</aside></section>
-<section class="slide " aria-label="Two-hour plan"><div class="content"><h2>Two-hour plan</h2><table class="compact"><thead><tr><th>Minutes</th><th>Activity</th></tr></thead><tbody><tr><td>0–15</td><td>Review valid and repeated shots</td></tr><tr><td>15–35</td><td>Trace results and predict statistics</td></tr><tr><td>35–75</td><td>Add victory and statistics</td></tr><tr><td>75–85</td><td>Break</td></tr><tr><td>85–110</td><td>Fixed-fleet experiment and checks</td></tr><tr><td>110–120</td><td>Explain and demonstrate</td></tr></tbody></table></div><aside>10–15 minutes: check that every student has a complete day06 directory and can run starter.py.</aside></section>
-<section class="slide " aria-label="One dictionary remembers valid shots"><div class="content"><h2>One dictionary remembers valid shots</h2><pre><code>shots = {
-    &#x27;9,9&#x27;: {&#x27;kind&#x27;: &#x27;miss&#x27;, &#x27;ship&#x27;: None},
-    &#x27;0,0&#x27;: {&#x27;kind&#x27;: &#x27;hit&#x27;, &#x27;ship&#x27;: &#x27;Carrier&#x27;},
-}</code></pre><p class="lead">The key identifies a cell. The value records what happened.</p><p class="callout">A repeat target raises ValueError before another record is stored.</p></div><aside>15–20 minutes: ask how many valid shots this dictionary contains: two. Read fire in board.py; use it directly.</aside></section>
-<section class="slide " aria-label="The last occupied cell sinks a ship"><div class="content"><h2>The last occupied cell sinks a ship</h2><table class="compact"><thead><tr><th>Carrier cell hit</th><th>Result</th><th>Hits so far</th><th>Sunk so far</th></tr></thead><tbody><tr><td>First</td><td>hit</td><td>1</td><td>0</td></tr><tr><td>Second</td><td>hit</td><td>2</td><td>0</td></tr><tr><td>Third</td><td>hit</td><td>3</td><td>0</td></tr><tr><td>Fourth</td><td>sunk</td><td>4</td><td>1</td></tr></tbody></table><p class="callout">A sunk result is also a hit. It replaces the final hit result.</p></div><aside>20–25 minutes: trace the all(...) condition in fire. Students need its meaning, not a new implementation.</aside></section>
-<section class="slide " aria-label="Derive the score from records"><div class="content"><h2>Derive the score from records</h2><pre><code>stats = statistics(shots)
-base_score = stats[&#x27;score&#x27;]</code></pre><table class="compact"><thead><tr><th>Event</th><th>Points</th></tr></thead><tbody><tr><td>Each first hit, including a sinking hit</td><td>+10</td></tr><tr><td>Each first sinking</td><td>+50 more</td></tr><tr><td>Victory</td><td>+100 more</td></tr></tbody></table><p class="callout">9 × 10 + 3 × 50 + 100 = <strong>340</strong></p></div><aside>25–30 minutes: one Carrier gives 90 points. Repeated clicks and rendering frames give no points.</aside></section>
-<section class="slide " aria-label="Accuracy needs a zero-shot case"><div class="content"><h2>Accuracy needs a zero-shot case</h2><pre><code># board.py already handles the empty dictionary:
-print(statistics({})[&#x27;accuracy&#x27;])  # 0</code></pre><p class="lead">Accuracy = hits ÷ valid shots × 100, rounded to a whole percent.</p><details><summary>Four hits and one miss?</summary><p class="">4 ÷ 5 × 100 = 80%.</p></details></div><aside>30–35 minutes: call the existing statistics helper. Explain the empty-case branch rather than introducing another formula.</aside></section>
-<section class="slide " aria-label="Core edit 1: finish after three sinkings"><div class="content"><h2>Core edit 1: finish after three sinkings</h2><pre><code>result = fire(enemy, shots, x, y)
-if statistics(shots)[&#x27;sunk&#x27;] == 3:
-    phase = &#x27;finished&#x27;
-    message = &#x27;YOU WIN!&#x27;</code></pre><p class="callout">Place this check after the existing successful fire call. Use the starter’s coordinate expressions.</p><p class="">The existing battle-phase guard then blocks further attacks.</p></div><aside>35–50 minutes: x and y here denote the converted target cell. In the file, retain its existing fire call. Keep the check inside try; rejected shots must not advance state.</aside></section>
-<section class="slide " aria-label="Core edit 2: render current statistics"><div class="content"><h2>Core edit 2: render current statistics</h2><pre><code>stats = statistics(shots)
-score = stats[&#x27;score&#x27;] + (100 if phase == &#x27;finished&#x27;
-                          and stats[&#x27;sunk&#x27;] == 3 else 0)
-text(f&quot;Score {score} | Hits {stats[&#x27;hits&#x27;]}/{stats[&#x27;shots&#x27;]}&quot;,
-     LEFT, 560)</code></pre><p class="callout">Add accuracy with the same stats dictionary.</p></div><aside>50–65 minutes: use the existing text helper. This derives a display value each frame; it does not accumulate the win bonus.</aside></section>
-<section class="slide " aria-label="Predict a fixed-fleet experiment"><div class="content"><h2>Predict a fixed-fleet experiment</h2><ol class="task"><li>Use the practice.py example in today’s README.</li><li>Miss at (9, 9).</li><li>Hit Carrier cells (0, 0), (1, 0), (2, 0), (3, 0).</li><li>Predict shots, hits, sunk, score and accuracy before running.</li></ol><p class="callout">Use board.py directly; no game window is needed for this experiment.</p></div><aside>65–75 minutes: students record their predictions. The complete valid fleet is printed in the student lesson.</aside></section>
-<section class="slide " aria-label="Break · ten minutes"><div class="content"><h2>Break · ten minutes</h2><p class="lead">Save the working game and your prediction.</p><div class="break-number">10:00</div></div><aside>75–85 minutes: use a separate timer. On return, run the fixed-fleet experiment.</aside></section>
-<section class="slide " aria-label="Check the experiment"><div class="content"><h2>Check the experiment</h2><table class="compact"><thead><tr><th>Statistic</th><th>Expected</th></tr></thead><tbody><tr><td>shots</td><td>5</td></tr><tr><td>hits</td><td>4</td></tr><tr><td>sunk</td><td>1</td></tr><tr><td>accuracy</td><td>80%</td></tr><tr><td>base score</td><td>90</td></tr></tbody></table><p class="callout">The full fleet gives 240 base points. Victory adds 100 in the game.</p></div><aside>85–90 minutes: compare each prediction with output. statistics itself does not add the victory bonus.</aside></section>
-<section class="slide " aria-label="Acceptance checks"><div class="content"><h2>Acceptance checks</h2><ol class="task"><li>Before firing: 0 shots, 0% accuracy.</li><li>A ship sinks only on its final cell.</li><li>A repeated target changes no statistics.</li><li>All three ships sunk: 340 points.</li><li>After victory, clicking cannot change the score.</li></ol></div><aside>90–100 minutes: partners perform the checks and record expected/actual results. Use the fixed fleet to avoid guessing while checking rules.</aside></section>
-<section class="slide " aria-label="When the result is wrong"><div class="content"><h2>When the result is wrong</h2><table class="compact"><thead><tr><th>Symptom</th><th>Inspect</th></tr></thead><tbody><tr><td>Score rises every frame</td><td>Derive score; do not add to a running total.</td></tr><tr><td>A ship counts twice</td><td>One cell stores one result.</td></tr><tr><td>Empty statistics crash</td><td>Call the supplied statistics helper.</td></tr><tr><td>Shots continue after victory</td><td>Check phase before accepting attacks.</td></tr></tbody></table></div><aside>100–105 minutes: diagnose through a specific input. Ask students to point to the line that controls the behavior.</aside></section>
-<section class="slide " aria-label="Challenge and exit question"><div class="content"><h2>Challenge and exit question</h2><p class="lead">Add a ships-sunk label from the existing statistics result.</p><ol class="task"><li>Explain hit versus sunk.</li><li>Explain why misses lower accuracy but do not reduce score.</li><li>Show why leaving the win screen open adds no more points.</li></ol></div><aside>105–120 minutes: allow five minutes for the optional label, then individual demonstrations. Save source, one check and a screenshot. Concept check: Name the states before and after victory, the event that triggers the transition, and an action forbidden after it.</aside></section><div id="footer"><span>Battleship Lab · Day 6</span><span id="page"></span></div><div id="progress"></div></main>
-<nav id="toolbar" aria-label="Presentation controls"><button id="previous" aria-label="Previous slide">←</button><button id="next" aria-label="Next slide">→</button><button id="noteButton">Notes N</button><button id="overviewButton">Overview O</button><button id="fullButton">Full screen F</button></nav><div id="notes" aria-live="polite"></div><div id="overview" aria-label="Slide overview"></div><script src="presentation.js"></script></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 6 · State machines · Battleship Lab</title>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<main id="stage">
+<section class="slide cover later-cover" aria-label="Whose turn is it?">
+<div class="content"><div><p class="chapter">Lesson 6 · State machines</p><h1>Whose turn is it?</h1><p class="lead">The same click can be allowed or blocked. What changed?</p></div><figure><img src="day06_game.png" alt="Battleship Lab game screen for lesson 6"><figcaption>Run the reference and try the mission.</figcaption></figure></div>
+<aside>0–10 min. Use coins or cards for the hands-on turn trace. Practice with the visible three-ship training fleet. Give students time to play a perfect and a one-miss round.</aside>
+</section>
+<section class="slide later-slide" aria-label="Today’s idea · State machines">
+<div class="content"><h2>Today’s idea · State machines</h2><p class="prompt">Act out a round as Gold, Blue and the referee. Hand over a turn card only after an accepted shot.</p><p class="definition">A state machine names the current state and the events that can change it. Match tracks the phase and which player may act during battle.</p></div>
+<aside>10–17 min. Let students answer with a sketch, a gesture or an example before introducing the terms.</aside>
+</section>
+<section class="slide later-slide" aria-label="Read an example together">
+<div class="content"><h2>Read an example together</h2><pre><code>placement  →  battle    Both fleets are ready.
+battle     →  battle    A valid shot passes the turn.
+battle     →  finished  The last ship sinks.
+finished  +  click     The match rejects the shot.</code></pre></div>
+<aside>17–22 min. Read one line at a time and ask which value or object changes. Leave the example visible while students answer.</aside>
+</section>
+<section class="slide later-slide" aria-label="Three missions">
+<div class="content"><h2>Three missions</h2><table class="compact"><thead><tr><th>Mission</th><th>Open this file</th></tr></thead><tbody><tr><td>A · Lock both fleets</td><td><code>01_lock_two_fleets.py</code></td></tr><tr><td>B · Hand over the turn</td><td><code>02_pass_the_turn.py</code></td></tr><tr><td>C · Finish a whole round</td><td><code>03_finish_the_match.py</code></td></tr></tbody></table><p class="prompt">Predict → edit → save → run → explain.</p></div>
+<aside>22–25 min. Open teaching/days/day06/increments and point to the labels in the task map.</aside>
+</section>
+<section class="slide later-slide" aria-label="A · Lock both fleets">
+<div class="content"><h2>A · Lock both fleets</h2><p class="mission-file"><code>01_lock_two_fleets.py</code> · Line 294 · Task A</p><p class="edit-card">Remove the # before match.ready(&#x27;blue&#x27;, training_fleet()).</p><p class="prompt">What phase and turn will appear immediately after launch?</p><details><summary>Check your guess</summary><p>The original opens in placement with no turn. The edited version opens in battle with Gold&#x27;s turn. Pressing Space in the original has the same runtime effect.</p></details></div>
+<aside>25–45 min. Ask for two guesses before clicking the reveal. The original opens in placement with no turn. The edited version opens in battle with Gold&#x27;s turn. Pressing Space in the original has the same runtime effect.</aside>
+</section>
+<section class="slide later-slide" aria-label="B · Hand over the turn">
+<div class="content"><h2>B · Hand over the turn</h2><p class="mission-file"><code>02_pass_the_turn.py</code> · Line 296 · Task B</p><p class="edit-card">Change blue_target = (9, 9) to blue_target = (0, 0). Click (0, 0) for Gold, click again, then press Space.</p><p class="prompt">Who may shoot after each action?</p><details><summary>Check your guess</summary><p>Gold hits and the turn passes to Blue. The second Gold click is blocked. Space gives Blue a hit at (0, 0), then the turn returns to Gold.</p></details></div>
+<aside>45–62 min. Ask for two guesses before clicking the reveal. Gold hits and the turn passes to Blue. The second Gold click is blocked. Space gives Blue a hit at (0, 0), then the turn returns to Gold.</aside>
+</section>
+<section class="slide later-slide" aria-label="Trace it before you run">
+<div class="content"><h2>Trace it before you run</h2><p class="prompt">Gold fires twice in a row. What happens on each click?</p><pre><code>if self.phase != &#x27;battle&#x27; or self.turn != identity:
+    raise ValueError(&#x27;Wait for your turn.&#x27;)
+
+result = target.receive_shot(x, y)
+# On a valid shot, finish the match or pass the turn.</code></pre><details><summary>Check your guess</summary><p>The first legal shot is recorded and hands the turn to Blue. The next Gold click is blocked before it reaches the target board.</p></details></div>
+<aside>62–70 min. Have one student point to the deciding line and another explain it.</aside>
+</section>
+<section class="slide later-slide" aria-label="Save. Stretch. Come back.">
+<div class="content"><h2>Save. Stretch. Come back.</h2><p class="break-number">10:00</p></div>
+<aside>70–80 min. Break. Leave task A or B visible in the editor for later comparison.</aside>
+</section>
+<section class="slide later-slide" aria-label="C · Finish a whole round">
+<div class="content"><h2>C · Finish a whole round</h2><p class="mission-file"><code>03_finish_the_match.py</code> · Line 295 · Task C</p><p class="edit-card">Read the default blue_row = 9. Finish one round, then change it to 0 and compare Blue&#x27;s opening shot.</p><p class="prompt">On the default run, predict Gold&#x27;s score after hitting all nine visible ship cells.</p><details><summary>Check your guess</summary><p>Gold wins at 340 points. Further clicks cannot change the score. With blue_row = 0, Blue opens at (0, 0) and hits.</p></details></div>
+<aside>80–100 min. Ask for two guesses before clicking the reveal. Gold wins at 340 points. Further clicks cannot change the score. With blue_row = 0, Blue opens at (0, 0) and hits.</aside>
+</section>
+<section class="slide later-slide" aria-label="Try it with a partner">
+<div class="content"><h2>Try it with a partner</h2><p class="definition">Keep blue_row = 9. Miss once, then hit the nine ship cells. Compare the score and the recorded shot count with the perfect run.</p><details><summary>Check your guess</summary><p>Gold still scores 340. The one-miss run records 10 shots. That water shot earns zero points and gives Blue a turn.</p></details></div>
+<aside>100–107 min. Swap who predicts and who runs the program. Compare the observed and expected result.</aside>
+</section>
+<section class="slide later-slide" aria-label="Follow the clue">
+<div class="content"><h2>Follow the clue</h2><p class="definition">A second Gold click got blocked. Check the Turn line and press Space for Blue in task B. Task C gives Blue its turn automatically.</p></div>
+<aside>107–110 min. Ask for the smallest action that reproduces the symptom. Inspect a single condition or value.</aside>
+</section>
+<section class="slide later-slide" aria-label="Captain’s show-and-tell">
+<div class="content"><h2>Captain’s show-and-tell</h2><p class="definition">Name the event that starts battle, the event that ends it and one action that is disallowed in each phase.</p><p class="callout">Show your line, say what you expected and run it once.</p></div>
+<aside>110–120 min. Give every learner a turn. Accept a spoken explanation or a trace on the board.</aside>
+</section>
+<div id="footer"><span>Battleship Lab · Day 6</span><span id="page"></span></div>
+<div id="progress"></div>
+</main>
+<div id="toolbar" aria-label="Slide controls">
+  <button type="button" id="previous">Previous</button>
+  <button type="button" id="next">Next</button>
+  <button type="button" id="noteButton">Notes</button>
+  <button type="button" id="overviewButton">Overview</button>
+  <button type="button" id="fullButton">Full screen</button>
+</div>
+<div id="notes" role="status"></div>
+<div id="overview"></div>
+<script src="presentation.js"></script>
+</body>
+</html>

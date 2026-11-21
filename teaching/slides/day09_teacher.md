@@ -1,56 +1,53 @@
-# Day 9 teacher guide: Interfaces
+# Day 9 teacher guide · Interfaces
 
-**One core concept: interfaces.** An interface specifies how one part of a program asks another part to do something: the available operations, required inputs and promised results.
+**Classroom question.** Can the fire button work the same way in solo and multiplayer?
 
-Begin with the definition, work through the example in the student lesson, ask for a prediction, then apply it to the game. Treat other syntax as review or supplied support. The exit explanation is: State the inputs, precondition and response for an attack request. Why must clients keep the field names unchanged?
+Reserve one terminal for python server.py. Use two distinct names for text clients with --name and for graphical clients with --connect 127.0.0.1 --name. Close both text clients before starting two graphical clients.
 
-Audience: beginner students around age 15, 3–5 learners. Duration: 120 minutes. [Student lesson](../days/day09/README.md) · [Slide deck](day09.html) · [Week 2 plan](../week02.md).
+Open the complete checkpoint file with the class. Its game definitions are included above the experiment. Point to the relevant definition, follow the object being created and then run the marked edit. The shared window and rendering support the experiment.
 
-## Learning outcome
+## Two-hour plan
 
-Complete a two-player game and trace a click through the server to both clients. Assess the student's explanation as well as the working result.
+| Minutes | Pages | Activity |
+|---|---:|---|
+| 0–10 | 1 | Play the reference result and predict one action. |
+| 10–25 | 2–4 | Warm-up, worked example and mission map. |
+| 25–45 | 5 | Task A. Predict, edit, run and compare. |
+| 45–70 | 6–7 | Task B. Predict, edit, run and trace the reason. |
+| 70–80 | 8 | Ten-minute break. |
+| 80–100 | 9 | Task C. Apply the idea to the bigger result. |
+| 100–110 | 10–11 | Partner challenge and debugging. |
+| 110–120 | 12 | Individual show-and-tell. |
 
-## Before class
+## What to listen for
 
-Copy the whole day09 directory, including assets. Run the starter and reference in the prepared Python 3.13/Pygame 2.6.1 environment. Open the deck offline; N shows notes, O opens the overview. Check the student tasks against the supplied code before distributing it.
+- **Task A.** The key is '4,1'. The result depends on the random fleet. A valid shot passes the turn, so My turn now prints False.
+- **Task B.** The water shot at (9, 9) returns miss. The original target at (0, 0) returns hit. Each client waits for its turn.
+- **Task C.** Placement, Ready and the attack click work the same way. In multiplayer, the other window displays the corresponding incoming marker.
+- **Partner challenge.** Only the current player can make a valid attack. After taking the shot, the corresponding marker shows on both windows and the turn changes.
+- **Individual check.** Trace a click through the session to Match and back to the screen. Say where Match runs in each mode.
 
-starter.py is the Day 7 solo game. It does not accept --connect. main.py is the teacher-supplied integrated version; begin by comparing the two, then edit a personal copy of main.py.
+Collect two predictions before opening the answer on each slide.
+Ask students to show the changed line and the effect before moving on.
+## Two clients
 
-main.py, match.py, network.py and server.py form the integration scaffold. Students read submit calls and state displays; they are not expected to implement the transport or rewrite the entire game.
+Use three terminals in this directory. Keep the server running in the first.
 
-## 120-minute lesson
+```bash
+python server.py
+python 02_try_remote_commands.py --name Gold
+python 02_try_remote_commands.py --name Blue
+```
 
-| Minutes | Activity | Evidence |
-|---|---|---|
-| 0–15 | Compare solo starter with integrated main | Identify familiar behavior |
-| 15–35 | Teacher traces request → Match → snapshot | Annotate one request |
-| 35–75 | Connect two clients, ready and play | A synchronized battle |
-| 75–85 | Break | Keep a saved working file |
-| 85–110 | Change one label; check rematch and disconnect | Partner completes the acceptance list |
-| 110–120 | Explain one server decision | Show the corresponding code path |
+Keep both clients open until both shot reports appear. Then press Enter in both. For the graphical version, keep the server and start two new clients.
 
-Use the deck for short explanations, then return to the editor. Notes on every slide provide prompts and expected answers. If time runs short, finish the core changes and acceptance checks before the optional challenge.
+```bash
+python 03_play_battleship.py --connect 127.0.0.1 --name Gold
+python 03_play_battleship.py --connect 127.0.0.1 --name Blue
+```
 
-## Demonstration and answer key
+Click Random fleet and Ready in both windows. The current player fires on the right board.
+To use two computers, set the host to `0.0.0.0` on the server and use its classroom IP in
+`--host` for the text clients or `--connect` for the graphical clients. Default port is 65432.
 
-The client expresses intent; the server owns the opponent fleet and checks phase, turn, coordinates and history. A snapshot is a player-specific view, not the entire Match object.
-
-Have students predict before you run the guided experiment in the student lesson. Ask them to point to the responsible line rather than only describe the screen.
-
-## Common difficulties
-
-Do not pass --connect to starter.py; it is the standalone Day 7 baseline. If a room is full after testing a disconnect, close both clients so it clears. If an attack seems delayed, wait for a snapshot; changing local state would create two authorities. Teacher demonstration can accelerate a full match by targeting a known test fleet.
-
-## Assessment and support
-
-Minimum: run the supplied code, make the core edit with guidance, and explain one input/output example. Standard: complete the core task independently and verify the acceptance list. Extension: finish the optional challenge and help a partner diagnose a problem through questions.
-
-For pairs, use driver and navigator roles and swap halfway through the implementation block. Each learner saves their own result. With an odd number, the third student records predictions and checks, then rotates roles.
-
-Exit question: Why does the client send an attack request instead of announcing a hit? Name one rule the server checks.
-
-Save the working source, a screenshot or terminal transcript, and one expected/actual check. Use these for the next lesson's recap.
-
-## Connection preparation and fallback
-
-Test local connections first, then two classroom computers. Day 8 uses port 65433 and client --host; Days 9–10 use 65432 and --connect. Keep a server plus two clients on one computer as the LAN fallback. If networking is unavailable altogether, use the message trace on paper for Day 8 or integrated solo mode for Days 9–10. Record that a real peer match is still pending; a paper trace or solo game does not establish LAN success.
+[Open the deck](day09.html) · [Files and exact edits](../days/day09/increments/README.md)

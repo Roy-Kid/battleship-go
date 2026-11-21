@@ -2,7 +2,9 @@
 
 ## English teaching edition
 
-The beginner Python course includes ten independent daily projects, English slides, and a complete Week 2 teaching plan. See [teaching/README.md](teaching/README.md). Run the completed teaching game with `python teaching/refactored/main.py`. The original project is described below.
+Battleship Lab includes ten beginner Python lessons with English HTML slides, teacher guides and runnable exercises. Starting on Day 3, students build the game from Ship, Board and Match objects. See the [course index](teaching/README.md). Run the completed teaching game with `python teaching/refactored/main.py`.
+
+## Original game
 
 Battleship Go is a multiplayer battleship game made in Python using Pygame. Multiplayer uses sockets for connection under the Client-Server architecture.
 
