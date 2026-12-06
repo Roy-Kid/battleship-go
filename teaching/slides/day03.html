@@ -3,76 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Day 3 · Classes and objects · Battleship Lab</title>
+<title>Day 3 · Classes and inheritance · Battleship Lab</title>
 <link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="lesson.css">
 </head>
 <body>
 <main id="stage">
-<section class="slide cover later-cover" aria-label="Give your ships orders!">
-<div class="content"><div><p class="chapter">Lesson 3 · Classes and objects</p><h1>Give your ships orders!</h1><p class="lead">Two ships. One class. Whose orders are these?</p></div><figure><img src="day03_game.png" alt="Battleship Lab game screen for lesson 3"><figcaption>Run the reference and try the mission.</figcaption></figure></div>
-<aside>0–10 min. Start with the Day 2 fleet screenshot available. Show the two forms of cells lookup on page 3. Read the Ship.__init__ example with the class. The Pygame drawing is provided.</aside>
-</section>
-<section class="slide later-slide" aria-label="Today’s idea · Classes and objects">
-<div class="content"><h2>Today’s idea · Classes and objects</h2><p class="prompt">Point to the values that describe where Scout starts. Where do you find its direction?</p><p class="definition">A class defines the data and actions an object can have. Each Ship object has its own name, position and direction. Object-oriented programming groups that data with the methods that use it.</p><pre><code>class Ship:
-    def __init__(self, name, x, y, vertical=False):
-        self.name = name
-        self.x, self.y = x, y
-        self.vertical = vertical</code></pre><p class="muted">When you create a ship, Python calls __init__. self is the new ship.</p></div>
-<aside>10–17 min. Let students answer with a sketch, a gesture or an example before introducing the terms.</aside>
-</section>
-<section class="slide later-slide" aria-label="Read an example together">
-<div class="content"><h2>Read an example together</h2><pre><code># Day 2: a function reads a ship record
-scout = {&#x27;name&#x27;: &#x27;Scout&#x27;, &#x27;x&#x27;: 4, &#x27;y&#x27;: 1, &#x27;vertical&#x27;: False}
-cells(scout)
-
-# Day 3: a Ship object supplies its cells
-scout = Ship(&#x27;Scout&#x27;, 4, 1)
-scout.cells()</code></pre></div>
-<aside>17–22 min. Read one line at a time and ask which value or object changes. Leave the example visible while students answer.</aside>
-</section>
-<section class="slide later-slide" aria-label="Three missions">
-<div class="content"><h2>Three missions</h2><table class="compact"><thead><tr><th>Mission</th><th>Open this file</th></tr></thead><tbody><tr><td>A · Make a Scout</td><td><code>01_make_a_ship.py</code></td></tr><tr><td>B · Give Scout a turn order</td><td><code>02_give_an_order.py</code></td></tr><tr><td>C · Send an order to Cruiser</td><td><code>03_command_two_ships.py</code></td></tr></tbody></table><p class="prompt">Predict → edit → save → run → explain.</p></div>
-<aside>22–25 min. Open teaching/days/day03/increments and point to the labels in the task map.</aside>
-</section>
-<section class="slide later-slide" aria-label="A · Make a Scout">
-<div class="content"><h2>A · Make a Scout</h2><p class="mission-file"><code>01_make_a_ship.py</code> · Line 30 · Task A</p><p class="edit-card">Change Ship(&#x27;Scout&#x27;, 4, 1) to Ship(&#x27;Scout&#x27;, 2, 3).</p><p class="prompt">Before running, point to both cells on the grid.</p><details><summary>Check your guess</summary><p>The two cells become (2, 3) and (3, 3). The name and direction stay the same.</p></details></div>
-<aside>25–45 min. Ask for two guesses before clicking the reveal. The two cells become (2, 3) and (3, 3). The name and direction stay the same.</aside>
-</section>
-<section class="slide later-slide" aria-label="B · Give Scout a turn order">
-<div class="content"><h2>B · Give Scout a turn order</h2><p class="mission-file"><code>02_give_an_order.py</code> · Line 34 · Task B</p><p class="edit-card">Remove the # before scout.rotate() and keep the line indented inside main().</p><p class="prompt">Which cell remains when Scout turns?</p><details><summary>Check your guess</summary><p>The anchor stays at (4, 1) and the second cell becomes (4, 2). Press R to rotate back.</p></details></div>
-<aside>45–62 min. Ask for two guesses before clicking the reveal. The anchor stays at (4, 1) and the second cell becomes (4, 2). Press R to rotate back.</aside>
-</section>
-<section class="slide later-slide" aria-label="Trace it before you run">
-<div class="content"><h2>Trace it before you run</h2><p class="prompt">In the call scout.rotate(), which ship does self refer to?</p><pre><code>class Ship:
-    def rotate(self):
-        self.vertical = not self.vertical
-
-scout.rotate()</code></pre><details><summary>Check your guess</summary><p>Python gives the method Scout as self. Scout stays anchored at (4, 1) and its second cell moves to (4, 2). __init__ gave this ship its own starting values.</p></details></div>
-<aside>62–70 min. Have one student point to the deciding line and another explain it.</aside>
-</section>
-<section class="slide later-slide" aria-label="Save. Stretch. Come back.">
-<div class="content"><h2>Save. Stretch. Come back.</h2><p class="break-number">10:00</p></div>
-<aside>70–80 min. Break. Leave task A or B visible in the editor for later comparison.</aside>
-</section>
-<section class="slide later-slide" aria-label="C · Send an order to Cruiser">
-<div class="content"><h2>C · Send an order to Cruiser</h2><p class="mission-file"><code>03_command_two_ships.py</code> · Line 36 · Task C</p><p class="edit-card">Change selected = 0 to selected = 1. Run again and press R once.</p><p class="prompt">Which ship is gold? Which ship will turn?</p><details><summary>Check your guess</summary><p>Cruiser is gold. It turns to (6, 2), (7, 2), (8, 2). Scout still covers (4, 1) and (5, 1).</p></details></div>
-<aside>80–100 min. Ask for two guesses before clicking the reveal. Cruiser is gold. It turns to (6, 2), (7, 2), (8, 2). Scout still covers (4, 1) and (5, 1).</aside>
-</section>
-<section class="slide later-slide" aria-label="Try it with a partner">
-<div class="content"><h2>Try it with a partner</h2><p class="definition">Press 1, then R. Ask a partner to predict all five occupied cells before you run that order.</p><details><summary>Check your guess</summary><p>Scout turns to (4, 1) and (4, 2). Cruiser stays at (6, 2), (7, 2), (8, 2) after task C.</p></details></div>
-<aside>100–107 min. Swap who predicts and who runs the program. Compare the observed and expected result.</aside>
-</section>
-<section class="slide later-slide" aria-label="Follow the clue">
-<div class="content"><h2>Follow the clue</h2><p class="definition">Both names seem to control Scout. Check whether Cruiser is created with its own Ship(...) call, then inspect fleet[selected].rotate().</p></div>
-<aside>107–110 min. Ask for the smallest action that reproduces the symptom. Inspect a single condition or value.</aside>
-</section>
-<section class="slide later-slide" aria-label="Captain’s show-and-tell">
-<div class="content"><h2>Captain’s show-and-tell</h2><p class="definition">Point to the class, one object, an attribute and one method call. Explain what self refers to during that call.</p><p class="callout">Show your line, say what you expected and run it once.</p></div>
-<aside>110–120 min. Give every learner a turn. Accept a spoken explanation or a trace on the board.</aside>
-</section>
+<section class="slide cover later-cover" aria-label="Classes and inheritance"><div class="content"><div><p class="chapter">Lesson 3</p><h1>Classes and inheritance</h1><p class="lead">Give two ships independent orders.</p></div><figure><img src="day03_game.png" alt="Lesson reference result"></figure></div><aside>0–10 min. Show the reference run and collect predictions.</aside></section>
+<section class="slide later-slide" aria-label="Read the code"><div class="content"><h2>Read the code</h2><p class="definition">A class groups attributes and methods. Each instance has its own attributes. A subclass can reuse initialization and behavior from its parent.</p><pre><code>class Cruiser(Ship):
+    def __init__(self, x, y, vertical=False):
+        super().__init__(&#x27;Cruiser&#x27;, x, y, 1, 3, vertical)</code></pre></div><aside>10–25 min. Trace one example together.</aside></section>
+<section class="slide later-slide" aria-label="Open the playground"><div class="content"><h2>Open the playground</h2><p>Edit only the TODOs in <code>playground/day03.py</code>.</p><pre><code>python -m teaching.playground.day03</code></pre></div><aside>Ask students to predict the result before running.</aside></section>
+<section class="slide later-slide" aria-label="Task A"><div class="content"><h2>Task A</h2><p class="edit-card">Store name, x, y, width, length and vertical on self.</p><details><summary>Check your guess</summary><p>Each object remembers its own values.</p></details></div><aside>Have pairs compare the actual result with their prediction.</aside></section>
+<section class="slide later-slide" aria-label="Task B"><div class="content"><h2>Task B</h2><p class="edit-card">Toggle self.vertical in rotate().</p><details><summary>Check your guess</summary><p>Only the ship receiving the rotate command changes direction.</p></details></div><aside>Have pairs compare the actual result with their prediction.</aside></section>
+<section class="slide later-slide" aria-label="Task C"><div class="content"><h2>Task C</h2><p class="edit-card">Initialize Cruiser through super().</p><details><summary>Check your guess</summary><p>Cruiser gets its fixed size and inherits rotate().</p></details></div><aside>Have pairs compare the actual result with their prediction.</aside></section>
+<section class="slide later-slide" aria-label="Explain what happened"><div class="content"><h2>Explain what happened</h2><p class="prompt">What does self mean in scout.rotate()? What does Cruiser inherit?</p></div><aside>100–120 min. Ask every student to point to a line and explain an observed result.</aside></section>
 <div id="footer"><span>Battleship Lab · Day 3</span><span id="page"></span></div>
 <div id="progress"></div>
+<section class="slide" aria-label="Teacher demonstrations"><div class="content"><h2>Teacher demonstrations</h2><ul><li><a href="../lessons/day03/increments/01_make_a_ship.py">01_make_a_ship</a></li><li><a href="../lessons/day03/increments/02_give_an_order.py">02_give_an_order</a></li><li><a href="../lessons/day03/increments/03_command_two_ships.py">03_command_two_ships</a></li></ul></div><aside>Open a demonstration in VS Code and press F5.</aside></section>
 </main>
 <div id="toolbar" aria-label="Slide controls">
   <button type="button" id="previous">Previous</button>

@@ -9,61 +9,16 @@
 </head>
 <body>
 <main id="stage">
-<section class="slide cover later-cover" aria-label="Can your partner break it?">
-<div class="content"><div><p class="chapter">Lesson 10 · Testing</p><h1>Can your partner break it?</h1><p class="lead">Make a prediction. Catch a bug. Prove the fix.</p></div><figure><img src="day10_game.png" alt="Battleship Lab game screen for lesson 10"><figcaption>Run the reference and try the mission.</figcaption></figure></div>
-<aside>0–10 min. Start with the known assertion failure in 02_find_a_bug.py. Prepare a saved fleet for a quick test win. In any multiplayer demonstration close both clients before opening a fresh room.</aside>
-</section>
-<section class="slide later-slide" aria-label="Today’s idea · Testing">
-<div class="content"><h2>Today’s idea · Testing</h2><p class="prompt">Ask for predictions when Scout takes its first hit, then when that exact cell is tried again.</p><p class="definition">A test starts from known data, performs an action and checks an expected outcome. An assertion fails when the actual result differs from the expectation.</p></div>
-<aside>10–17 min. Let students answer with a sketch, a gesture or an example before introducing the terms.</aside>
-</section>
-<section class="slide later-slide" aria-label="Read an example together">
-<div class="content"><h2>Read an example together</h2><pre><code>board = scout_board()
-actual = board.receive_shot(4, 1)[&#x27;kind&#x27;]
-expected = &#x27;hit&#x27;
-assert actual == expected</code></pre></div>
-<aside>17–22 min. Read one line at a time and ask which value or object changes. Leave the example visible while students answer.</aside>
-</section>
-<section class="slide later-slide" aria-label="Three missions">
-<div class="content"><h2>Three missions</h2><table class="compact"><thead><tr><th>Mission</th><th>Open this file</th></tr></thead><tbody><tr><td>A · Turn a prediction into a check</td><td><code>01_predict_a_result.py</code></td></tr><tr><td>B · Find and fix a counting bug</td><td><code>02_find_a_bug.py</code></td></tr><tr><td>C · Hand over a tested game</td><td><code>03_play_battleship.py</code></td></tr></tbody></table><p class="prompt">Predict → edit → save → run → explain.</p></div>
-<aside>22–25 min. Open teaching/days/day10/increments and point to the labels in the task map.</aside>
-</section>
-<section class="slide later-slide" aria-label="A · Turn a prediction into a check">
-<div class="content"><h2>A · Turn a prediction into a check</h2><p class="mission-file"><code>01_predict_a_result.py</code> · Line 168 · Task A</p><p class="edit-card">Change expected = &#x27;hit&#x27; to expected = &#x27;sunk&#x27;. Read the error, then restore &#x27;hit&#x27;.</p><p class="prompt">What will the board actually report for the first cell?</p><details><summary>Check your guess</summary><p>The first shot reports hit. The mistaken expectation raises AssertionError. Restoring hit prints PASS.</p></details></div>
-<aside>25–45 min. Ask for two guesses before clicking the reveal. The first shot reports hit. The mistaken expectation raises AssertionError. Restoring hit prints PASS.</aside>
-</section>
-<section class="slide later-slide" aria-label="B · Find and fix a counting bug">
-<div class="content"><h2>B · Find and fix a counting bug</h2><p class="mission-file"><code>02_find_a_bug.py</code> · Line 170–171 · Task B</p><p class="edit-card">Move self.count += 1 from above to below self.board.receive_shot(x, y).</p><p class="prompt">How will the printed actual count change?</p><details><summary>Check your guess</summary><p>The supplied bug prints actual count 2 and fails. After the edit it prints actual count 1 and passes.</p></details></div>
-<aside>45–62 min. Ask for two guesses before clicking the reveal. The supplied bug prints actual count 2 and fails. After the edit it prints actual count 1 and passes.</aside>
-</section>
-<section class="slide later-slide" aria-label="Trace it before you run">
-<div class="content"><h2>Trace it before you run</h2><p class="prompt">If receive_shot() rejects a repeat, what does the counter show with this order?</p><pre><code>def shoot(self, x, y):
-    self.count += 1
-    self.board.receive_shot(x, y)</code></pre><details><summary>Check your guess</summary><p>It shows 2 after a valid shot and its repeat. Move the increment after receive_shot() so an error skips the increment.</p></details></div>
-<aside>62–70 min. Have one student point to the deciding line and another explain it.</aside>
-</section>
-<section class="slide later-slide" aria-label="Save. Stretch. Come back.">
-<div class="content"><h2>Save. Stretch. Come back.</h2><p class="break-number">10:00</p></div>
-<aside>70–80 min. Break. Leave task A or B visible in the editor for later comparison.</aside>
-</section>
-<section class="slide later-slide" aria-label="C · Hand over a tested game">
-<div class="content"><h2>C · Hand over a tested game</h2><p class="mission-file"><code>check_game.py</code> · Line 57 · Task C</p><p class="edit-card">Run python check_game.py to check 03_play_battleship.py before opening the game. Find READ C in check_game.py and explain the winning score assertion.</p><p class="prompt">What must happen after the first rematch vote, then after the second?</p><details><summary>Check your guess</summary><p>The first vote keeps the match finished. The second returns it to placement. All three supplied checks pass.</p></details></div>
-<aside>80–100 min. Ask for two guesses before clicking the reveal. The first vote keeps the match finished. The second returns it to placement. All three supplied checks pass.</aside>
-</section>
-<section class="slide later-slide" aria-label="Try it with a partner">
-<div class="content"><h2>Try it with a partner</h2><p class="definition">Swap games. Try a rejected placement, a valid shot, a repeated target on the same turn after it comes back, a win and a rematch. Record what you expected and what happened.</p><details><summary>Check your guess</summary><p>Rejected actions preserve the prior board and turn. A win shows 340 points. In multiplayer the room returns to placement after both votes.</p></details></div>
-<aside>100–107 min. Swap who predicts and who runs the program. Compare the observed and expected result.</aside>
-</section>
-<section class="slide later-slide" aria-label="Follow the clue">
-<div class="content"><h2>Follow the clue</h2><p class="definition">A test fails. Read the expected and actual values first, then reproduce the same starting board and the same actions.</p></div>
-<aside>107–110 min. Ask for the smallest action that reproduces the symptom. Inspect a single condition or value.</aside>
-</section>
-<section class="slide later-slide" aria-label="Captain’s show-and-tell">
-<div class="content"><h2>Captain’s show-and-tell</h2><p class="definition">Show one change and the check that proved it works. Explain the initial state, action and expected result.</p><p class="callout">Show your line, say what you expected and run it once.</p></div>
-<aside>110–120 min. Give every learner a turn. Accept a spoken explanation or a trace on the board.</aside>
-</section>
+<section class="slide cover lesson-cover" aria-label="Testing"><div class="content"><h1>Testing</h1><p class="lead">Reproduce a counting bug and prove the fix.</p></div><aside>0–10 min. Show the reference run and collect predictions.</aside></section>
+<section class="slide later-slide" aria-label="Read the code"><div class="content"><h2>Read the code</h2><p class="definition">A regression check records the intended behavior. The shot count must describe accepted shots, including when a request fails.</p><pre><code>assert actual == 1, f&#x27;Expected 1 shot, got {actual}&#x27;</code></pre></div><aside>10–25 min. Trace one example together.</aside></section>
+<section class="slide later-slide" aria-label="Open the playground"><div class="content"><h2>Open the playground</h2><p>Edit only the TODOs in <code>playground/day10.py</code>.</p><pre><code>python -m teaching.playground.day10</code></pre></div><aside>Ask students to predict the result before running.</aside></section>
+<section class="slide later-slide" aria-label="Task A"><div class="content"><h2>Task A</h2><p class="edit-card">Add the assertion first. Run with the supplied bug.</p><details><summary>Check your guess</summary><p>The board rejects the repeat, but the assertion sees a count of two.</p></details></div><aside>Have pairs compare the actual result with their prediction.</aside></section>
+<section class="slide later-slide" aria-label="Task B"><div class="content"><h2>Task B</h2><p class="edit-card">Update the count only after receive_shot succeeds.</p><details><summary>Check your guess</summary><p>The count is one and the program prints PASS.</p></details></div><aside>Have pairs compare the actual result with their prediction.</aside></section>
+<section class="slide later-slide" aria-label="Run together"><div class="content"><h2>Run together</h2><p>Follow the <a href="../lessons/day10/README.md">classroom commands</a>.</p></div><aside>Prepare the separate server or final game before students begin.</aside></section>
+<section class="slide later-slide" aria-label="Explain what happened"><div class="content"><h2>Explain what happened</h2><p class="prompt">Which line is skipped when receive_shot raises an exception?</p></div><aside>100–120 min. Ask every student to point to a line and explain an observed result.</aside></section>
 <div id="footer"><span>Battleship Lab · Day 10</span><span id="page"></span></div>
 <div id="progress"></div>
+<section class="slide" aria-label="Teacher demonstrations"><div class="content"><h2>Teacher demonstrations</h2><ul><li><a href="../lessons/day10/increments/01_predict_a_result.py">01_predict_a_result</a></li><li><a href="../lessons/day10/increments/02_find_a_bug.py">02_find_a_bug</a></li><li><a href="../lessons/day10/increments/check_game.py">check_game</a></li></ul></div><aside>Open a demonstration in VS Code and press F5.</aside></section>
 </main>
 <div id="toolbar" aria-label="Slide controls">
   <button type="button" id="previous">Previous</button>

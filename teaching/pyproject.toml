@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "battleship-lab"
+version = "1.0.0"
+requires-python = ">=3.13,<3.14"
+dependencies = ["pygame==2.6.1"]
+
+[tool.setuptools]
+package-dir = {teaching = "."}
+packages = [
+    "teaching",
+    "teaching.lessons",
+    "teaching.lessons.day01",
+    "teaching.lessons.day01.increments",
+    "teaching.lessons.day02",
+    "teaching.lessons.day02.increments",
+    "teaching.lessons.day03",
+    "teaching.lessons.day03.increments",
+    "teaching.lessons.day04",
+    "teaching.lessons.day04.increments",
+    "teaching.lessons.day05",
+    "teaching.lessons.day05.increments",
+    "teaching.lessons.day06",
+    "teaching.lessons.day06.increments",
+    "teaching.lessons.day07",
+    "teaching.lessons.day07.increments",
+    "teaching.lessons.day08",
+    "teaching.lessons.day08.increments",
+    "teaching.lessons.day09",
+    "teaching.lessons.day09.increments",
+    "teaching.lessons.day10",
+    "teaching.lessons.day10.increments",
+    "teaching.playground",
+]
+
+[tool.setuptools.package-data]
+teaching = ["assets/*", "slides/*", "lessons/*/README.md", "week02.md", "README.md"]

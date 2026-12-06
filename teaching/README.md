@@ -1,77 +1,68 @@
 # Battleship Lab
 
-An English Python course for a small K–12 group, designed for ten two-hour lessons. Each lesson opens with the result students will build. They predict what a small change will do, edit a few lines and check it on the board or in the terminal.
+Ten two-hour beginner Python lessons for a small K–12 group. The course leads from variables and collections to classes, composition, multiplayer and tests.
 
-## Course materials
+## Debug in VS Code
 
-| Day | Main idea | Reference result | Classroom materials |
-|---|---|---|---|
-| 1 | Data and operations | Draw, rotate and scale a ship | [Tasks](days/day01/increments/README.md) · [Slides](slides/day01.html) · [Teacher guide](slides/day01_teacher.md) |
-| 2 | Data structures | Use tuples, dictionaries and lists to control two ships | [Tasks](days/day02/increments/README.md) · [Slides](slides/day02.html) · [Teacher guide](slides/day02_teacher.md) |
-| 3 | Classes and objects | Give two Ship objects independent orders | [Tasks](days/day03/increments/README.md) · [Slides](slides/day03.html) · [Teacher guide](slides/day03_teacher.md) |
-| 4 | Object composition | Place a fleet on a shared Board | [Tasks](days/day04/increments/README.md) · [Slides](slides/day04.html) · [Teacher guide](slides/day04_teacher.md) |
-| 5 | Encapsulation | Ask the Board for a hit, miss or sunk result | [Tasks](days/day05/increments/README.md) · [Slides](slides/day05.html) · [Teacher guide](slides/day05_teacher.md) |
-| 6 | State machines | Take turns and finish a Match | [Tasks](days/day06/increments/README.md) · [Slides](slides/day06.html) · [Teacher guide](slides/day06_teacher.md) |
-| 7 | Algorithms | Play a computer opponent that picks untried cells | [Tasks](days/day07/increments/README.md) · [Slides](slides/day07.html) · [Teacher guide](slides/day07_teacher.md) |
-| 8 | Serialization | Exchange JSON shot coordinates with a teammate | [Tasks](days/day08/increments/README.md) · [Slides](slides/day08.html) · [Teacher guide](slides/day08_teacher.md) |
-| 9 | Interfaces | Use the same game screen for solo and multiplayer | [Tasks](days/day09/increments/README.md) · [Slides](slides/day09.html) · [Teacher guide](slides/day09_teacher.md) |
-| 10 | Testing | Reproduce a bug, prove the fix and demo the completed game | [Tasks](days/day10/increments/README.md) · [Slides](slides/day10.html) · [Teacher guide](slides/day10_teacher.md) |
-
-Open any HTML deck in a browser and keep the whole `slides/` directory together. Use arrows to change slides, **N** for speaker notes, **O** for the overview and **F** for full screen. Decks work offline. Open **Check your guess** after students have shared a prediction.
-
-Give each learner a copy of the full `teaching/` folder. Keep its directory structure for the shared window, drawing support and assets. Each increment contains its own game definitions so students can read and change the code they are running. Open the relevant day folder and run `python starter.py` or `python main.py`. The named checkpoints run directly from `increments/`. Follow each task map for the exact file, edit and expected result. Days 8–9 include the server commands. [Days 6–10 teaching plan](week02.md)
+Open this folder, install the recommended Python extensions, and select a Python 3.13 environment. Install once with `python -m pip install -e .`. Open `playground/day01.py` and press **F5**. Set a breakpoint on the assignment inside `starting_values` to inspect the position. Use **Current playground · teacher answer** for the reference run.
 
 ## Setup
 
-From the repository root, use Python 3.13 and Pygame 2.6.1.
+Give each learner the `teaching/` directory. Open that directory in the editor and in a terminal. Use Python 3.13.
 
 ```bash
 python3.13 -m venv .venv
 source .venv/bin/activate
-python -m pip install --only-binary=:all: -r teaching/requirements.txt
-python teaching/refactored/main.py
+python -m pip install -e .
 ```
 
-On Windows, activate with `.venv\Scripts\activate`. The Day 8 terminal lab uses only the standard library.
+On Windows, activate with `.venv\Scripts\activate`. From the full Battleship Go repository, install the course with `python -m pip install -e ./teaching`.
 
-## Play the completed game
+Students open the day's file in `playground/`, fill its TODOs in order and save before running. For example, run Day 3 with `python -m teaching.playground.day03`. Teachers add `--answer` to run the same scene with completed code.
 
-Place Carrier, Cruiser and Scout, with lengths 4, 3 and 2. Click on the left board to place a ship, use **1/2/3** to select it, and **R** to rotate before placing. Click **Ready** to lock the fleet. **Random fleet** and **Clear** help set up another layout. During battle, fire at the right board. Each valid shot ends the turn, including a hit. A repeated target leaves the turn and score as they were. A hit earns 10 points, a sinking adds 50 and victory adds 100. Sinking the full fleet gives the winner 340 points. Accuracy is the percentage of valid shots that hit.
+## Course materials
 
-The default opponent is the computer. For multiplayer, run each command in its own terminal using the same Python environment.
+| Day | Topic | Materials |
+|---|---|---|
+| 1 | Data and operations | [Playground](playground/day01.py) · [Lesson](lessons/day01/README.md) · [Slides](slides/day01.html) · [Teacher guide](slides/day01_teacher.md) |
+| 2 | Data structures | [Playground](playground/day02.py) · [Lesson](lessons/day02/README.md) · [Slides](slides/day02.html) · [Teacher guide](slides/day02_teacher.md) |
+| 3 | Classes and inheritance | [Playground](playground/day03.py) · [Lesson](lessons/day03/README.md) · [Slides](slides/day03.html) · [Teacher guide](slides/day03_teacher.md) |
+| 4 | Object composition | [Playground](playground/day04.py) · [Lesson](lessons/day04/README.md) · [Slides](slides/day04.html) · [Teacher guide](slides/day04_teacher.md) |
+| 5 | Encapsulation | [Playground](playground/day05.py) · [Lesson](lessons/day05/README.md) · [Slides](slides/day05.html) · [Teacher guide](slides/day05_teacher.md) |
+| 6 | State machines | [Playground](playground/day06.py) · [Lesson](lessons/day06/README.md) · [Slides](slides/day06.html) · [Teacher guide](slides/day06_teacher.md) |
+| 7 | Algorithms | [Playground](playground/day07.py) · [Lesson](lessons/day07/README.md) · [Slides](slides/day07.html) · [Teacher guide](slides/day07_teacher.md) |
+| 8 | Serialization | [Playground](playground/day08.py) · [Lesson](lessons/day08/README.md) · [Slides](slides/day08.html) · [Teacher guide](slides/day08_teacher.md) |
+| 9 | Interfaces | [Playground](playground/day09.py) · [Lesson](lessons/day09/README.md) · [Slides](slides/day09.html) · [Teacher guide](slides/day09_teacher.md) |
+| 10 | Testing | [Playground](playground/day10.py) · [Lesson](lessons/day10/README.md) · [Slides](slides/day10.html) · [Teacher guide](slides/day10_teacher.md) |
+
+Keep the slides folder together. Open a deck in a browser. The arrow keys change slides, **N** opens speaker notes, **O** opens the overview and **F** toggles full screen.
+
+## Finished teaching game
+
+Run `python -m teaching.game` to play the computer. Place Carrier, Cruiser and Scout (4, 3 and 2 cells) on the left board. Select ships with **1/2/3**, rotate with **R** and click **Ready** to lock the fleet. **Random fleet** and **Clear** are also available. Fire at the right board when it is your turn.
+
+A hit earns 10 points, sinking adds 50 and victory adds 100. Sinking all three ships earns 340 points. A repeat leaves both score and turn unchanged. In multiplayer, both captains vote to rematch and the starting captain alternates between rounds.
+
+For multiplayer, run the following in separate terminals.
 
 ```bash
-python teaching/refactored/server.py
-python teaching/refactored/main.py --connect 127.0.0.1 --name Alice
-python teaching/refactored/main.py --connect 127.0.0.1 --name Bob
+python -m teaching.server
+python -m teaching.game --connect 127.0.0.1 --name Alice
+python -m teaching.game --connect 127.0.0.1 --name Bob
 ```
 
-For LAN play, start the server with `--host 0.0.0.0` and replace `127.0.0.1` with the server computer's classroom IP on both clients. Use the same port on all computers. The game defaults to **65432**. The Day 8 radio lab uses **65433**. The game server hosts one room for two players. Both vote to rematch, and the first player alternates each round. After a disconnect, close both clients and reconnect.
+For LAN play, start the server with `--host 0.0.0.0` and have students connect to the host's classroom address. The game uses port 65432. The Day 8 radio room uses port 65433.
 
-## How the objects fit together
+## Read the reference implementation
 
-| Code | Responsibility |
-|---|---|
-| [Ship](refactored/ship.py) | Knows its starting cell, direction and occupied cells. |
-| [Board](refactored/board.py) | Holds ships, accepts valid moves and records incoming shots. |
-| [Match](refactored/match.py) | Manages two players, their boards, readiness, turns, victory and rematch. |
-| [ComputerOpponent](refactored/opponent.py) | Chooses an untried target. |
-| [Window](window.py) | Opens Pygame, loads the shared assets, polls events and displays each frame. |
-| [BoardView](board_view.py) and [Lab](lab.py) | Render the board and markers for the game and the guided experiments. |
-| [Game](refactored/game.py) | Draws the latest view and sends actions through the current session. |
-| [LocalSession](refactored/session.py) and [Connection](refactored/network.py) | Offer the same operations to the screen. LocalSession runs Match locally. Connection sends JSON to the server. |
-| [GameServer](refactored/server.py) | Runs one authoritative Match for both connected clients. |
+- [Ship](ship.py) knows its own position, dimensions and direction. Cruiser calls the base constructor with its fixed dimensions.
+- [Board](board.py) contains ships and owns placement and shot history.
+- [Match](match.py) manages two players, readiness, turns, victory and rematch.
+- [LocalSession](session.py) and [Connection](network.py) offer the same game actions to the screen. The [server](server.py) owns the multiplayer match.
+- [BoardView](board_view.py) and [Window](window.py) draw results and process Pygame events.
 
-## Prepare before class
+Prepare before class with `python -m unittest discover -s tests -v` from the course directory, or `python -m unittest discover -s teaching/tests -v` from the full repository. Use `python -m teaching.game --smoke` to render one frame. See the [week two teaching notes](week02.md) for partner work.
 
-```bash
-python -m unittest discover -s teaching/tests -v
-python teaching/days/day10/increments/check_game.py
-python teaching/refactored/main.py --smoke
-```
+## Asset credits
 
-For a live rehearsal, place a fleet and verify the shot markers, repeat behavior and end-of-round score. Connect two clients, finish a match, vote for a rematch from both clients and check the disconnect screen. Try the LAN on the actual classroom computers before class.
-
-## Assets
-
-The sea comes from [Water+ by ninjikin](https://ninjikin.itch.io/water). Ships come from the [Sea Warfare set](https://opengameart.org/content/sea-warfare-set-ships-and-more). Keep these credits when sharing the projects.
+The water tiles come from [Water+ by ninjikin](https://ninjikin.itch.io/water). Ship art comes from the [Sea Warfare set](https://opengameart.org/content/sea-warfare-set-ships-and-more).

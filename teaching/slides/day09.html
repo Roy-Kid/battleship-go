@@ -9,63 +9,17 @@
 </head>
 <body>
 <main id="stage">
-<section class="slide cover later-cover" aria-label="One game, two kinds of opponent">
-<div class="content"><div><p class="chapter">Lesson 9 · Interfaces</p><h1>One game, two kinds of opponent</h1><p class="lead">Can the fire button work the same way in solo and multiplayer?</p></div><figure><img src="day09_game.png" alt="Battleship Lab game screen for lesson 9"><figcaption>Run the reference and try the mission.</figcaption></figure></div>
-<aside>0–10 min. Reserve one terminal for python server.py. Use two distinct names for text clients with --name and for graphical clients with --connect 127.0.0.1 --name. Close both text clients before starting two graphical clients.</aside>
-</section>
-<section class="slide later-slide" aria-label="Today’s idea · Interfaces">
-<div class="content"><h2>Today’s idea · Interfaces</h2><p class="prompt">Use one paper FIRE button with two referees. The captain asks for a shot the same way whether the other player is nearby or across the room.</p><p class="definition">An interface describes the operations code can use and what it gives back. LocalSession and Connection offer the game the same ready(), attack() and state interface.</p></div>
-<aside>10–17 min. Let students answer with a sketch, a gesture or an example before introducing the terms.</aside>
-</section>
-<section class="slide later-slide" aria-label="Read an example together">
-<div class="content"><h2>Read an example together</h2><pre><code>def fire(session, x, y):
-    return session.attack(x, y)
-
-# LocalSession asks Match directly.
-# Connection sends the same action to the server.</code></pre></div>
-<aside>17–22 min. Read one line at a time and ask which value or object changes. Leave the example visible while students answer.</aside>
-</section>
-<section class="slide later-slide" aria-label="Three missions">
-<div class="content"><h2>Three missions</h2><table class="compact"><thead><tr><th>Mission</th><th>Open this file</th></tr></thead><tbody><tr><td>A · Try one call locally</td><td><code>01_try_local_commands.py</code></td></tr><tr><td>B · Try the same call through the server</td><td><code>02_try_remote_commands.py</code></td></tr><tr><td>C · Use the same screen in both modes</td><td><code>03_play_battleship.py</code></td></tr></tbody></table><p class="prompt">Predict → edit → save → run → explain.</p></div>
-<aside>22–25 min. Open teaching/days/day09/increments and point to the labels in the task map.</aside>
-</section>
-<section class="slide later-slide" aria-label="A · Try one call locally">
-<div class="content"><h2>A · Try one call locally</h2><p class="mission-file"><code>01_try_local_commands.py</code> · Line 367 · Task A</p><p class="edit-card">Change target = (0, 0) to target = (4, 1).</p><p class="prompt">Which shot key will appear? Will the next turn still be Gold&#x27;s?</p><details><summary>Check your guess</summary><p>The key is &#x27;4,1&#x27;. The result depends on the random fleet. A valid shot passes the turn, so My turn now prints False.</p></details></div>
-<aside>25–45 min. Ask for two guesses before clicking the reveal. The key is &#x27;4,1&#x27;. The result depends on the random fleet. A valid shot passes the turn, so My turn now prints False.</aside>
-</section>
-<section class="slide later-slide" aria-label="B · Try the same call through the server">
-<div class="content"><h2>B · Try the same call through the server</h2><p class="mission-file"><code>02_try_remote_commands.py</code> · Line 303 · Task B</p><p class="edit-card">Change target = (0, 0) to target = (9, 9). Run two clients with distinct names and keep both open until both reports arrive.</p><p class="prompt">Both partners use the fixed practice fleet. Predict the result at (9, 9).</p><details><summary>Check your guess</summary><p>The water shot at (9, 9) returns miss. The original target at (0, 0) returns hit. Each client waits for its turn.</p></details></div>
-<aside>45–62 min. Ask for two guesses before clicking the reveal. The water shot at (9, 9) returns miss. The original target at (0, 0) returns hit. Each client waits for its turn. Follow the exact server and client commands in the guide.</aside>
-</section>
-<section class="slide later-slide" aria-label="Trace it before you run">
-<div class="content"><h2>Trace it before you run</h2><p class="prompt">What does the game read after it asks the session to attack?</p><pre><code>self.session.attack(x, y)
-# Each frame takes the latest view:
-state = self.session.state
-self.draw(state)</code></pre><details><summary>Check your guess</summary><p>The game draws the latest snapshot. Local play updates it immediately. A remote session receives its next snapshot after the server replies.</p></details></div>
-<aside>62–70 min. Have one student point to the deciding line and another explain it.</aside>
-</section>
-<section class="slide later-slide" aria-label="Save. Stretch. Come back.">
-<div class="content"><h2>Save. Stretch. Come back.</h2><p class="break-number">10:00</p></div>
-<aside>70–80 min. Break. Leave task A or B visible in the editor for later comparison.</aside>
-</section>
-<section class="slide later-slide" aria-label="C · Use the same screen in both modes">
-<div class="content"><h2>C · Use the same screen in both modes</h2><p class="mission-file"><code>03_play_battleship.py</code> · Line 457 · Task C</p><p class="edit-card">Change the caption in run(caption=&#x27;Battleship Lab&#x27;) to your team name. Play once in solo, then start two graphical clients with --connect.</p><p class="prompt">Which parts of taking a turn stay the same in both modes?</p><details><summary>Check your guess</summary><p>Placement, Ready and the attack click work the same way. In multiplayer, the other window displays the corresponding incoming marker.</p></details></div>
-<aside>80–100 min. Ask for two guesses before clicking the reveal. Placement, Ready and the attack click work the same way. In multiplayer, the other window displays the corresponding incoming marker. Follow the exact server and client commands in the guide.</aside>
-</section>
-<section class="slide later-slide" aria-label="Try it with a partner">
-<div class="content"><h2>Try it with a partner</h2><p class="definition">Ask your partner to fire while your turn banner is lit. Then take your turn and compare your target marker with their incoming marker.</p><details><summary>Check your guess</summary><p>Only the current player can make a valid attack. After taking the shot, the corresponding marker shows on both windows and the turn changes.</p></details></div>
-<aside>100–107 min. Swap who predicts and who runs the program. Compare the observed and expected result.</aside>
-</section>
-<section class="slide later-slide" aria-label="Follow the clue">
-<div class="content"><h2>Follow the clue</h2><p class="definition">A client displays Waiting for another player. Keep the server and the first client open while you start the second client with a different name.</p></div>
-<aside>107–110 min. Ask for the smallest action that reproduces the symptom. Inspect a single condition or value.</aside>
-</section>
-<section class="slide later-slide" aria-label="Captain’s show-and-tell">
-<div class="content"><h2>Captain’s show-and-tell</h2><p class="definition">Trace a click through the session to Match and back to the screen. Say where Match runs in each mode.</p><p class="callout">Show your line, say what you expected and run it once.</p></div>
-<aside>110–120 min. Give every learner a turn. Accept a spoken explanation or a trace on the board.</aside>
-</section>
+<section class="slide cover later-cover" aria-label="Interfaces"><div class="content"><div><p class="chapter">Lesson 9</p><h1>Interfaces</h1><p class="lead">Send the same commands to local and remote sessions.</p></div><figure><img src="day09_game.png" alt="Lesson reference result"></figure></div><aside>0–10 min. Show the reference run and collect predictions.</aside></section>
+<section class="slide later-slide" aria-label="Read the code"><div class="content"><h2>Read the code</h2><p class="definition">Both sessions expose ready and attack. The local session calls a match in this program. The remote session sends the command to the server.</p><pre><code>session.ready(fleet)
+session.attack(3, 4)</code></pre></div><aside>10–25 min. Trace one example together.</aside></section>
+<section class="slide later-slide" aria-label="Open the playground"><div class="content"><h2>Open the playground</h2><p>Edit only the TODOs in <code>playground/day09.py</code>.</p><pre><code>python -m teaching.playground.day09</code></pre></div><aside>Ask students to predict the result before running.</aside></section>
+<section class="slide later-slide" aria-label="Task A"><div class="content"><h2>Task A</h2><p class="edit-card">Call ready on the supplied session from lock_fleet.</p><details><summary>Check your guess</summary><p>The fleet is submitted in either mode.</p></details></div><aside>Have pairs compare the actual result with their prediction.</aside></section>
+<section class="slide later-slide" aria-label="Task B"><div class="content"><h2>Task B</h2><p class="edit-card">Call attack from fire.</p><details><summary>Check your guess</summary><p>The terminal prints the result for the same target in either mode.</p></details></div><aside>Have pairs compare the actual result with their prediction.</aside></section>
+<section class="slide later-slide" aria-label="Run together"><div class="content"><h2>Run together</h2><p>Follow the <a href="../lessons/day09/README.md">classroom commands</a>.</p></div><aside>Prepare the separate server or final game before students begin.</aside></section>
+<section class="slide later-slide" aria-label="Explain what happened"><div class="content"><h2>Explain what happened</h2><p class="prompt">Where do the rules run in solo and in multiplayer?</p></div><aside>100–120 min. Ask every student to point to a line and explain an observed result.</aside></section>
 <div id="footer"><span>Battleship Lab · Day 9</span><span id="page"></span></div>
 <div id="progress"></div>
+<section class="slide" aria-label="Teacher demonstrations"><div class="content"><h2>Teacher demonstrations</h2><ul><li><a href="../lessons/day09/increments/01_try_local_commands.py">01_try_local_commands</a></li><li><a href="../lessons/day09/increments/02_try_remote_commands.py">02_try_remote_commands</a></li></ul></div><aside>Open a demonstration in VS Code and press F5.</aside></section>
 </main>
 <div id="toolbar" aria-label="Slide controls">
   <button type="button" id="previous">Previous</button>

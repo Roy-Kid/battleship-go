@@ -9,63 +9,16 @@
 </head>
 <body>
 <main id="stage">
-<section class="slide cover later-cover" aria-label="Teach the computer to aim!">
-<div class="content"><div><p class="chapter">Lesson 7 · Algorithms</p><h1>Teach the computer to aim!</h1><p class="lead">The computer has a hundred cells to choose from. Which ones should it skip?</p></div><figure><img src="day07_game.png" alt="Battleship Lab game screen for lesson 7"><figcaption>Run the reference and try the mission.</figcaption></figure></div>
-<aside>0–10 min. Have four paper cards for the warm-up. The first two tasks use a fixed random seed so the classroom examples can be replayed. Allow a full solo round after task C.</aside>
-</section>
-<section class="slide later-slide" aria-label="Today’s idea · Algorithms">
-<div class="content"><h2>Today’s idea · Algorithms</h2><p class="prompt">Write four grid cells on cards. Turn one card over to mark a previous shot. Ask someone to draw one of the remaining targets.</p><p class="definition">An algorithm is a sequence of steps for a task. This opponent makes a candidate list from untried cells, then chooses one candidate.</p></div>
-<aside>10–17 min. Let students answer with a sketch, a gesture or an example before introducing the terms.</aside>
-</section>
-<section class="slide later-slide" aria-label="Read an example together">
-<div class="content"><h2>Read an example together</h2><pre><code>choices = []
-for y in range(SIZE):
-    for x in range(SIZE):
-        cell = (x, y)
-        if cell not in tried:
-            choices.append(cell)
-return self.rng.choice(choices)</code></pre></div>
-<aside>17–22 min. Read one line at a time and ask which value or object changes. Leave the example visible while students answer.</aside>
-</section>
-<section class="slide later-slide" aria-label="Three missions">
-<div class="content"><h2>Three missions</h2><table class="compact"><thead><tr><th>Mission</th><th>Open this file</th></tr></thead><tbody><tr><td>A · Change the candidate list</td><td><code>01_pick_a_cell.py</code></td></tr><tr><td>B · Cross off a tried cell</td><td><code>02_rule_out_repeats.py</code></td></tr><tr><td>C · Play the computer</td><td><code>03_play_the_computer.py</code></td></tr></tbody></table><p class="prompt">Predict → edit → save → run → explain.</p></div>
-<aside>22–25 min. Open teaching/days/day07/increments and point to the labels in the task map.</aside>
-</section>
-<section class="slide later-slide" aria-label="A · Change the candidate list">
-<div class="content"><h2>A · Change the candidate list</h2><p class="mission-file"><code>01_pick_a_cell.py</code> · Line 18 · Task A</p><p class="edit-card">Replace (4, 4) with (8, 2) in choices. Press Space several times.</p><p class="prompt">Which old target can never be picked now?</p><details><summary>Check your guess</summary><p>The candidate outlines are (0, 0), (2, 3) and (8, 2). The marker never lands at (4, 4).</p></details></div>
-<aside>25–45 min. Ask for two guesses before clicking the reveal. The candidate outlines are (0, 0), (2, 3) and (8, 2). The marker never lands at (4, 4).</aside>
-</section>
-<section class="slide later-slide" aria-label="B · Cross off a tried cell">
-<div class="content"><h2>B · Cross off a tried cell</h2><p class="mission-file"><code>02_rule_out_repeats.py</code> · Line 36 · Task B</p><p class="edit-card">Change tried = {(0, 0)} to tried = {(9, 9)}. Press Space three times.</p><p class="prompt">Which cell can never be selected, and how many candidates remain?</p><details><summary>Check your guess</summary><p>The original water marker is now at (9, 9). Three new picks leave 96 candidates.</p></details></div>
-<aside>45–62 min. Ask for two guesses before clicking the reveal. The original water marker is now at (9, 9). Three new picks leave 96 candidates.</aside>
-</section>
-<section class="slide later-slide" aria-label="Trace it before you run">
-<div class="content"><h2>Trace it before you run</h2><p class="prompt">Only (5, 7) is untried. What can the computer pick?</p><pre><code>choices = [(5, 7)]
-target = rng.choice(choices)</code></pre><details><summary>Check your guess</summary><p>It must choose (5, 7). Random choice only picks from the list the algorithm built.</p></details></div>
-<aside>62–70 min. Have one student point to the deciding line and another explain it.</aside>
-</section>
-<section class="slide later-slide" aria-label="Save. Stretch. Come back.">
-<div class="content"><h2>Save. Stretch. Come back.</h2><p class="break-number">10:00</p></div>
-<aside>70–80 min. Break. Leave task A or B visible in the editor for later comparison.</aside>
-</section>
-<section class="slide later-slide" aria-label="C · Play the computer">
-<div class="content"><h2>C · Play the computer</h2><p class="mission-file"><code>03_play_the_computer.py</code> · Line 344 · Task C</p><p class="edit-card">Change delay=0.55 to delay=1.2. Click Random fleet, Ready, then fire at the right-hand board.</p><p class="prompt">What will happen during the pause before the computer&#x27;s shot?</p><details><summary>Check your guess</summary><p>Enemy turn stays visible until the response. The next incoming marker is at a new cell. Then your turn resumes.</p></details></div>
-<aside>80–100 min. Ask for two guesses before clicking the reveal. Enemy turn stays visible until the response. The next incoming marker is at a new cell. Then your turn resumes.</aside>
-</section>
-<section class="slide later-slide" aria-label="Try it with a partner">
-<div class="content"><h2>Try it with a partner</h2><p class="definition">Let the computer fire three times. Write down the incoming cells and check each against the earlier ones.</p><details><summary>Check your guess</summary><p>The three incoming cells are distinct. LocalSession gives ComputerOpponent the set of previous targets before each choice.</p></details></div>
-<aside>100–107 min. Swap who predicts and who runs the program. Compare the observed and expected result.</aside>
-</section>
-<section class="slide later-slide" aria-label="Follow the clue">
-<div class="content"><h2>Follow the clue</h2><p class="definition">A cell keeps appearing in the candidate list. Check that the shot was added to tried and that choose_target uses &#x27;not in&#x27;.</p></div>
-<aside>107–110 min. Ask for the smallest action that reproduces the symptom. Inspect a single condition or value.</aside>
-</section>
-<section class="slide later-slide" aria-label="Captain’s show-and-tell">
-<div class="content"><h2>Captain’s show-and-tell</h2><p class="definition">Say the two steps of the targeting algorithm. Explain what information LocalSession gives the opponent.</p><p class="callout">Show your line, say what you expected and run it once.</p></div>
-<aside>110–120 min. Give every learner a turn. Accept a spoken explanation or a trace on the board.</aside>
-</section>
+<section class="slide cover later-cover" aria-label="Algorithms"><div class="content"><div><p class="chapter">Lesson 7</p><h1>Algorithms</h1><p class="lead">Pick an untried target for the computer.</p></div><figure><img src="day07_game.png" alt="Lesson reference result"></figure></div><aside>0–10 min. Show the reference run and collect predictions.</aside></section>
+<section class="slide later-slide" aria-label="Read the code"><div class="content"><h2>Read the code</h2><p class="definition">Start with all cells. Discard cells in the set of previous targets. Choose from the candidates that remain.</p><pre><code>tried = {(0, 0), (1, 0)}
+cell = opponent.choose_target(tried)</code></pre></div><aside>10–25 min. Trace one example together.</aside></section>
+<section class="slide later-slide" aria-label="Open the playground"><div class="content"><h2>Open the playground</h2><p>Edit only the TODOs in <code>playground/day07.py</code>.</p><pre><code>python -m teaching.playground.day07</code></pre></div><aside>Ask students to predict the result before running.</aside></section>
+<section class="slide later-slide" aria-label="Task A"><div class="content"><h2>Task A</h2><p class="edit-card">Loop over the grid and collect only fresh targets.</p><details><summary>Check your guess</summary><p>Previously tried cells are absent from the list.</p></details></div><aside>Have pairs compare the actual result with their prediction.</aside></section>
+<section class="slide later-slide" aria-label="Task B"><div class="content"><h2>Task B</h2><p class="edit-card">Use self.rng.choice to select a candidate.</p><details><summary>Check your guess</summary><p>Three different targets print, and the game opens with this opponent.</p></details></div><aside>Have pairs compare the actual result with their prediction.</aside></section>
+<section class="slide later-slide" aria-label="Explain what happened"><div class="content"><h2>Explain what happened</h2><p class="prompt">What happens if you choose before filtering?</p></div><aside>100–120 min. Ask every student to point to a line and explain an observed result.</aside></section>
 <div id="footer"><span>Battleship Lab · Day 7</span><span id="page"></span></div>
 <div id="progress"></div>
+<section class="slide" aria-label="Teacher demonstrations"><div class="content"><h2>Teacher demonstrations</h2><ul><li><a href="../lessons/day07/increments/01_pick_a_cell.py">01_pick_a_cell</a></li><li><a href="../lessons/day07/increments/02_rule_out_repeats.py">02_rule_out_repeats</a></li><li><a href="../lessons/day07/increments/03_play_the_computer.py">03_play_the_computer</a></li></ul></div><aside>Open a demonstration in VS Code and press F5.</aside></section>
 </main>
 <div id="toolbar" aria-label="Slide controls">
   <button type="button" id="previous">Previous</button>

@@ -1,6 +1,5 @@
 """Shared Pygame window, assets and frame loop."""
 from pathlib import Path
-import sys
 
 import pygame
 
@@ -11,12 +10,9 @@ class Window:
     def __init__(self, size, title, *, fps=30):
         pygame.init()
         self.screen = pygame.display.set_mode(size)
-        self.set_caption(title)
+        pygame.display.set_caption(title)
         self.clock = pygame.time.Clock()
         self.fps = fps
-
-    def set_caption(self, title):
-        pygame.display.set_caption(title)
 
     @staticmethod
     def image(filename):
@@ -28,9 +24,7 @@ class Window:
             pygame.font.init()
         return pygame.font.Font(str(ASSETS / 'font.ttf'), size)
 
-    def run(self, frame, *, smoke=None, escape=True):
-        if smoke is None:
-            smoke = '--smoke' in sys.argv
+    def run(self, frame, *, smoke=False, escape=True):
         try:
             while True:
                 self.clock.tick(self.fps)

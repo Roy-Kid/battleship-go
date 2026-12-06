@@ -9,64 +9,17 @@
 </head>
 <body>
 <main id="stage">
-<section class="slide cover later-cover" aria-label="Send a signal across the sea!">
-<div class="content"><div><p class="chapter">Lesson 8 · Serialization</p><h1>Send a signal across the sea!</h1><p class="lead">Can another computer decode your target?</p></div><figure><pre><code>RADIO ROOM
-
-ACK Scout: (6, 2)
-SIGNAL Cruiser: (9, 0)</code></pre><figcaption>Each radio message carries a name and a target.</figcaption></figure></div>
-<aside>0–10 min. Use three terminals. From increments run python server.py, then python 03_radio_a_partner.py --name Scout and the same command with --name Cruiser. Keep traffic local or use the documented LAN settings. With no connection, act out A and B with partners handing over JSON text.</aside>
-</section>
-<section class="slide later-slide" aria-label="Today’s idea · Serialization">
-<div class="content"><h2>Today’s idea · Serialization</h2><p class="prompt">Say a target such as column 4, row 1. Ask a partner to write down the two numbers and reconstruct the original coordinate.</p><p class="definition">Serialization turns structured data into a format that can travel or be saved. JSON encodes the shot dictionary as text. Decoding recovers the values at the other end.</p></div>
-<aside>10–17 min. Let students answer with a sketch, a gesture or an example before introducing the terms.</aside>
-</section>
-<section class="slide later-slide" aria-label="Read an example together">
-<div class="content"><h2>Read an example together</h2><pre><code>command = {&#x27;action&#x27;: &#x27;attack&#x27;, &#x27;x&#x27;: 4, &#x27;y&#x27;: 1}
-signal = json.dumps(command)       # dictionary → text
-decoded = json.loads(signal)       # text → dictionary
-target = (decoded[&#x27;x&#x27;], decoded[&#x27;y&#x27;])</code></pre></div>
-<aside>17–22 min. Read one line at a time and ask which value or object changes. Leave the example visible while students answer.</aside>
-</section>
-<section class="slide later-slide" aria-label="Three missions">
-<div class="content"><h2>Three missions</h2><table class="compact"><thead><tr><th>Mission</th><th>Open this file</th></tr></thead><tbody><tr><td>A · Pack a shot</td><td><code>01_pack_a_shot.py</code></td></tr><tr><td>B · Read a signal</td><td><code>02_read_the_signal.py</code></td></tr><tr><td>C · Radio a partner</td><td><code>03_radio_a_partner.py</code></td></tr></tbody></table><p class="prompt">Predict → edit → save → run → explain.</p></div>
-<aside>22–25 min. Open teaching/days/day08/increments and point to the labels in the task map.</aside>
-</section>
-<section class="slide later-slide" aria-label="A · Pack a shot">
-<div class="content"><h2>A · Pack a shot</h2><p class="mission-file"><code>01_pack_a_shot.py</code> · Line 7 · Task A</p><p class="edit-card">Change x from 4 to 6 and y from 1 to 2 inside command.</p><p class="prompt">Which parts change in the printed radio text?</p><details><summary>Check your guess</summary><p>The JSON text reads {&quot;action&quot;: &quot;attack&quot;, &quot;x&quot;: 6, &quot;y&quot;: 2}. The final printed type is str.</p></details></div>
-<aside>25–45 min. Ask for two guesses before clicking the reveal. The JSON text reads {&quot;action&quot;: &quot;attack&quot;, &quot;x&quot;: 6, &quot;y&quot;: 2}. The final printed type is str.</aside>
-</section>
-<section class="slide later-slide" aria-label="B · Read a signal">
-<div class="content"><h2>B · Read a signal</h2><p class="mission-file"><code>02_read_the_signal.py</code> · Line 7 · Task B</p><p class="edit-card">Change 6 to 8 inside signal. Keep the double quotes around the JSON keys.</p><p class="prompt">What coordinate and Python type should the program print?</p><details><summary>Check your guess</summary><p>The decoded target is (8, 2) and the decoded x type is int.</p></details></div>
-<aside>45–62 min. Ask for two guesses before clicking the reveal. The decoded target is (8, 2) and the decoded x type is int.</aside>
-</section>
-<section class="slide later-slide" aria-label="Trace it before you run">
-<div class="content"><h2>Trace it before you run</h2><p class="prompt">Does x come back as the number 4 or the text &#x27;4&#x27; in this message?</p><pre><code>signal = &#x27;{&quot;action&quot;: &quot;attack&quot;, &quot;x&quot;: 4, &quot;y&quot;: 1}&#x27;
-decoded = json.loads(signal)
-print(type(decoded[&#x27;x&#x27;]).__name__)</code></pre><details><summary>Check your guess</summary><p>It comes back as an integer. Quotation marks surround the field names and &#x27;attack&#x27;. Unquoted digits encode a number.</p></details></div>
-<aside>62–70 min. Have one student point to the deciding line and another explain it.</aside>
-</section>
-<section class="slide later-slide" aria-label="Save. Stretch. Come back.">
-<div class="content"><h2>Save. Stretch. Come back.</h2><p class="break-number">10:00</p></div>
-<aside>70–80 min. Break. Leave task A or B visible in the editor for later comparison.</aside>
-</section>
-<section class="slide later-slide" aria-label="C · Radio a partner">
-<div class="content"><h2>C · Radio a partner</h2><p class="mission-file"><code>03_radio_a_partner.py</code> · Line 75 · Task C</p><p class="edit-card">Change radio.send(shot(args.name, 4, 1)) to radio.send(shot(args.name, 6, 2)). Start the room and two named clients.</p><p class="prompt">Which message should the sender see, and which should the partner see?</p><details><summary>Check your guess</summary><p>When both are connected, the sender sees ACK and the partner sees SIGNAL for the same coordinate. Type 6 2 again to repeat the exchange.</p></details></div>
-<aside>80–100 min. Ask for two guesses before clicking the reveal. When both are connected, the sender sees ACK and the partner sees SIGNAL for the same coordinate. Type 6 2 again to repeat the exchange. Follow the exact server and client commands in the guide.</aside>
-</section>
-<section class="slide later-slide" aria-label="Try it with a partner">
-<div class="content"><h2>Try it with a partner</h2><p class="definition">Send the pair (9, 0) using a name such as Båt*Scout. Ask the other client to read back the name and target.</p><details><summary>Check your guess</summary><p>The other client should see Båt*Scout and (9, 0) intact. The name and coordinates occupy their own fields.</p></details></div>
-<aside>100–107 min. Swap who predicts and who runs the program. Compare the observed and expected result.</aside>
-</section>
-<section class="slide later-slide" aria-label="Follow the clue">
-<div class="content"><h2>Follow the clue</h2><p class="definition">Expecting an ACK but nothing arrives. Check that the room is listening on port 65433 and that the client host matches the server. Enter a fresh coordinate after both clients join.</p></div>
-<aside>107–110 min. Ask for the smallest action that reproduces the symptom. Inspect a single condition or value.</aside>
-</section>
-<section class="slide later-slide" aria-label="Captain’s show-and-tell">
-<div class="content"><h2>Captain’s show-and-tell</h2><p class="definition">Point to the Python command, the JSON text and the recovered coordinate. Name which function converts each way.</p><p class="callout">Show your line, say what you expected and run it once.</p></div>
-<aside>110–120 min. Give every learner a turn. Accept a spoken explanation or a trace on the board.</aside>
-</section>
+<section class="slide cover lesson-cover" aria-label="Serialization"><div class="content"><h1>Serialization</h1><p class="lead">Send coordinates as a JSON message.</p></div><aside>0–10 min. Show the reference run and collect predictions.</aside></section>
+<section class="slide later-slide" aria-label="Read the code"><div class="content"><h2>Read the code</h2><p class="definition">json.dumps turns Python data into text. json.loads turns that text back into Python data.</p><pre><code>message = {&#x27;action&#x27;: &#x27;attack&#x27;, &#x27;name&#x27;: &#x27;Alice&#x27;, &#x27;x&#x27;: 3, &#x27;y&#x27;: 4}
+print(json.dumps(message))</code></pre></div><aside>10–25 min. Trace one example together.</aside></section>
+<section class="slide later-slide" aria-label="Open the playground"><div class="content"><h2>Open the playground</h2><p>Edit only the TODOs in <code>playground/day08.py</code>.</p><pre><code>python -m teaching.playground.day08</code></pre></div><aside>Ask students to predict the result before running.</aside></section>
+<section class="slide later-slide" aria-label="Task A"><div class="content"><h2>Task A</h2><p class="edit-card">Encode the shot dictionary in pack_shot.</p><details><summary>Check your guess</summary><p>The terminal prints a JSON object.</p></details></div><aside>Have pairs compare the actual result with their prediction.</aside></section>
+<section class="slide later-slide" aria-label="Task B"><div class="content"><h2>Task B</h2><p class="edit-card">Decode JSON in read_shot and return x and y.</p><details><summary>Check your guess</summary><p>The terminal prints (3, 4). Two radio participants see the same coordinates.</p></details></div><aside>Have pairs compare the actual result with their prediction.</aside></section>
+<section class="slide later-slide" aria-label="Run together"><div class="content"><h2>Run together</h2><p>Follow the <a href="../lessons/day08/README.md">classroom commands</a>.</p></div><aside>Prepare the separate server or final game before students begin.</aside></section>
+<section class="slide later-slide" aria-label="Explain what happened"><div class="content"><h2>Explain what happened</h2><p class="prompt">Which fields will the receiver need to show the same target?</p></div><aside>100–120 min. Ask every student to point to a line and explain an observed result.</aside></section>
 <div id="footer"><span>Battleship Lab · Day 8</span><span id="page"></span></div>
 <div id="progress"></div>
+<section class="slide" aria-label="Teacher demonstrations"><div class="content"><h2>Teacher demonstrations</h2><ul><li><a href="../lessons/day08/increments/01_pack_a_shot.py">01_pack_a_shot</a></li><li><a href="../lessons/day08/increments/02_read_the_signal.py">02_read_the_signal</a></li><li><a href="../lessons/day08/increments/03_radio_a_partner.py">03_radio_a_partner</a></li></ul></div><aside>Open a demonstration in VS Code and press F5.</aside></section>
 </main>
 <div id="toolbar" aria-label="Slide controls">
   <button type="button" id="previous">Previous</button>

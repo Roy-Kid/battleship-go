@@ -1,33 +1,27 @@
-# Day 6 teacher guide · State machines
+# Day 6 · State machines · Teacher guide
 
-**Classroom question.** The same click can be allowed or blocked. What changed?
+Follow a match from placement to a winner. A match only accepts actions that make sense in its current phase. During battle a valid shot ends the current turn.
 
-Use coins or cards for the hands-on turn trace. Practice with the visible three-ship training fleet. Give students time to play a perfect and a one-miss round.
+Before class, run `python -m teaching.playground.day06 --answer`. Open [the playground](../playground/day06.py), [the task map](../lessons/day06/README.md) and [the slides](day06.html).
 
-Open the complete checkpoint file with the class. Its game definitions are included above the experiment. Point to the relevant definition, follow the object being created and then run the marked edit. The shared window and rendering support the experiment.
+| Minutes | Activity |
+|---|---|
+| 0–10 | Demo the reference result and collect predictions. |
+| 10–25 | Trace the example below with the class. |
+| 25–55 | Ask students to fill their first TODO, run it and report the result. |
+| 55–65 | Break. |
+| 65–100 | Complete the remaining TODOs in pairs. Switch driver and observer. |
+| 100–120 | Have learners show one edit and explain one observed result. |
 
-## Two-hour plan
+```python
+match.ready('a', fleet)
+match.ready('b', fleet)
+match.attack('a', 0, 0)
+```
 
-| Minutes | Pages | Activity |
-|---|---:|---|
-| 0–10 | 1 | Play the reference result and predict one action. |
-| 10–25 | 2–4 | Warm-up, worked example and mission map. |
-| 25–45 | 5 | Task A. Predict, edit, run and compare. |
-| 45–70 | 6–7 | Task B. Predict, edit, run and trace the reason. |
-| 70–80 | 8 | Ten-minute break. |
-| 80–100 | 9 | Task C. Apply the idea to the bigger result. |
-| 100–110 | 10–11 | Partner challenge and debugging. |
-| 110–120 | 12 | Individual show-and-tell. |
+## Expected observations
 
-## What to listen for
+- **A** One ready fleet leaves the match in placement.
+- **B** The first shot passes the turn to Bob. The last hit finishes the match at 340 points.
 
-- **Task A.** The original opens in placement with no turn. The edited version opens in battle with Gold's turn. Pressing Space in the original has the same runtime effect.
-- **Task B.** Gold hits and the turn passes to Blue. The second Gold click is blocked. Space gives Blue a hit at (0, 0), then the turn returns to Gold.
-- **Task C.** Gold wins at 340 points. Further clicks cannot change the score. With blue_row = 0, Blue opens at (0, 0) and hits.
-- **Partner challenge.** Gold still scores 340. The one-miss run records 10 shots. That water shot earns zero points and gives Blue a turn.
-- **Individual check.** Name the event that starts battle, the event that ends it and one action that is disallowed in each phase.
-
-Collect two predictions before opening the answer on each slide.
-Ask students to show the changed line and the effect before moving on.
-
-[Open the deck](day06.html) · [Files and exact edits](../days/day06/increments/README.md)
+Ask the class. Predict the phase after one ready fleet, and the turn after Alice fires.

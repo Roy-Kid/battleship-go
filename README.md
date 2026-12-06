@@ -1,49 +1,36 @@
 # Battleship Go
 
-## English teaching edition
+A two-player Pygame game on a 20×20 board. Each player commands five ships.
 
-Battleship Lab includes ten beginner Python lessons with English HTML slides, teacher guides and runnable exercises. Starting on Day 3, students build the game from Ship, Board and Match objects. See the [course index](teaching/README.md). Run the completed teaching game with `python teaching/refactored/main.py`.
+## Debug in VS Code
 
-## Original game
+Open this folder, install the recommended Python extensions, and select a Python 3.13 environment. Install once with `python -m pip install -e . -e ./teaching`. Open `teaching/playground/day01.py` and press **F5**. Set a breakpoint on the assignment inside `starting_values` to inspect the position. Use **Current playground · teacher answer** for the reference run. Choose **Local two-player game** to launch the server and both clients. Enter different usernames to join.
 
-Battleship Go is a multiplayer battleship game made in Python using Pygame. Multiplayer uses sockets for connection under the Client-Server architecture.
+## Run the game
 
-![battle](https://user-images.githubusercontent.com/23248296/166291602-75f04685-2665-4e9f-ac6c-f685a8523fe9.PNG)
+Use Python 3.13. From the repository root, install the game into a virtual environment.
 
-## Stages
+```bash
+python3.13 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e .
+python -m battleship_go.server
+```
 
-This project was made using a simple state machine logic and it is represented as stages. The stages are:
+On Windows, activate the environment with `.venv\Scripts\activate`. Click **Start** in the server window, then run `python -m battleship_go` in each of two terminals. Enter different usernames. The client defaults to `127.0.0.1:65432`. For LAN play, start the server with `--host 0.0.0.0` and enter the server computer's address in each client. Add `--headless` to run the server in the terminal.
 
- - Lobby: Connect to game server and waits untils all players are ready.
- - Ship lock: Move and rotate your ships before battle starts.
- - Battle: Guess where the enemy's ships are and sink them all.
- - Game finished: Shows who is the winner and start a new game.
+Drag your ships and select **Rotate** or press **R** to turn the selected ship. Click **Lock ships** when ready. Both captains lock their fleets before battle. Select **Enemy map** to shoot on your turn. The winner appears after the last enemy ship sinks. Either player can select **New game**.
 
-## GUI
+## Project structure
 
-This project does not uses any third-party library, every GUI item was hand-crafted.
+Ship geometry, board placement and the match state are independent of Pygame. The server owns the match. The client handles input and renders the state visible to its captain. Both use newline-delimited JSON and should come from the same checkout.
 
-## Sprites
+Run the original game's tests with `python -m unittest discover -s tests -v`.
 
-Sprites used in this project are not my authorship. There were found on internet, credits are shown below:
+## Battleship Lab
 
- - [Water+](https://ninjikin.itch.io/water): Map was created using these assets.
- - [Sea Warfare set](https://opengameart.org/content/sea-warfare-set-ships-and-more)
+The [ten-lesson Python course](teaching/README.md) is a separate installable project under `teaching/`. It has its own three-ship game, exercises, assets and tests.
 
-## How to run it
-This project uses Client-Server architecture for multiplayer. So, Game server and clients have to be started to play the game.
-### Game server
-To run game server, run the following command and then click on button **Start**
+## Asset credits
 
-    python game_server.py
-
-![game server](https://user-images.githubusercontent.com/23248296/166291634-b5f7d4b0-e65b-458c-8685-352dcc3df824.PNG)
-
-### Client
-To run client, run the following command:
-
-    python main.py
-
-![lobby](https://user-images.githubusercontent.com/23248296/166291502-a8964bc7-5138-4bde-a7bc-ad30a4cd45dd.PNG)
-# battleship-go
-# battleship-go
+The water tiles come from [Water+ by ninjikin](https://ninjikin.itch.io/water). Ship art comes from the [Sea Warfare set](https://opengameart.org/content/sea-warfare-set-ships-and-more).

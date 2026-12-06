@@ -1,50 +1,37 @@
-# Day 8 teacher guide · Serialization
+# Day 8 · Serialization · Teacher guide
 
-**Classroom question.** Can another computer decode your target?
+Send coordinates as a JSON message. json.dumps turns Python data into text. json.loads turns that text back into Python data.
 
-Use three terminals. From increments run python server.py, then python 03_radio_a_partner.py --name Scout and the same command with --name Cruiser. Keep traffic local or use the documented LAN settings. With no connection, act out A and B with partners handing over JSON text.
+Before class, run `python -m teaching.playground.day08 --answer`. Open [the playground](../playground/day08.py), [the task map](../lessons/day08/README.md) and [the slides](day08.html).
 
-Open the complete checkpoint file with the class. Its game definitions are included above the experiment. Point to the relevant definition, follow the object being created and then run the marked edit. The shared window and rendering support the experiment.
+| Minutes | Activity |
+|---|---|
+| 0–10 | Demo the reference result and collect predictions. |
+| 10–25 | Trace the example below with the class. |
+| 25–55 | Ask students to fill their first TODO, run it and report the result. |
+| 55–65 | Break. |
+| 65–100 | Complete the remaining TODOs in pairs. Switch driver and observer. |
+| 100–120 | Have learners show one edit and explain one observed result. |
 
-## Two-hour plan
-
-| Minutes | Pages | Activity |
-|---|---:|---|
-| 0–10 | 1 | Play the reference result and predict one action. |
-| 10–25 | 2–4 | Warm-up, worked example and mission map. |
-| 25–45 | 5 | Task A. Predict, edit, run and compare. |
-| 45–70 | 6–7 | Task B. Predict, edit, run and trace the reason. |
-| 70–80 | 8 | Ten-minute break. |
-| 80–100 | 9 | Task C. Apply the idea to the bigger result. |
-| 100–110 | 10–11 | Partner challenge and debugging. |
-| 110–120 | 12 | Individual show-and-tell. |
-
-## What to listen for
-
-- **Task A.** The JSON text reads {"action": "attack", "x": 6, "y": 2}. The final printed type is str.
-- **Task B.** The decoded target is (8, 2) and the decoded x type is int.
-- **Task C.** When both are connected, the sender sees ACK and the partner sees SIGNAL for the same coordinate. Type 6 2 again to repeat the exchange.
-- **Partner challenge.** The other client should see Båt*Scout and (9, 0) intact. The name and coordinates occupy their own fields.
-- **Individual check.** Point to the Python command, the JSON text and the recovered coordinate. Name which function converts each way.
-
-Collect two predictions before opening the answer on each slide.
-Ask students to show the changed line and the effect before moving on.
-## Radio room
-
-Use three terminals in this directory. Start the server first.
-
-```bash
-python server.py
-python 03_radio_a_partner.py --name Scout
-python 03_radio_a_partner.py --name Cruiser
+```python
+message = {'action': 'attack', 'name': 'Alice', 'x': 3, 'y': 4}
+print(json.dumps(message))
 ```
 
-Wait for both clients. Type `6 2` in Scout's terminal. Scout sees ACK and Cruiser sees SIGNAL.
-Type `q` to leave a client. For another computer, start the server with
-`--host 0.0.0.0` and add `--host SERVER_IP` to each client command.
-The default port is 65433. For a single acknowledgement, run
-`python 03_radio_a_partner.py --name Scout --once 6 2` while the server is running.
+## Expected observations
 
-With no network, hand the JSON text from task A to a partner, use that exact text in task B and explain the coordinate recovered.
+- **A** The terminal prints a JSON object.
+- **B** The terminal prints (3, 4). Two radio participants see the same coordinates.
 
-[Open the deck](day08.html) · [Files and exact edits](../days/day08/increments/README.md)
+Ask the class. Which fields will the receiver need to show the same target?
+
+### Partner radio
+
+Start `python -m teaching.lessons.day08.radio` in a separate terminal. Start the listener first.
+
+```bash
+python -m teaching.playground.day08 --connect 127.0.0.1 --name Bob --listen
+python -m teaching.playground.day08 --connect 127.0.0.1 --name Alice
+```
+
+The listener waits for one shot. Both students should see coordinates `(3, 4)`.

@@ -9,65 +9,17 @@
 </head>
 <body>
 <main id="stage">
-<section class="slide cover later-cover" aria-label="Make room in the harbor!">
-<div class="content"><div><p class="chapter">Lesson 4 · Object composition</p><h1>Make room in the harbor!</h1><p class="lead">Can these ships share one board without colliding?</p></div><figure><img src="day04_game.png" alt="Battleship Lab game screen for lesson 4"><figcaption>Run the reference and try the mission.</figcaption></figure></div>
-<aside>0–10 min. Draw a small paper grid and use two strips as ships. Review tuple coordinates. If a student asks, show how place() writes to the collection only after validation.</aside>
-</section>
-<section class="slide later-slide" aria-label="Today’s idea · Object composition">
-<div class="content"><h2>Today’s idea · Object composition</h2><p class="prompt">Put two paper ships on a drawn grid. Who has enough information to spot a collision?</p><p class="definition">An object can contain other objects. A Board holds a collection of Ship objects and checks every candidate against the grid and the ships already placed.</p></div>
-<aside>10–17 min. Let students answer with a sketch, a gesture or an example before introducing the terms.</aside>
-</section>
-<section class="slide later-slide" aria-label="Read an example together">
-<div class="content"><h2>Read an example together</h2><pre><code>board = Board()
-board.place(Ship(&#x27;Scout&#x27;, 4, 1))
-board.place(Ship(&#x27;Cruiser&#x27;, 6, 2, vertical=True))
-
-for ship in board.ships:
-    print(ship.name, ship.cells())</code></pre></div>
-<aside>17–22 min. Read one line at a time and ask which value or object changes. Leave the example visible while students answer.</aside>
-</section>
-<section class="slide later-slide" aria-label="Three missions">
-<div class="content"><h2>Three missions</h2><table class="compact"><thead><tr><th>Mission</th><th>Open this file</th></tr></thead><tbody><tr><td>A · Give the harbor a fleet</td><td><code>01_board_has_ships.py</code></td></tr><tr><td>B · Find the last safe column</td><td><code>02_check_the_edge.py</code></td></tr><tr><td>C · Share the harbor</td><td><code>03_share_the_harbor.py</code></td></tr></tbody></table><p class="prompt">Predict → edit → save → run → explain.</p></div>
-<aside>22–25 min. Open teaching/days/day04/increments and point to the labels in the task map.</aside>
-</section>
-<section class="slide later-slide" aria-label="A · Give the harbor a fleet">
-<div class="content"><h2>A · Give the harbor a fleet</h2><p class="mission-file"><code>01_board_has_ships.py</code> · Line 70 · Task A</p><p class="edit-card">Remove the # before board.place(Ship(&#x27;Cruiser&#x27;, 6, 2, vertical=True)).</p><p class="prompt">How many Board objects and Ship objects will this create?</p><details><summary>Check your guess</summary><p>One board holds two ships. The panel lists Scout and Cruiser.</p></details></div>
-<aside>25–45 min. Ask for two guesses before clicking the reveal. One board holds two ships. The panel lists Scout and Cruiser.</aside>
-</section>
-<section class="slide later-slide" aria-label="B · Find the last safe column">
-<div class="content"><h2>B · Find the last safe column</h2><p class="mission-file"><code>02_check_the_edge.py</code> · Line 70 · Task B</p><p class="edit-card">Change target = (9, 1) to target = (8, 1).</p><p class="prompt">Which two cells does the new Scout cover? Why did (9, 1) fail?</p><details><summary>Check your guess</summary><p>The new Scout covers (8, 1) and (9, 1). A start at (9, 1) would need column 10.</p></details></div>
-<aside>45–62 min. Ask for two guesses before clicking the reveal. The new Scout covers (8, 1) and (9, 1). A start at (9, 1) would need column 10.</aside>
-</section>
-<section class="slide later-slide" aria-label="Trace it before you run">
-<div class="content"><h2>Trace it before you run</h2><p class="prompt">A horizontal Scout starts at (5, 2). Which candidate cell causes an overlap?</p><pre><code># Proposed Scout cells
-[(5, 2), (6, 2)]
-
-# Cruiser&#x27;s existing cells
-[(6, 2), (6, 3), (6, 4)]</code></pre><details><summary>Check your guess</summary><p>Both ships would use (6, 2). Board.place checks the whole candidate before replacing the existing ship.</p></details></div>
-<aside>62–70 min. Have one student point to the deciding line and another explain it.</aside>
-</section>
-<section class="slide later-slide" aria-label="Save. Stretch. Come back.">
-<div class="content"><h2>Save. Stretch. Come back.</h2><p class="break-number">10:00</p></div>
-<aside>70–80 min. Break. Leave task A or B visible in the editor for later comparison.</aside>
-</section>
-<section class="slide later-slide" aria-label="C · Share the harbor">
-<div class="content"><h2>C · Share the harbor</h2><p class="mission-file"><code>03_share_the_harbor.py</code> · Line 71 · Task C</p><p class="edit-card">Change chosen = &#x27;Scout&#x27; to chosen = &#x27;Cruiser&#x27;. Run and check the selection. Then press 1 and try (5, 2), followed by (4, 5).</p><p class="prompt">Which of the two Scout moves can the board accept?</p><details><summary>Check your guess</summary><p>The first overlaps Cruiser at (6, 2). The second succeeds, giving Scout (4, 5) and (5, 5).</p></details></div>
-<aside>80–100 min. Ask for two guesses before clicking the reveal. The first overlaps Cruiser at (6, 2). The second succeeds, giving Scout (4, 5) and (5, 5).</aside>
-</section>
-<section class="slide later-slide" aria-label="Try it with a partner">
-<div class="content"><h2>Try it with a partner</h2><p class="definition">Press 2 and find the last row where a vertical Cruiser can start in column 6. Then try starting one row lower.</p><details><summary>Check your guess</summary><p>Row 7 works and uses rows 7, 8 and 9. Row 8 needs row 10, so the board rejects it.</p></details></div>
-<aside>100–107 min. Swap who predicts and who runs the program. Compare the observed and expected result.</aside>
-</section>
-<section class="slide later-slide" aria-label="Follow the clue">
-<div class="content"><h2>Follow the clue</h2><p class="definition">A failed move seemed to remove a ship. Check if the old ship is replaced only after Board.can_place() accepts the candidate.</p></div>
-<aside>107–110 min. Ask for the smallest action that reproduces the symptom. Inspect a single condition or value.</aside>
-</section>
-<section class="slide later-slide" aria-label="Captain’s show-and-tell">
-<div class="content"><h2>Captain’s show-and-tell</h2><p class="definition">Explain what the Ship can calculate by itself and what the Board checks before accepting a placement.</p><p class="callout">Show your line, say what you expected and run it once.</p></div>
-<aside>110–120 min. Give every learner a turn. Accept a spoken explanation or a trace on the board.</aside>
-</section>
+<section class="slide cover later-cover" aria-label="Object composition"><div class="content"><div><p class="chapter">Lesson 4</p><h1>Object composition</h1><p class="lead">Fit a fleet onto a board.</p></div><figure><img src="day04_game.png" alt="Lesson reference result"></figure></div><aside>0–10 min. Show the reference run and collect predictions.</aside></section>
+<section class="slide later-slide" aria-label="Read the code"><div class="content"><h2>Read the code</h2><p class="definition">A Board contains Ship objects. Each Ship knows its cells. The Board can compare those cells with occupied cells and board limits.</p><pre><code>board.place(Cruiser(6, 2, True))
+board.place(Scout(4, 1))
+board.place(Scout(9, 1))</code></pre></div><aside>10–25 min. Trace one example together.</aside></section>
+<section class="slide later-slide" aria-label="Open the playground"><div class="content"><h2>Open the playground</h2><p>Edit only the TODOs in <code>playground/day04.py</code>.</p><pre><code>python -m teaching.playground.day04</code></pre></div><aside>Ask students to predict the result before running.</aside></section>
+<section class="slide later-slide" aria-label="Task A"><div class="content"><h2>Task A</h2><p class="edit-card">Inside can_place, collect the cells belonging to the other ships.</p><details><summary>Check your guess</summary><p>Moving a ship may reuse its own former cells.</p></details></div><aside>Have pairs compare the actual result with their prediction.</aside></section>
+<section class="slide later-slide" aria-label="Task B"><div class="content"><h2>Task B</h2><p class="edit-card">Check every proposed cell for bounds and overlap.</p><details><summary>Check your guess</summary><p>The edge and overlap moves return False. The free move returns True.</p></details></div><aside>Have pairs compare the actual result with their prediction.</aside></section>
+<section class="slide later-slide" aria-label="Explain what happened"><div class="content"><h2>Explain what happened</h2><p class="prompt">Which object knows the dimensions of one ship? Which object checks overlap?</p></div><aside>100–120 min. Ask every student to point to a line and explain an observed result.</aside></section>
 <div id="footer"><span>Battleship Lab · Day 4</span><span id="page"></span></div>
 <div id="progress"></div>
+<section class="slide" aria-label="Teacher demonstrations"><div class="content"><h2>Teacher demonstrations</h2><ul><li><a href="../lessons/day04/increments/01_board_has_ships.py">01_board_has_ships</a></li><li><a href="../lessons/day04/increments/02_check_the_edge.py">02_check_the_edge</a></li><li><a href="../lessons/day04/increments/03_share_the_harbor.py">03_share_the_harbor</a></li></ul></div><aside>Open a demonstration in VS Code and press F5.</aside></section>
 </main>
 <div id="toolbar" aria-label="Slide controls">
   <button type="button" id="previous">Previous</button>

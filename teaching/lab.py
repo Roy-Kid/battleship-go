@@ -17,7 +17,7 @@ class Lab:
         self.heading = title
         self.controls = controls
 
-    def run(self, draw, *, click=None, key=None):
+    def run(self, draw, *, click=None, key=None, smoke=False):
         def frame(events):
             for event in events:
                 if event.type == pygame.KEYDOWN and key:
@@ -32,7 +32,7 @@ class Lab:
             self.grid.draw((LEFT, TOP))
             draw(self)
 
-        self.window.run(frame)
+        self.window.run(frame, smoke=smoke)
 
     def text(self, line, x, y, color=INK, font=None):
         self.screen.blit((font or self.font).render(str(line), True, color), (x, y))
@@ -45,7 +45,7 @@ class Lab:
         self.grid.outline((LEFT, TOP), (x, y), color)
 
     def ship(self, ship, *, selected=False):
-        self.grid.ship((LEFT, TOP), ship.x, ship.y, ship.length, ship.vertical)
+        self.grid.ship((LEFT, TOP), ship.x, ship.y, ship.length, ship.vertical, width=ship.width)
         for x, y in ship.cells():
             self.outline(x, y, GOLD if selected else MINT)
 

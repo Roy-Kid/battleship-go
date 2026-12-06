@@ -1,0 +1,64 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Current Python file",
+      "type": "debugpy",
+      "request": "launch",
+      "console": "integratedTerminal",
+      "program": "${file}"
+    },
+    {
+      "name": "Current playground · teacher answer",
+      "type": "debugpy",
+      "request": "launch",
+      "console": "integratedTerminal",
+      "program": "${file}",
+      "args": [
+        "--answer"
+      ]
+    },
+    {
+      "name": "Teaching game",
+      "type": "debugpy",
+      "request": "launch",
+      "console": "integratedTerminal",
+      "module": "teaching.game"
+    },
+    {
+      "name": "Game server",
+      "type": "debugpy",
+      "request": "launch",
+      "console": "integratedTerminal",
+      "module": "battleship_go.server",
+      "args": [
+        "--headless"
+      ]
+    },
+    {
+      "name": "Player 1",
+      "type": "debugpy",
+      "request": "launch",
+      "console": "integratedTerminal",
+      "module": "battleship_go"
+    },
+    {
+      "name": "Player 2",
+      "type": "debugpy",
+      "request": "launch",
+      "console": "integratedTerminal",
+      "module": "battleship_go"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Local two-player game",
+      "configurations": [
+        "Game server",
+        "Player 1",
+        "Player 2"
+      ],
+      "stopAll": true
+    }
+  ]
+}

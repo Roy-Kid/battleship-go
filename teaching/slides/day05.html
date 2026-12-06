@@ -9,66 +9,16 @@
 </head>
 <body>
 <main id="stage">
-<section class="slide cover later-cover" aria-label="Hit, splash or sunk?">
-<div class="content"><div><p class="chapter">Lesson 5 · Encapsulation</p><h1>Hit, splash or sunk?</h1><p class="lead">Fire one shot and let the board keep the record.</p></div><figure><img src="day05_game.png" alt="Battleship Lab game screen for lesson 5"><figcaption>Run the reference and try the mission.</figcaption></figure></div>
-<aside>0–10 min. Practice task A with both coordinates. Point out the water, hit and sunk markers before students try the edits. Tuples and dictionaries are review from Day 2.</aside>
-</section>
-<section class="slide later-slide" aria-label="Today’s idea · Encapsulation">
-<div class="content"><h2>Today’s idea · Encapsulation</h2><p class="prompt">Who should remember where a shot landed so the next button click can check it?</p><p class="definition">Encapsulation puts the game data and its update rules in one object. Call Board.receive_shot() to request an attack. The Board checks it, remembers accepted targets and returns a result.</p></div>
-<aside>10–17 min. Let students answer with a sketch, a gesture or an example before introducing the terms.</aside>
-</section>
-<section class="slide later-slide" aria-label="Read an example together">
-<div class="content"><h2>Read an example together</h2><pre><code>board = Board()
-board.place(Ship(&#x27;Scout&#x27;, 4, 1))
-first = board.receive_shot(4, 1)
-print(first[&#x27;kind&#x27;])   # hit
-last = board.receive_shot(5, 1)
-print(last[&#x27;kind&#x27;])    # sunk</code></pre></div>
-<aside>17–22 min. Read one line at a time and ask which value or object changes. Leave the example visible while students answer.</aside>
-</section>
-<section class="slide later-slide" aria-label="Three missions">
-<div class="content"><h2>Three missions</h2><table class="compact"><thead><tr><th>Mission</th><th>Open this file</th></tr></thead><tbody><tr><td>A · Call the board and read the result</td><td><code>01_read_the_result.py</code></td></tr><tr><td>B · Catch a repeat</td><td><code>02_try_a_repeat.py</code></td></tr><tr><td>C · Sink Scout in two shots</td><td><code>03_sink_the_scout.py</code></td></tr></tbody></table><p class="prompt">Predict → edit → save → run → explain.</p></div>
-<aside>22–25 min. Open teaching/days/day05/increments and point to the labels in the task map.</aside>
-</section>
-<section class="slide later-slide" aria-label="A · Call the board and read the result">
-<div class="content"><h2>A · Call the board and read the result</h2><p class="mission-file"><code>01_read_the_result.py</code> · Line 105 · Task A</p><p class="edit-card">Change target = (0, 0) to target = (4, 1).</p><p class="prompt">Predict both the result in the panel and the color on the board.</p><details><summary>Check your guess</summary><p>The water marker at (0, 0) is replaced in the new run by a red hit marker at (4, 1).</p></details></div>
-<aside>25–45 min. Ask for two guesses before clicking the reveal. The water marker at (0, 0) is replaced in the new run by a red hit marker at (4, 1).</aside>
-</section>
-<section class="slide later-slide" aria-label="B · Catch a repeat">
-<div class="content"><h2>B · Catch a repeat</h2><p class="mission-file"><code>02_try_a_repeat.py</code> · Line 106 · Task B</p><p class="edit-card">Change board.receive_shot(0, 0) to board.receive_shot(0, 1). Click (0, 1), then (1, 1).</p><p class="prompt">What will the count show at the start and after each click?</p><details><summary>Check your guess</summary><p>It starts at 1, stays at 1 on the repeat, then rises to 2 for the new target.</p></details></div>
-<aside>45–62 min. Ask for two guesses before clicking the reveal. It starts at 1, stays at 1 on the repeat, then rises to 2 for the new target.</aside>
-</section>
-<section class="slide later-slide" aria-label="Trace it before you run">
-<div class="content"><h2>Trace it before you run</h2><p class="prompt">Which line stops a repeat before it changes the shot record?</p><pre><code>target = (x, y)
-if target in self._shots:
-    raise ValueError(&#x27;Already fired here. Choose another cell.&#x27;)
-
-# The method calculates the result, then stores it.
-self._shots[target] = result</code></pre><details><summary>Check your guess</summary><p>The membership check finds the earlier target and raises an error. The assignment below it never runs for that attack.</p></details></div>
-<aside>62–70 min. Have one student point to the deciding line and another explain it.</aside>
-</section>
-<section class="slide later-slide" aria-label="Save. Stretch. Come back.">
-<div class="content"><h2>Save. Stretch. Come back.</h2><p class="break-number">10:00</p></div>
-<aside>70–80 min. Break. Leave task A or B visible in the editor for later comparison.</aside>
-</section>
-<section class="slide later-slide" aria-label="C · Sink Scout in two shots">
-<div class="content"><h2>C · Sink Scout in two shots</h2><p class="mission-file"><code>03_sink_the_scout.py</code> · Line 104 · Task C</p><p class="edit-card">Change vertical=False to vertical=True. Click (4, 1), then (4, 2).</p><p class="prompt">Which shot makes the gold marker and what will the final score be?</p><details><summary>Check your guess</summary><p>The first shot is a hit. The second sinks Scout. The final total is 2 × 10 + 50 = 70.</p></details></div>
-<aside>80–100 min. Ask for two guesses before clicking the reveal. The first shot is a hit. The second sinks Scout. The final total is 2 × 10 + 50 = 70.</aside>
-</section>
-<section class="slide later-slide" aria-label="Try it with a partner">
-<div class="content"><h2>Try it with a partner</h2><p class="definition">In task C, start again and shoot (4, 1), then (4, 1) again, then (4, 2). Record each result.</p><details><summary>Check your guess</summary><p>Hit, rejected repeat, sunk. There are two recorded hits and 70 points.</p></details></div>
-<aside>100–107 min. Swap who predicts and who runs the program. Compare the observed and expected result.</aside>
-</section>
-<section class="slide later-slide" aria-label="Follow the clue">
-<div class="content"><h2>Follow the clue</h2><p class="definition">The score rises from a repeated click. Read Board.receive_shot() and find the membership check before the record is written.</p></div>
-<aside>107–110 min. Ask for the smallest action that reproduces the symptom. Inspect a single condition or value.</aside>
-</section>
-<section class="slide later-slide" aria-label="Captain’s show-and-tell">
-<div class="content"><h2>Captain’s show-and-tell</h2><p class="definition">Show the method the click handler calls. Explain which object owns the shot history and how it protects the count.</p><p class="callout">Show your line, say what you expected and run it once.</p></div>
-<aside>110–120 min. Give every learner a turn. Accept a spoken explanation or a trace on the board.</aside>
-</section>
+<section class="slide cover later-cover" aria-label="Encapsulation"><div class="content"><div><p class="chapter">Lesson 5</p><h1>Encapsulation</h1><p class="lead">Ask the board what a shot did.</p></div><figure><img src="day05_game.png" alt="Lesson reference result"></figure></div><aside>0–10 min. Show the reference run and collect predictions.</aside></section>
+<section class="slide later-slide" aria-label="Read the code"><div class="content"><h2>Read the code</h2><p class="definition">Board.receive_shot validates the target and updates the history. Its shot_result method classifies a new target using the ship cells and previous shots.</p><pre><code>result = board.receive_shot(4, 4)
+print(result[&#x27;kind&#x27;])</code></pre></div><aside>10–25 min. Trace one example together.</aside></section>
+<section class="slide later-slide" aria-label="Open the playground"><div class="content"><h2>Open the playground</h2><p>Edit only the TODOs in <code>playground/day05.py</code>.</p><pre><code>python -m teaching.playground.day05</code></pre></div><aside>Ask students to predict the result before running.</aside></section>
+<section class="slide later-slide" aria-label="Task A"><div class="content"><h2>Task A</h2><p class="edit-card">Find a ship covering the target. Return miss when there is none.</p><details><summary>Check your guess</summary><p>A shot at open water reports miss.</p></details></div><aside>Have pairs compare the actual result with their prediction.</aside></section>
+<section class="slide later-slide" aria-label="Task B"><div class="content"><h2>Task B</h2><p class="edit-card">Count the current cell when deciding whether the ship just sank.</p><details><summary>Check your guess</summary><p>The Scout reports hit, then sunk. The repeated target is rejected.</p></details></div><aside>Have pairs compare the actual result with their prediction.</aside></section>
+<section class="slide later-slide" aria-label="Explain what happened"><div class="content"><h2>Explain what happened</h2><p class="prompt">Why should the interface ask the board instead of editing its shot history?</p></div><aside>100–120 min. Ask every student to point to a line and explain an observed result.</aside></section>
 <div id="footer"><span>Battleship Lab · Day 5</span><span id="page"></span></div>
 <div id="progress"></div>
+<section class="slide" aria-label="Teacher demonstrations"><div class="content"><h2>Teacher demonstrations</h2><ul><li><a href="../lessons/day05/increments/01_read_the_result.py">01_read_the_result</a></li><li><a href="../lessons/day05/increments/02_try_a_repeat.py">02_try_a_repeat</a></li><li><a href="../lessons/day05/increments/03_sink_the_scout.py">03_sink_the_scout</a></li></ul></div><aside>Open a demonstration in VS Code and press F5.</aside></section>
 </main>
 <div id="toolbar" aria-label="Slide controls">
   <button type="button" id="previous">Previous</button>

@@ -2,7 +2,7 @@
 
 import pygame
 
-from teaching.refactored.board import SIZE
+from teaching.board import SIZE
 
 INK, GOLD = (229, 242, 239), (250, 195, 88)
 HIT, MISS, MINT = (244, 104, 88), (175, 208, 219), (100, 224, 164)
@@ -55,9 +55,9 @@ class BoardView:
                              (left + col * self.cell + inset, top + row * self.cell + inset, size, size),
                              width)
 
-    def ship(self, origin, x, y, length, vertical):
+    def ship(self, origin, x, y, length, vertical, *, width=1):
         margin = self.cell // 8
-        size = (self.cell - margin * 2, self.cell * length - margin * 2)
+        size = (self.cell * width - margin * 2, self.cell * length - margin * 2)
         image = pygame.transform.scale(self.sprite, size)
         if not vertical:
             image = pygame.transform.rotate(image, 90)
@@ -66,8 +66,7 @@ class BoardView:
 
     def shots(self, origin, report):
         left, top = origin
-        for key, shot in report.items():
-            x, y = map(int, key.split(','))
+        for x, y, shot in report:
             cx = left + x * self.cell + self.cell // 2
             cy = top + y * self.cell + self.cell // 2
             kind = shot['kind']

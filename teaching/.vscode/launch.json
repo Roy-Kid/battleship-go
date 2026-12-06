@@ -1,0 +1,29 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Current Python file",
+      "type": "debugpy",
+      "request": "launch",
+      "console": "integratedTerminal",
+      "program": "${file}"
+    },
+    {
+      "name": "Current playground · teacher answer",
+      "type": "debugpy",
+      "request": "launch",
+      "console": "integratedTerminal",
+      "program": "${file}",
+      "args": [
+        "--answer"
+      ]
+    },
+    {
+      "name": "Teaching game",
+      "type": "debugpy",
+      "request": "launch",
+      "console": "integratedTerminal",
+      "module": "teaching.game"
+    }
+  ]
+}

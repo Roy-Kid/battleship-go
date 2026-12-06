@@ -9,63 +9,17 @@
 </head>
 <body>
 <main id="stage">
-<section class="slide cover later-cover" aria-label="Whose turn is it?">
-<div class="content"><div><p class="chapter">Lesson 6 · State machines</p><h1>Whose turn is it?</h1><p class="lead">The same click can be allowed or blocked. What changed?</p></div><figure><img src="day06_game.png" alt="Battleship Lab game screen for lesson 6"><figcaption>Run the reference and try the mission.</figcaption></figure></div>
-<aside>0–10 min. Use coins or cards for the hands-on turn trace. Practice with the visible three-ship training fleet. Give students time to play a perfect and a one-miss round.</aside>
-</section>
-<section class="slide later-slide" aria-label="Today’s idea · State machines">
-<div class="content"><h2>Today’s idea · State machines</h2><p class="prompt">Act out a round as Gold, Blue and the referee. Hand over a turn card only after an accepted shot.</p><p class="definition">A state machine names the current state and the events that can change it. Match tracks the phase and which player may act during battle.</p></div>
-<aside>10–17 min. Let students answer with a sketch, a gesture or an example before introducing the terms.</aside>
-</section>
-<section class="slide later-slide" aria-label="Read an example together">
-<div class="content"><h2>Read an example together</h2><pre><code>placement  →  battle    Both fleets are ready.
-battle     →  battle    A valid shot passes the turn.
-battle     →  finished  The last ship sinks.
-finished  +  click     The match rejects the shot.</code></pre></div>
-<aside>17–22 min. Read one line at a time and ask which value or object changes. Leave the example visible while students answer.</aside>
-</section>
-<section class="slide later-slide" aria-label="Three missions">
-<div class="content"><h2>Three missions</h2><table class="compact"><thead><tr><th>Mission</th><th>Open this file</th></tr></thead><tbody><tr><td>A · Lock both fleets</td><td><code>01_lock_two_fleets.py</code></td></tr><tr><td>B · Hand over the turn</td><td><code>02_pass_the_turn.py</code></td></tr><tr><td>C · Finish a whole round</td><td><code>03_finish_the_match.py</code></td></tr></tbody></table><p class="prompt">Predict → edit → save → run → explain.</p></div>
-<aside>22–25 min. Open teaching/days/day06/increments and point to the labels in the task map.</aside>
-</section>
-<section class="slide later-slide" aria-label="A · Lock both fleets">
-<div class="content"><h2>A · Lock both fleets</h2><p class="mission-file"><code>01_lock_two_fleets.py</code> · Line 294 · Task A</p><p class="edit-card">Remove the # before match.ready(&#x27;blue&#x27;, training_fleet()).</p><p class="prompt">What phase and turn will appear immediately after launch?</p><details><summary>Check your guess</summary><p>The original opens in placement with no turn. The edited version opens in battle with Gold&#x27;s turn. Pressing Space in the original has the same runtime effect.</p></details></div>
-<aside>25–45 min. Ask for two guesses before clicking the reveal. The original opens in placement with no turn. The edited version opens in battle with Gold&#x27;s turn. Pressing Space in the original has the same runtime effect.</aside>
-</section>
-<section class="slide later-slide" aria-label="B · Hand over the turn">
-<div class="content"><h2>B · Hand over the turn</h2><p class="mission-file"><code>02_pass_the_turn.py</code> · Line 296 · Task B</p><p class="edit-card">Change blue_target = (9, 9) to blue_target = (0, 0). Click (0, 0) for Gold, click again, then press Space.</p><p class="prompt">Who may shoot after each action?</p><details><summary>Check your guess</summary><p>Gold hits and the turn passes to Blue. The second Gold click is blocked. Space gives Blue a hit at (0, 0), then the turn returns to Gold.</p></details></div>
-<aside>45–62 min. Ask for two guesses before clicking the reveal. Gold hits and the turn passes to Blue. The second Gold click is blocked. Space gives Blue a hit at (0, 0), then the turn returns to Gold.</aside>
-</section>
-<section class="slide later-slide" aria-label="Trace it before you run">
-<div class="content"><h2>Trace it before you run</h2><p class="prompt">Gold fires twice in a row. What happens on each click?</p><pre><code>if self.phase != &#x27;battle&#x27; or self.turn != identity:
-    raise ValueError(&#x27;Wait for your turn.&#x27;)
-
-result = target.receive_shot(x, y)
-# On a valid shot, finish the match or pass the turn.</code></pre><details><summary>Check your guess</summary><p>The first legal shot is recorded and hands the turn to Blue. The next Gold click is blocked before it reaches the target board.</p></details></div>
-<aside>62–70 min. Have one student point to the deciding line and another explain it.</aside>
-</section>
-<section class="slide later-slide" aria-label="Save. Stretch. Come back.">
-<div class="content"><h2>Save. Stretch. Come back.</h2><p class="break-number">10:00</p></div>
-<aside>70–80 min. Break. Leave task A or B visible in the editor for later comparison.</aside>
-</section>
-<section class="slide later-slide" aria-label="C · Finish a whole round">
-<div class="content"><h2>C · Finish a whole round</h2><p class="mission-file"><code>03_finish_the_match.py</code> · Line 295 · Task C</p><p class="edit-card">Read the default blue_row = 9. Finish one round, then change it to 0 and compare Blue&#x27;s opening shot.</p><p class="prompt">On the default run, predict Gold&#x27;s score after hitting all nine visible ship cells.</p><details><summary>Check your guess</summary><p>Gold wins at 340 points. Further clicks cannot change the score. With blue_row = 0, Blue opens at (0, 0) and hits.</p></details></div>
-<aside>80–100 min. Ask for two guesses before clicking the reveal. Gold wins at 340 points. Further clicks cannot change the score. With blue_row = 0, Blue opens at (0, 0) and hits.</aside>
-</section>
-<section class="slide later-slide" aria-label="Try it with a partner">
-<div class="content"><h2>Try it with a partner</h2><p class="definition">Keep blue_row = 9. Miss once, then hit the nine ship cells. Compare the score and the recorded shot count with the perfect run.</p><details><summary>Check your guess</summary><p>Gold still scores 340. The one-miss run records 10 shots. That water shot earns zero points and gives Blue a turn.</p></details></div>
-<aside>100–107 min. Swap who predicts and who runs the program. Compare the observed and expected result.</aside>
-</section>
-<section class="slide later-slide" aria-label="Follow the clue">
-<div class="content"><h2>Follow the clue</h2><p class="definition">A second Gold click got blocked. Check the Turn line and press Space for Blue in task B. Task C gives Blue its turn automatically.</p></div>
-<aside>107–110 min. Ask for the smallest action that reproduces the symptom. Inspect a single condition or value.</aside>
-</section>
-<section class="slide later-slide" aria-label="Captain’s show-and-tell">
-<div class="content"><h2>Captain’s show-and-tell</h2><p class="definition">Name the event that starts battle, the event that ends it and one action that is disallowed in each phase.</p><p class="callout">Show your line, say what you expected and run it once.</p></div>
-<aside>110–120 min. Give every learner a turn. Accept a spoken explanation or a trace on the board.</aside>
-</section>
+<section class="slide cover later-cover" aria-label="State machines"><div class="content"><div><p class="chapter">Lesson 6</p><h1>State machines</h1><p class="lead">Follow a match from placement to a winner.</p></div><figure><img src="day06_game.png" alt="Lesson reference result"></figure></div><aside>0–10 min. Show the reference run and collect predictions.</aside></section>
+<section class="slide later-slide" aria-label="Read the code"><div class="content"><h2>Read the code</h2><p class="definition">A match only accepts actions that make sense in its current phase. During battle a valid shot ends the current turn.</p><pre><code>match.ready(&#x27;a&#x27;, fleet)
+match.ready(&#x27;b&#x27;, fleet)
+match.attack(&#x27;a&#x27;, 0, 0)</code></pre></div><aside>10–25 min. Trace one example together.</aside></section>
+<section class="slide later-slide" aria-label="Open the playground"><div class="content"><h2>Open the playground</h2><p>Edit only the TODOs in <code>playground/day06.py</code>.</p><pre><code>python -m teaching.playground.day06</code></pre></div><aside>Ask students to predict the result before running.</aside></section>
+<section class="slide later-slide" aria-label="Task A"><div class="content"><h2>Task A</h2><p class="edit-card">Loop through self.player_ids in next_player.</p><details><summary>Check your guess</summary><p>One ready fleet leaves the match in placement.</p></details></div><aside>Have pairs compare the actual result with their prediction.</aside></section>
+<section class="slide later-slide" aria-label="Task B"><div class="content"><h2>Task B</h2><p class="edit-card">Return the identity other than the current one.</p><details><summary>Check your guess</summary><p>The first shot passes the turn to Bob. The last hit finishes the match at 340 points.</p></details></div><aside>Have pairs compare the actual result with their prediction.</aside></section>
+<section class="slide later-slide" aria-label="Explain what happened"><div class="content"><h2>Explain what happened</h2><p class="prompt">Predict the phase after one ready fleet, and the turn after Alice fires.</p></div><aside>100–120 min. Ask every student to point to a line and explain an observed result.</aside></section>
 <div id="footer"><span>Battleship Lab · Day 6</span><span id="page"></span></div>
 <div id="progress"></div>
+<section class="slide" aria-label="Teacher demonstrations"><div class="content"><h2>Teacher demonstrations</h2><ul><li><a href="../lessons/day06/increments/01_lock_two_fleets.py">01_lock_two_fleets</a></li><li><a href="../lessons/day06/increments/02_pass_the_turn.py">02_pass_the_turn</a></li><li><a href="../lessons/day06/increments/03_finish_the_match.py">03_finish_the_match</a></li></ul></div><aside>Open a demonstration in VS Code and press F5.</aside></section>
 </main>
 <div id="toolbar" aria-label="Slide controls">
   <button type="button" id="previous">Previous</button>
