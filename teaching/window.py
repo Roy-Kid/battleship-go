@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from teaching.display import Window as PygameWindow
+from teaching.runtime.window import Window as PygameWindow
 
 ASSETS = Path(__file__).resolve().parent / 'assets'
 

@@ -9,9 +9,9 @@ requires-python = ">=3.13,<3.14"
 dependencies = ["pygame==2.6.1"]
 
 [tool.setuptools]
-package-dir = {battleship_display = "teaching/display"}
+package-dir = {battleship_runtime = "teaching/runtime"}
 packages = [
-    "battleship_display",
+    "battleship_runtime",
     "battleship_go",
     "battleship_go.gui",
     "battleship_go.sprites",

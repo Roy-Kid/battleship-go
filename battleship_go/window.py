@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from battleship_display import Window as PygameWindow
+from battleship_runtime.window import Window as PygameWindow
 
 ASSETS = Path(__file__).resolve().parent / 'assets'
 
