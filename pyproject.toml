@@ -8,9 +8,16 @@ version = "1.0.0"
 requires-python = ">=3.13,<3.14"
 dependencies = ["pygame==2.6.1"]
 
-[tool.setuptools.packages.find]
-include = ["battleship_go", "battleship_go.*"]
-namespaces = false
+[tool.setuptools]
+package-dir = {battleship_display = "teaching/display"}
+packages = [
+    "battleship_display",
+    "battleship_go",
+    "battleship_go.gui",
+    "battleship_go.sprites",
+    "battleship_go.sprites.animations",
+    "battleship_go.stages",
+]
 
 [tool.setuptools.package-data]
 battleship_go = ["assets/**/*"]
