@@ -4,7 +4,7 @@ A two-player Pygame game on a 20×20 board. Each player commands five ships.
 
 ## Debug in VS Code
 
-Open this folder, install the recommended Python extensions, and select a Python 3.13 environment. Install once with `python -m pip install -e . -e ./teaching`. Open `teaching/playground/day01.py` and press **F5**. Set a breakpoint on the assignment inside `starting_values` to inspect the position. Use **Current playground · teacher answer** for the reference run. Choose **Local two-player game** to launch the server and both clients. Enter different usernames to join.
+Open this folder, install the recommended Python extensions, and select a Python 3.13 environment. Install once with `python -m pip install -e . -e ./teaching`. Open `teaching/playground/day01.py` and press **F5**. Set a breakpoint on the assignment inside `PracticeShip.__init__` to inspect the position. Use **Current playground · teacher answer** for the reference run. Choose **Local two-player game** to launch the server and both clients. Enter different usernames to join.
 
 ## Run the game
 

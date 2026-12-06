@@ -1,6 +1,6 @@
 # Day 8 · Serialization · Teacher guide
 
-Send coordinates as a JSON message. json.dumps turns Python data into text. json.loads turns that text back into Python data.
+Send a Shot over the radio. A Shot owns its sender and coordinates. to_json produces wire text. The class method from_json constructs a new Shot from that text.
 
 Before class, run `python -m teaching.playground.day08 --answer`. Open [the playground](../playground/day08.py), [the task map](../lessons/day08/README.md) and [the slides](day08.html).
 
@@ -14,8 +14,9 @@ Before class, run `python -m teaching.playground.day08 --answer`. Open [the play
 | 100–120 | Have learners show one edit and explain one observed result. |
 
 ```python
-message = {'action': 'attack', 'name': 'Alice', 'x': 3, 'y': 4}
-print(json.dumps(message))
+shot = Shot("Alice", 3, 4)
+received = Shot.from_json(shot.to_json())
+print(received.name, received.x, received.y)
 ```
 
 ## Expected observations
@@ -23,7 +24,7 @@ print(json.dumps(message))
 - **A** The terminal prints a JSON object.
 - **B** The terminal prints (3, 4). Two radio participants see the same coordinates.
 
-Ask the class. Which fields will the receiver need to show the same target?
+Ask the class. How can two different Shot instances describe the same target?
 
 ### Partner radio
 

@@ -12,11 +12,11 @@ def configure(parser):
     parser.add_argument('--listen', action='store_true', help='receive another captain’s next shot')
 
 
-def show(work, args):
-    pack_shot, read_shot = work
-    signal = pack_shot(args.name, 3, 4)
+def show(shot_type, args):
+    signal = shot_type(args.name, 3, 4).to_json()
+    shot = shot_type.from_json(signal)
     print(signal)
-    print(f'Coordinates: {read_shot(signal)}')
+    print(f'Coordinates: {(shot.x, shot.y)}')
     if args.connect:
         with socket.create_connection((args.connect, args.port), timeout=30) as sock:
             with sock.makefile('rb') as stream:
@@ -28,5 +28,6 @@ def show(work, args):
                 if response['kind'] == 'error':
                     print(response['message'])
                 else:
+                    reply = shot_type.from_json(json.dumps(response))
                     print(f'{response["kind"]} from {response["name"]}: '
-                          f'{read_shot(json.dumps(response))}')
+                          f'{(reply.x, reply.y)}')

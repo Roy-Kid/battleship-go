@@ -1,6 +1,6 @@
 # Day 2 · Data structures
 
-Describe a fleet with tuples, dictionaries and lists. A tuple can hold a coordinate pair. A dictionary gives names to fields. A list keeps several records together.
+Build a fleet from ship objects. A Board stores ships. Each ship knows its position, orientation and occupied cells. Board.place checks whether it fits.
 
 ## Edit and run
 
@@ -12,19 +12,19 @@ python -m teaching.playground.day02
 
 | TODO | Edit | What you should see |
 |---|---|---|
-| A | Edit the coordinate tuple. | The Cruiser starts in the new cell. |
-| B | Set the Cruiser direction to vertical. | The same three cells extend down instead of across. |
-| C | Add a Scout record to the fleet list. | The scene shows two ships. |
+| A | Change the coordinate tuple passed to Cruiser. | The Cruiser starts in the new cell. |
+| B | Construct a vertical Cruiser and place it on the board. | The same three cells extend down instead of across. |
+| C | Construct a Scout and add it using self.place. | The scene shows two ships. |
 
 
 ## Explain what happened
 
-Point out one tuple, one dictionary key and one list item.
+Which object knows the length of the Cruiser? Which object checks where it fits?
 
 ## Teacher demonstrations
 
 - [00_scalars](increments/00_scalars.py)
 - [01_position](increments/01_position.py)
-- [02_ship_record](increments/02_ship_record.py)
+- [02_ship](increments/02_ship.py)
 - [03_fleet](increments/03_fleet.py)
 - [data_structures](increments/data_structures.py)

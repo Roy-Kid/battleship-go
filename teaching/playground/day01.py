@@ -1,22 +1,20 @@
 """Day 1 · Store a position and change it with the arrow keys."""
-
-from teaching.lessons.day01 import solution
-from teaching.lessons.day01.scene import show
+from teaching.lessons.day01.solution import ShipSprite
 from teaching.lesson import run
+from teaching.lessons.day01.scene import show
 
 
-def starting_values():
-    x, y = 200, 180
-    # TODO A: Change x and y. Predict which way the ship will move.
-    width, height = 60, 120
-    # TODO B: Change the width and height to draw a smaller ship.
-    return x, y, width, height
+class PracticeShip(ShipSprite):
+    def __init__(self):
+        # TODO A: Change the starting position.
+        x, y = 200, 180
+        # TODO B: Change the dimensions.
+        super().__init__(x, y, width=60, height=120)
 
-
-def turn(angle):
-    # TODO C: Return the old angle plus 90 degrees.
-    raise NotImplementedError('TODO C: Return the angle after a quarter-turn.')
+    def rotate(self):
+        # TODO C: Update the angle on this ship.
+        raise NotImplementedError('TODO C: self.angle += 90')
 
 
 if __name__ == '__main__':
-    run(show, (starting_values, turn), (solution.starting_values, solution.turn))
+    run(show, PracticeShip, ShipSprite)

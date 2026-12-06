@@ -1,10 +1,10 @@
 # Battleship Lab
 
-Ten two-hour beginner Python lessons for a small K–12 group. The course leads from variables and collections to classes, composition, multiplayer and tests.
+Ten two-hour beginner Python lessons for a small K–12 group. Learners control a ship object from the first lesson, then compose fleets, model a match, connect two players and test the rules.
 
 ## Debug in VS Code
 
-Open this folder, install the recommended Python extensions, and select a Python 3.13 environment. Install once with `python -m pip install -e .`. Open `playground/day01.py` and press **F5**. Set a breakpoint on the assignment inside `starting_values` to inspect the position. Use **Current playground · teacher answer** for the reference run.
+Open this folder, install the recommended Python extensions, and select a Python 3.13 environment. Install once with `python -m pip install -e .`. Open `playground/day01.py` and press **F5**. Set a breakpoint on the assignment inside `PracticeShip.__init__` to inspect the position. Use **Current playground · teacher answer** for the reference run.
 
 ## Setup
 

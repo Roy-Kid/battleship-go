@@ -1,21 +1,19 @@
 """Day 8 · Pack and read the coordinates of a shot."""
 import json
 
-from teaching.lessons.day08 import solution
-from teaching.lessons.day08.scene import configure, show
+from teaching.lessons.day08.solution import Shot
 from teaching.lesson import run
+from teaching.lessons.day08.scene import configure, show
 
 
-def pack_shot(name, x, y):
-    # TODO A: Use json.dumps to encode a dictionary. Use action='attack'.
-    raise NotImplementedError('TODO A: Encode a shot as JSON.')
+class PracticeShot(Shot):
+    def to_json(self):
+        raise NotImplementedError('TODO A: Encode the sender, action and target with json.dumps.')
 
-
-def read_shot(signal):
-    # TODO B: Use json.loads and return the x and y values as a tuple.
-    raise NotImplementedError('TODO B: Read the coordinates from JSON.')
+    @classmethod
+    def from_json(cls, signal):
+        raise NotImplementedError('TODO B: Decode the JSON and construct a shot with cls.')
 
 
 if __name__ == '__main__':
-    run(show, (pack_shot, read_shot), (solution.pack_shot, solution.read_shot),
-        configure=configure)
+    run(show, PracticeShot, Shot, configure=configure)

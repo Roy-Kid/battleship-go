@@ -1,6 +1,6 @@
 # Day 9 · Interfaces · Teacher guide
 
-Send the same commands to local and remote sessions. Both sessions expose ready and attack. The local session calls a match in this program. The remote session sends the command to the server.
+Give a captain a local or remote session. Captain holds a session. Its deploy_and_fire method coordinates placement, turns and the shot report using the same interface in both game modes.
 
 Before class, run `python -m teaching.playground.day09 --answer`. Open [the playground](../playground/day09.py), [the task map](../lessons/day09/README.md) and [the slides](day09.html).
 
@@ -14,8 +14,10 @@ Before class, run `python -m teaching.playground.day09 --answer`. Open [the play
 | 100–120 | Have learners show one edit and explain one observed result. |
 
 ```python
-session.ready(fleet)
-session.attack(3, 4)
+session = LocalSession("Alice")
+captain = Captain(session)
+report = captain.deploy_and_fire(Board.random_fleet().ships, (3, 4))
+print(report["kind"])
 ```
 
 ## Expected observations
@@ -23,7 +25,7 @@ session.attack(3, 4)
 - **A** The fleet is submitted in either mode.
 - **B** The terminal prints the result for the same target in either mode.
 
-Ask the class. Where do the rules run in solo and in multiplayer?
+Ask the class. How does changing the session affect where the rules run?
 
 ### Two remote sessions
 

@@ -1,6 +1,6 @@
 # Day 10 · Testing · Teacher guide
 
-Reproduce a counting bug and prove the fix. A regression check records the intended behavior. The shot count must describe accepted shots, including when a request fails.
+Test the behavior of a shot counter. A RepeatShotTest creates a fresh counter for each test. It fires at the same cell twice and checks the accepted shot count.
 
 Before class, run `python -m teaching.playground.day10 --answer`. Open [the playground](../playground/day10.py), [the task map](../lessons/day10/README.md) and [the slides](day10.html).
 
@@ -14,7 +14,10 @@ Before class, run `python -m teaching.playground.day10 --answer`. Open [the play
 | 100–120 | Have learners show one edit and explain one observed result. |
 
 ```python
-assert actual == 1, f'Expected 1 shot, got {actual}'
+class RepeatShotTest(TestCase):
+    # setUp fires twice at the same cell.
+    def test_count(self):
+        self.assertEqual(self.counter.count, 1)
 ```
 
 ## Expected observations
@@ -22,7 +25,7 @@ assert actual == 1, f'Expected 1 shot, got {actual}'
 - **A** The board rejects the repeat, but the assertion sees a count of two.
 - **B** The count is one and the program prints PASS.
 
-Ask the class. Which line is skipped when receive_shot raises an exception?
+Ask the class. Which object rejects the repeated shot? Which object checks the count?
 
 ### Final demo
 

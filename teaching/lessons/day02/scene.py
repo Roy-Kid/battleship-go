@@ -1,13 +1,13 @@
-"""Draw the data records before introducing our first model class."""
-from teaching.lab import Lab, LEFT, TOP
+from teaching.lab import Lab
 
 
-def show(make_fleet, args):
-    fleet = make_fleet()
+def show(board_type, args):
+    board = board_type()
 
     def draw(lab):
-        for record in fleet:
-            lab.grid.ship((LEFT, TOP), *record['position'], record['length'], record['vertical'])
-        lab.panel(f'Ships: {len(fleet)}', *(str(record) for record in fleet))
+        for ship in board.ships:
+            lab.ship(ship)
+        lab.panel(f'Ships: {len(board.ships)}',
+                  *(f'{s.name}: {s.cells()}' for s in board.ships))
 
-    Lab('Data structures', 'Edit the fleet, save, and run again.').run(draw, smoke=args.smoke)
+    Lab('Fleet', 'Edit the fleet, save, and run again.').run(draw, smoke=args.smoke)

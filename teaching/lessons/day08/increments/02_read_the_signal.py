@@ -1,15 +1,15 @@
 """Unpack JSON text into a usable command."""
-import json
+from teaching.lessons.day08.solution import Shot
 
 
 def main():
     # EDIT B — Change 6 to 8 inside the text. Keep the double quotes.
-    signal = '{"action": "attack", "x": 6, "y": 2}'
-    command = json.loads(signal)
-    target = (command['x'], command['y'])
+    signal = '{"action": "attack", "name": "Scout", "x": 6, "y": 2}'
+    shot = Shot.from_json(signal)
+    target = (shot.x, shot.y)
     print('Received:', signal)
     print('Decoded target:', target)
-    print('Decoded x type:', type(command['x']).__name__)
+    print('Decoded x type:', type(shot.x).__name__)
 
 
 if __name__ == '__main__':

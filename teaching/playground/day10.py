@@ -1,20 +1,22 @@
 """Day 10 · Reproduce a bug, then use an assertion to verify the fix."""
-from teaching.lessons.day10 import solution
-from teaching.lessons.day10.scene import ShotCounter, show
+from teaching.lessons.day10.solution import RepeatShotTest, ShotCounter
 from teaching.lesson import run
+from teaching.lessons.day10.scene import show
 
 
 class PracticeCounter(ShotCounter):
     def fire(self, x, y):
-        # TODO B: Move the count update so rejected shots leave the count alone.
+        # TODO B: Count the shot after the board accepts it.
         self.count += 1
         return self.board.receive_shot(x, y)
 
 
-def check_count(actual):
-    # TODO A: Assert that exactly one valid shot was counted.
-    raise NotImplementedError('TODO A: Assert that the count is one.')
+class PracticeTest(RepeatShotTest):
+    counter_type = PracticeCounter
+
+    def test_count(self):
+        raise NotImplementedError('TODO A: Assert that only one shot counted.')
 
 
 if __name__ == '__main__':
-    run(show, (PracticeCounter, check_count), (ShotCounter, solution.check_count))
+    run(show, PracticeTest, RepeatShotTest)

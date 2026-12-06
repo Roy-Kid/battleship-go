@@ -1,6 +1,6 @@
 # Day 1 · Data and operations
 
-Move, resize and turn a ship. A variable stores a value. An operation computes a new value from existing values.
+Move a ship by changing its state. Each ShipSprite remembers its own coordinates, dimensions and angle. Calling rotate changes the angle on that instance.
 
 ## Edit and run
 
@@ -12,14 +12,14 @@ python -m teaching.playground.day01
 
 | TODO | Edit | What you should see |
 |---|---|---|
-| A | Change the starting x and y values. | The starting location moves. Larger x moves right, and larger y moves down. |
-| B | Change width and height. | Smaller dimensions draw a smaller sprite. |
-| C | Return angle plus 90 from turn. Press R twice. | Each press applies one quarter-turn. |
+| A | Change the starting coordinates in PracticeShip.__init__. | The starting location moves. Larger x moves right, and larger y moves down. |
+| B | Pass your chosen width and height to the constructor. | Smaller dimensions draw a smaller sprite. |
+| C | Increase self.angle by 90 in rotate. Press R twice. | Each press applies one quarter-turn. |
 
 
 ## Explain what happened
 
-Which value changes when you press R? Which values change when you press an arrow?
+What happens to the second ship when the first one rotates?
 
 ## Teacher demonstrations
 

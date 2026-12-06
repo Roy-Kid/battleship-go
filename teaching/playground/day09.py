@@ -1,18 +1,16 @@
 """Day 9 · Give the same orders to a local or remote session."""
-from teaching.lessons.day09 import solution
-from teaching.lessons.day09.scene import configure, show
+from teaching.lessons.day09.solution import Captain
 from teaching.lesson import run
+from teaching.lessons.day09.scene import configure, show
 
 
-def lock_fleet(session, fleet):
-    # TODO A: Ask the given session to ready this fleet.
-    raise NotImplementedError('TODO A: Submit the fleet through the session.')
-
-
-def fire(session, x, y):
-    # TODO B: Ask the given session to attack the target.
-    raise NotImplementedError('TODO B: Submit the target through the session.')
+class PracticeCaptain(Captain):
+    def deploy_and_fire(self, fleet, target):
+        self.wait_for(lambda state: state['phase'] == 'placement')
+        # TODO A: Submit the fleet and wait for your turn.
+        # TODO B: Attack, wait for the shot report and return its result.
+        raise NotImplementedError('TODO A: self.session.ready(fleet)')
 
 
 if __name__ == '__main__':
-    run(show, (lock_fleet, fire), (solution.lock_fleet, solution.fire), configure=configure)
+    run(show, PracticeCaptain, Captain, configure=configure)
