@@ -12,7 +12,7 @@ dependencies = ["pygame==2.6.1"]
 package-dir = {teaching = "."}
 packages = [
     "teaching",
-    "teaching.display",
+    "teaching.runtime",
     "teaching.lessons",
     "teaching.lessons.day01",
     "teaching.lessons.day01.increments",

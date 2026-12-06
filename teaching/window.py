@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pygame
 
-from teaching.display import Window as PygameWindow
+from teaching.runtime.window import Window as PygameWindow
 
 ASSETS = Path(__file__).resolve().parent / 'assets'
 

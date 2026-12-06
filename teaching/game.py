@@ -1,5 +1,4 @@
 """Battleship Lab. Play solo or connect to a classroom server."""
-"""Pygame draws the current view and passes player actions to a session."""
 import argparse
 import time
 
