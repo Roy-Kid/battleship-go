@@ -7,11 +7,11 @@ from teaching.lessons.day09.scene import wait_for
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--name', required=True)
+    parser.add_argument('--name')
     parser.add_argument('--host', default='127.0.0.1')
     parser.add_argument('--port', type=int, default=65432)
     args = parser.parse_args()
-    session = Connection(args.host, args.port, args.name)
+    session = Connection(args.host, args.port, args.name or input('Captain name: ').strip())
     try:
         wait_for(session, lambda state: state['phase'] == 'placement')
         session.ready(training_fleet())

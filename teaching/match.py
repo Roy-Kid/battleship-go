@@ -29,6 +29,10 @@ class Match:
         self._log = []
         self._votes = set()
 
+    @property
+    def names(self):
+        return tuple(player.name for player in self._players.values())
+
     def join(self, identity, name):
         if len(self._players) >= 2 or self.phase != 'lobby' or identity in self._players:
             raise ValueError('Room is full. Wait for both players to leave.')
