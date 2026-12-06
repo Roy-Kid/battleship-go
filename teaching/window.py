@@ -14,5 +14,5 @@ class Window(PygameWindow):
     def font(cls, size):
         if not pygame.font.get_init():
             pygame.font.init()
-        face = pygame.font.match_font('pingfangsc,microsoftyahei,notosanscjksc,wenquanyizenhei')
+        face = pygame.font.match_font('pingfangsc,stheitilight,microsoftyahei,notosanscjksc,wenquanyizenhei')
         return pygame.font.Font(face, size) if face else super().font(size)
