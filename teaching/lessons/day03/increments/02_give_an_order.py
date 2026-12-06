@@ -1,11 +1,11 @@
-"""Give one object an order through a method."""
+"""调用方法向一艘船下达命令。"""
 from teaching.lab import Lab
 from teaching.ship import Scout
 
 
 def main():
     scout = Scout(4, 1)
-    # EDIT B — Remove the # from the next line and run again.
+    # 练习 B — 取消下一行的注释，再运行。
     # scout.rotate()
 
     def order(key):

@@ -1,17 +1,17 @@
-# Day 3 · Classes and inheritance · Teacher guide
+# 第 3 课 · 类与继承 · 教师讲稿
 
-Give two ships independent orders. A class groups attributes and methods. Each instance has its own attributes. A subclass can reuse initialization and behavior from its parent.
+分别向两艘船下达命令。类定义属性和方法，各实例保存自己的属性。子类可以使用父类的初始化逻辑和方法。
 
-Before class, run `python -m teaching.playground.day03 --answer`. Open [the playground](../playground/day03.py), [the task map](../lessons/day03/README.md) and [the slides](day03.html).
+课前用 `python -m teaching.playground.day03 --answer` 运行参考答案。备好[课件](day03.html)、[学生练习](../playground/day03.py)和[分步演示](../lessons/day03/README.md)。
 
-| Minutes | Activity |
+| 时间（分钟） | 活动 |
 |---|---|
-| 0–10 | Demo the reference result and collect predictions. |
-| 10–25 | Trace the example below with the class. |
-| 25–55 | Ask students to fill their first TODO, run it and report the result. |
-| 55–65 | Break. |
-| 65–100 | Complete the remaining TODOs in pairs. Switch driver and observer. |
-| 100–120 | Have learners show one edit and explain one observed result. |
+| 0–10 | 演示参考结果，请学生预测修改后的变化。 |
+| 10–25 | 逐行跟踪下方示例，记录变量的值。 |
+| 25–55 | 学生完成第一处 TODO，按 F5 并对照预期现象。 |
+| 55–65 | 休息。 |
+| 65–100 | 两人一组轮流操作，完成其余任务。 |
+| 100–120 | 每人指出一行代码并解释观察到的结果。 |
 
 ```python
 class Cruiser(Ship):
@@ -19,10 +19,10 @@ class Cruiser(Ship):
         super().__init__('Cruiser', x, y, 1, 3, vertical)
 ```
 
-## Expected observations
+## 检查理解
 
-- **A** Each object remembers its own values.
-- **B** Only the ship receiving the rotate command changes direction.
-- **C** Cruiser gets its fixed size and inherits rotate().
+- **A** 两艘船各自记住自己的属性。
+- **B** 只有收到旋转命令的船改变方向。
+- **C** 巡洋舰具有固定尺寸，并继承了 rotate 方法。
 
-Ask the class. What does self mean in scout.rotate()? What does Cruiser inherit?
+调用 scout.rotate() 时 self 指向谁？Cruiser 继承了什么？

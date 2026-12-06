@@ -1,37 +1,35 @@
-# Day 9 · Interfaces · Teacher guide
+# 第 9 课 · 接口 · 教师讲稿
 
-Send the same commands to local and remote sessions. Both sessions expose ready and attack. The local session calls a match in this program. The remote session sends the command to the server.
+通过本地会话和远程会话下达相同命令。两种会话都提供 ready 和 attack。本地会话直接调用比赛对象，远程会话将命令发送到服务端。
 
-Before class, run `python -m teaching.playground.day09 --answer`. Open [the playground](../playground/day09.py), [the task map](../lessons/day09/README.md) and [the slides](day09.html).
+课前用 `python -m teaching.playground.day09 --answer` 运行参考答案。备好[课件](day09.html)、[学生练习](../playground/day09.py)和[分步演示](../lessons/day09/README.md)。
 
-| Minutes | Activity |
+| 时间（分钟） | 活动 |
 |---|---|
-| 0–10 | Demo the reference result and collect predictions. |
-| 10–25 | Trace the example below with the class. |
-| 25–55 | Ask students to fill their first TODO, run it and report the result. |
-| 55–65 | Break. |
-| 65–100 | Complete the remaining TODOs in pairs. Switch driver and observer. |
-| 100–120 | Have learners show one edit and explain one observed result. |
+| 0–10 | 演示参考结果，请学生预测修改后的变化。 |
+| 10–25 | 逐行跟踪下方示例，记录变量的值。 |
+| 25–55 | 学生完成第一处 TODO，按 F5 并对照预期现象。 |
+| 55–65 | 休息。 |
+| 65–100 | 两人一组轮流操作，完成其余任务。 |
+| 100–120 | 每人指出一行代码并解释观察到的结果。 |
 
 ```python
 session.ready(fleet)
 session.attack(3, 4)
 ```
 
-## Expected observations
+## 检查理解
 
-- **A** The fleet is submitted in either mode.
-- **B** The terminal prints the result for the same target in either mode.
+- **A** 两种模式都可以提交舰队。
+- **B** 两种模式都能得到同一目标的射击结果。
 
-Ask the class. Where do the rules run in solo and in multiplayer?
+单人游戏和联机游戏分别在哪里执行规则？
 
-### Two remote sessions
+## 双人实验
 
-Start `python -m teaching.server` in a separate terminal, then run both clients with different names.
+先在独立终端运行 `python -m teaching.server`，两位玩家使用不同的名字加入。然后逐个运行以下命令。
 
 ```bash
 python -m teaching.playground.day09 --connect 127.0.0.1 --name Alice
 python -m teaching.playground.day09 --connect 127.0.0.1 --name Bob
 ```
-
-Both students lock their fleet and fire once. Both terminals print the result for `(3, 4)`.

@@ -2,14 +2,14 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Current Python file",
+      "name": "当前 Python 文件",
       "type": "debugpy",
       "request": "launch",
       "console": "integratedTerminal",
       "program": "${file}"
     },
     {
-      "name": "Current playground · teacher answer",
+      "name": "当前练习 · 教师答案",
       "type": "debugpy",
       "request": "launch",
       "console": "integratedTerminal",
@@ -19,7 +19,7 @@
       ]
     },
     {
-      "name": "Teaching game",
+      "name": "课程完整游戏",
       "type": "debugpy",
       "request": "launch",
       "console": "integratedTerminal",

@@ -1,4 +1,4 @@
-"""Pick a ship dictionary from a list and move it."""
+"""从列表中选择并移动一条舰船记录。"""
 
 
 from teaching.lab import Lab
@@ -6,12 +6,12 @@ from teaching.lessons.day02.records import can_place, draw_records
 
 
 def main():
-    # EDIT C1/C3 — Each line below is a separate ship record.
+    # 练习 C1/C3 — 每一行都是一艘船的记录，修改列表下标切换舰船。
     fleet = [
         {'name': 'Scout', 'x': 2, 'y': 3, 'vertical': False},
         {'name': 'Cruiser', 'x': 5, 'y': 6, 'vertical': True},
     ]
-    # EDIT C2 — Choose the initial list index.
+    # 练习 C2 — 每一行都是一艘船的记录，修改列表下标切换舰船。
     selected = 0
     notice = 'Click a grid cell to change the data.'
 

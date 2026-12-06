@@ -1,32 +1,32 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Day 8 · Serialization · Battleship Lab</title>
+<title>第 8 课 · 序列化 · 海战实验室</title>
 <link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="lesson.css">
 </head>
 <body>
 <main id="stage">
-<section class="slide cover lesson-cover" aria-label="Serialization"><div class="content"><h1>Serialization</h1><p class="lead">Send coordinates as a JSON message.</p></div><aside>0–10 min. Show the reference run and collect predictions.</aside></section>
-<section class="slide later-slide" aria-label="Read the code"><div class="content"><h2>Read the code</h2><p class="definition">json.dumps turns Python data into text. json.loads turns that text back into Python data.</p><pre><code>message = {&#x27;action&#x27;: &#x27;attack&#x27;, &#x27;name&#x27;: &#x27;Alice&#x27;, &#x27;x&#x27;: 3, &#x27;y&#x27;: 4}
-print(json.dumps(message))</code></pre></div><aside>10–25 min. Trace one example together.</aside></section>
-<section class="slide later-slide" aria-label="Open the playground"><div class="content"><h2>Open the playground</h2><p>Edit only the TODOs in <code>playground/day08.py</code>.</p><pre><code>python -m teaching.playground.day08</code></pre></div><aside>Ask students to predict the result before running.</aside></section>
-<section class="slide later-slide" aria-label="Task A"><div class="content"><h2>Task A</h2><p class="edit-card">Encode the shot dictionary in pack_shot.</p><details><summary>Check your guess</summary><p>The terminal prints a JSON object.</p></details></div><aside>Have pairs compare the actual result with their prediction.</aside></section>
-<section class="slide later-slide" aria-label="Task B"><div class="content"><h2>Task B</h2><p class="edit-card">Decode JSON in read_shot and return x and y.</p><details><summary>Check your guess</summary><p>The terminal prints (3, 4). Two radio participants see the same coordinates.</p></details></div><aside>Have pairs compare the actual result with their prediction.</aside></section>
-<section class="slide later-slide" aria-label="Run together"><div class="content"><h2>Run together</h2><p>Follow the <a href="../lessons/day08/README.md">classroom commands</a>.</p></div><aside>Prepare the separate server or final game before students begin.</aside></section>
-<section class="slide later-slide" aria-label="Explain what happened"><div class="content"><h2>Explain what happened</h2><p class="prompt">Which fields will the receiver need to show the same target?</p></div><aside>100–120 min. Ask every student to point to a line and explain an observed result.</aside></section>
-<div id="footer"><span>Battleship Lab · Day 8</span><span id="page"></span></div>
+<section class="slide cover lesson-cover" aria-label="序列化"><div class="content"><h1>序列化</h1><p class="lead">把目标坐标编码成 JSON 消息。</p></div><aside>0–10 分钟：演示参考结果，请学生预测修改后的变化。</aside></section>
+<section class="slide later-slide" aria-label="读代码"><div class="content"><h2>读代码</h2><p class="definition">json.dumps 把 Python 数据编码成文本，json.loads 将文本还原成数据。</p><pre><code>message = {&#x27;action&#x27;: &#x27;attack&#x27;, &#x27;name&#x27;: &#x27;Alice&#x27;, &#x27;x&#x27;: 3, &#x27;y&#x27;: 4}
+print(json.dumps(message))</code></pre></div><aside>10–25 分钟：一起逐行分析示例。</aside></section>
+<section class="slide later-slide" aria-label="打开当天的填空文件"><div class="content"><h2>打开当天的填空文件</h2><p>填写这个文件里的 TODO：<code>playground/day08.py</code>.</p><pre><code>python -m teaching.playground.day08</code></pre></div><aside>先记录预测，再运行代码。</aside></section>
+<section class="slide later-slide" aria-label="任务 A"><div class="content"><h2>任务 A</h2><p class="edit-card">在 pack_shot 中编码射击字典，action 取 attack。</p><details><summary>查看预期结果</summary><p>终端显示一条 JSON 消息。</p></details></div><aside>两人一组，把实际结果与预测对照。</aside></section>
+<section class="slide later-slide" aria-label="任务 B"><div class="content"><h2>任务 B</h2><p class="edit-card">在 read_shot 中解码并返回 x 和 y。</p><details><summary>查看预期结果</summary><p>终端打印 (3, 4)，收发双方看到同一坐标。</p></details></div><aside>两人一组，把实际结果与预测对照。</aside></section>
+<section class="slide later-slide" aria-label="一起运行"><div class="content"><h2>一起运行</h2><p>参照<a href="../lessons/day08/README.md">课堂运行命令</a>.</p></div><aside>课前准备好独立服务端或课程完整游戏。</aside></section>
+<section class="slide later-slide" aria-label="解释运行结果"><div class="content"><h2>解释运行结果</h2><p class="prompt">接收方需要哪些字段才能知道射击的位置？</p></div><aside>100–120 分钟：请每位学生指出一行代码，解释它如何影响运行结果。</aside></section>
+<div id="footer"><span>海战实验室 · 第 8 课</span><span id="page"></span></div>
 <div id="progress"></div>
-<section class="slide" aria-label="Teacher demonstrations"><div class="content"><h2>Teacher demonstrations</h2><ul><li><a href="../lessons/day08/increments/01_pack_a_shot.py">01_pack_a_shot</a></li><li><a href="../lessons/day08/increments/02_read_the_signal.py">02_read_the_signal</a></li><li><a href="../lessons/day08/increments/03_radio_a_partner.py">03_radio_a_partner</a></li></ul></div><aside>Open a demonstration in VS Code and press F5.</aside></section>
+<section class="slide" aria-label="教师分步演示"><div class="content"><h2>教师分步演示</h2><ul><li><a href="../lessons/day08/increments/01_pack_a_shot.py">把射击命令编码成 JSON</a></li><li><a href="../lessons/day08/increments/02_read_the_signal.py">解码收到的目标坐标</a></li><li><a href="../lessons/day08/increments/03_radio_a_partner.py">和同学交换 JSON 射击消息</a></li></ul></div><aside>在 VS Code 中打开演示文件，按 F5 运行。</aside></section>
 </main>
-<div id="toolbar" aria-label="Slide controls">
-  <button type="button" id="previous">Previous</button>
-  <button type="button" id="next">Next</button>
-  <button type="button" id="noteButton">Notes</button>
-  <button type="button" id="overviewButton">Overview</button>
-  <button type="button" id="fullButton">Full screen</button>
+<div id="toolbar" aria-label="幻灯片控制">
+  <button type="button" id="previous">上一页</button>
+  <button type="button" id="next">下一页</button>
+  <button type="button" id="noteButton">讲稿</button>
+  <button type="button" id="overviewButton">总览</button>
+  <button type="button" id="fullButton">全屏</button>
 </div>
 <div id="notes" role="status"></div>
 <div id="overview"></div>

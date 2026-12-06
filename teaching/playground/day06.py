@@ -1,4 +1,4 @@
-"""Day 6 · Find the next player in a two-player match."""
+"""第 6 课 · 从部署舰队追踪到分出胜负。"""
 from teaching.lessons.day06.scene import show
 from teaching.lesson import run
 from teaching.match import Match
@@ -6,9 +6,9 @@ from teaching.match import Match
 
 class PracticeMatch(Match):
     def next_player(self, identity):
-        # TODO A: Loop through self.player_ids.
-        # TODO B: Return the other identity, or None if there is no other player.
-        raise NotImplementedError('TODO A: Return the other player when present.')
+        # TODO A: 在 next_player 中遍历 self.player_ids。
+        # TODO B: 返回另一位玩家的标识；没有对手时返回 None。
+        raise NotImplementedError('TODO A: 在 next_player 中遍历 self.player_ids。')
 
 
 if __name__ == '__main__':

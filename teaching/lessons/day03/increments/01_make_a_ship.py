@@ -1,10 +1,10 @@
-"""Create a Ship from the same values used in Day 2's dictionary."""
+"""从坐标创建侦察舰对象。"""
 from teaching.lab import Lab
 from teaching.ship import Scout
 
 
 def main():
-    # EDIT A — Change the two starting coordinates from 4, 1 to 2, 3.
+    # 练习 A — 把起始坐标从 (4, 1) 改为 (2, 3)。
     scout = Scout(4, 1)
 
     def draw(lab):

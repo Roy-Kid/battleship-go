@@ -1,27 +1,20 @@
-# Day 6 · State machines
+# 第 6 课 · 状态机
 
-Follow a match from placement to a winner. A match only accepts actions that make sense in its current phase. During battle a valid shot ends the current turn.
+从部署舰队追踪到分出胜负。每个阶段只接受特定操作。交战期间，一次有效射击结束当前回合。
 
-## Edit and run
+打开 [day06.py](../../playground/day06.py)，设好断点，按 **F5**。也可以运行 `python -m teaching.playground.day06`。
 
-Open [day06.py](../../playground/day06.py). This is the file you edit today.
-
-```bash
-python -m teaching.playground.day06
-```
-
-| TODO | Edit | What you should see |
+| 填空 | 修改 | 预期现象 |
 |---|---|---|
-| A | Loop through self.player_ids in next_player. | One ready fleet leaves the match in placement. |
-| B | Return the identity other than the current one. | The first shot passes the turn to Bob. The last hit finishes the match at 340 points. |
+| A | 在 next_player 中遍历 self.player_ids。 | 只有一方准备好时，比赛仍处在部署阶段。 |
+| B | 返回另一位玩家的标识；没有对手时返回 None。 | 第一发之后轮到 Bob，最后一次命中时胜者得到 340 分。 |
 
+## 课堂讨论
 
-## Explain what happened
+一方准备好后是什么阶段？Alice 开火后轮到谁？
 
-Predict the phase after one ready fleet, and the turn after Alice fires.
+## 分步演示
 
-## Teacher demonstrations
-
-- [01_lock_two_fleets](increments/01_lock_two_fleets.py)
-- [02_pass_the_turn](increments/02_pass_the_turn.py)
-- [03_finish_the_match](increments/03_finish_the_match.py)
+- [两支舰队准备就绪后开始交战](increments/01_lock_two_fleets.py)
+- [一次有效射击之后轮到对方](increments/02_pass_the_turn.py)
+- [与行动顺序固定的对手完成一局练习](increments/03_finish_the_match.py)

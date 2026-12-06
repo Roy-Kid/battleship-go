@@ -1,4 +1,4 @@
-"""Talk to a local game through its interface."""
+"""用会话接口指挥本地游戏。"""
 from teaching.session import LocalSession
 from teaching.lessons.day06.practice import training_fleet
 
@@ -6,7 +6,7 @@ from teaching.lessons.day06.practice import training_fleet
 def main():
     session = LocalSession('Gold')
     session.ready(training_fleet())
-    # EDIT A — Replace (0, 0) with (4, 1).
+    # 练习 A — 把本地目标改为 (4, 1)。
     target = (0, 0)
     session.attack(*target)
     print('Local session')

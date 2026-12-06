@@ -1,15 +1,15 @@
-"""Day 2 · Move from a coordinate to a record and then a fleet."""
+"""第 2 课 · 用元组、字典和列表描述舰队。"""
 from teaching.lessons.day02 import solution
 from teaching.lessons.day02.scene import show
 from teaching.lesson import run
 
 
 def make_fleet():
-    # TODO A: Change this coordinate tuple.
+    # TODO A: 修改表示坐标的元组。
     position = (2, 3)
-    # TODO B: Change the dictionary so the Cruiser is vertical.
+    # TODO B: 把巡洋舰的 vertical 设为 True。
     cruiser = {'position': position, 'length': 3, 'vertical': False}
-    # TODO C: Create a Scout record and add it to this list.
+    # TODO C: 向舰队列表添加侦察舰记录。
     fleet = [cruiser]
     return fleet
 

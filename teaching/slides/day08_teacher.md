@@ -1,37 +1,35 @@
-# Day 8 · Serialization · Teacher guide
+# 第 8 课 · 序列化 · 教师讲稿
 
-Send coordinates as a JSON message. json.dumps turns Python data into text. json.loads turns that text back into Python data.
+把目标坐标编码成 JSON 消息。json.dumps 把 Python 数据编码成文本，json.loads 将文本还原成数据。
 
-Before class, run `python -m teaching.playground.day08 --answer`. Open [the playground](../playground/day08.py), [the task map](../lessons/day08/README.md) and [the slides](day08.html).
+课前用 `python -m teaching.playground.day08 --answer` 运行参考答案。备好[课件](day08.html)、[学生练习](../playground/day08.py)和[分步演示](../lessons/day08/README.md)。
 
-| Minutes | Activity |
+| 时间（分钟） | 活动 |
 |---|---|
-| 0–10 | Demo the reference result and collect predictions. |
-| 10–25 | Trace the example below with the class. |
-| 25–55 | Ask students to fill their first TODO, run it and report the result. |
-| 55–65 | Break. |
-| 65–100 | Complete the remaining TODOs in pairs. Switch driver and observer. |
-| 100–120 | Have learners show one edit and explain one observed result. |
+| 0–10 | 演示参考结果，请学生预测修改后的变化。 |
+| 10–25 | 逐行跟踪下方示例，记录变量的值。 |
+| 25–55 | 学生完成第一处 TODO，按 F5 并对照预期现象。 |
+| 55–65 | 休息。 |
+| 65–100 | 两人一组轮流操作，完成其余任务。 |
+| 100–120 | 每人指出一行代码并解释观察到的结果。 |
 
 ```python
 message = {'action': 'attack', 'name': 'Alice', 'x': 3, 'y': 4}
 print(json.dumps(message))
 ```
 
-## Expected observations
+## 检查理解
 
-- **A** The terminal prints a JSON object.
-- **B** The terminal prints (3, 4). Two radio participants see the same coordinates.
+- **A** 终端显示一条 JSON 消息。
+- **B** 终端打印 (3, 4)，收发双方看到同一坐标。
 
-Ask the class. Which fields will the receiver need to show the same target?
+接收方需要哪些字段才能知道射击的位置？
 
-### Partner radio
+## 双人实验
 
-Start `python -m teaching.lessons.day08.radio` in a separate terminal. Start the listener first.
+先在独立终端运行 `python -m teaching.lessons.day08.radio`，先启动接收端，再启动发送端。然后逐个运行以下命令。
 
 ```bash
 python -m teaching.playground.day08 --connect 127.0.0.1 --name Bob --listen
 python -m teaching.playground.day08 --connect 127.0.0.1 --name Alice
 ```
-
-The listener waits for one shot. Both students should see coordinates `(3, 4)`.

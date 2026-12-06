@@ -1,4 +1,4 @@
-"""Exchange JSON shot coordinates with a classroom partner."""
+"""和同学交换 JSON 射击消息。"""
 import argparse
 
 
@@ -71,7 +71,7 @@ def main():
                         return
             radio.listen(show)
             print('Type two coordinates like 4 1, or q to quit.')
-            # EDIT C — Change the opening coordinates from 4, 1 to 6, 2.
+            # 练习 C — 把首次发送的坐标改为 (6, 2)。
             radio.send(shot(args.name, 4, 1))
             while True:
                 line = input('Radio> ').strip()

@@ -1,17 +1,17 @@
-# Day 4 · Object composition · Teacher guide
+# 第 4 课 · 对象组合 · 教师讲稿
 
-Fit a fleet onto a board. A Board contains Ship objects. Each Ship knows its cells. The Board can compare those cells with occupied cells and board limits.
+把舰队放进棋盘。Board 包含多艘 Ship。每艘船计算自己占据的格子，棋盘检查边界和冲突。
 
-Before class, run `python -m teaching.playground.day04 --answer`. Open [the playground](../playground/day04.py), [the task map](../lessons/day04/README.md) and [the slides](day04.html).
+课前用 `python -m teaching.playground.day04 --answer` 运行参考答案。备好[课件](day04.html)、[学生练习](../playground/day04.py)和[分步演示](../lessons/day04/README.md)。
 
-| Minutes | Activity |
+| 时间（分钟） | 活动 |
 |---|---|
-| 0–10 | Demo the reference result and collect predictions. |
-| 10–25 | Trace the example below with the class. |
-| 25–55 | Ask students to fill their first TODO, run it and report the result. |
-| 55–65 | Break. |
-| 65–100 | Complete the remaining TODOs in pairs. Switch driver and observer. |
-| 100–120 | Have learners show one edit and explain one observed result. |
+| 0–10 | 演示参考结果，请学生预测修改后的变化。 |
+| 10–25 | 逐行跟踪下方示例，记录变量的值。 |
+| 25–55 | 学生完成第一处 TODO，按 F5 并对照预期现象。 |
+| 55–65 | 休息。 |
+| 65–100 | 两人一组轮流操作，完成其余任务。 |
+| 100–120 | 每人指出一行代码并解释观察到的结果。 |
 
 ```python
 board.place(Cruiser(6, 2, True))
@@ -19,9 +19,9 @@ board.place(Scout(4, 1))
 board.place(Scout(9, 1))
 ```
 
-## Expected observations
+## 检查理解
 
-- **A** Moving a ship may reuse its own former cells.
-- **B** The edge and overlap moves return False. The free move returns True.
+- **A** 移动时可以再次使用这艘船原先占据的格子。
+- **B** 越界或重叠返回 False，空位返回 True。
 
-Ask the class. Which object knows the dimensions of one ship? Which object checks overlap?
+谁知道船的尺寸？谁负责判断两艘船是否重叠？

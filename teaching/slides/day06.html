@@ -1,32 +1,32 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Day 6 · State machines · Battleship Lab</title>
+<title>第 6 课 · 状态机 · 海战实验室</title>
 <link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="lesson.css">
 </head>
 <body>
 <main id="stage">
-<section class="slide cover later-cover" aria-label="State machines"><div class="content"><div><p class="chapter">Lesson 6</p><h1>State machines</h1><p class="lead">Follow a match from placement to a winner.</p></div><figure><img src="day06_game.png" alt="Lesson reference result"></figure></div><aside>0–10 min. Show the reference run and collect predictions.</aside></section>
-<section class="slide later-slide" aria-label="Read the code"><div class="content"><h2>Read the code</h2><p class="definition">A match only accepts actions that make sense in its current phase. During battle a valid shot ends the current turn.</p><pre><code>match.ready(&#x27;a&#x27;, fleet)
+<section class="slide cover later-cover" aria-label="状态机"><div class="content"><div><p class="chapter">第 6 课</p><h1>状态机</h1><p class="lead">从部署舰队追踪到分出胜负。</p></div><figure><img src="day06_game.png" alt="本课参考运行结果"></figure></div><aside>0–10 分钟：演示参考结果，请学生预测修改后的变化。</aside></section>
+<section class="slide later-slide" aria-label="读代码"><div class="content"><h2>读代码</h2><p class="definition">每个阶段只接受特定操作。交战期间，一次有效射击结束当前回合。</p><pre><code>match.ready(&#x27;a&#x27;, fleet)
 match.ready(&#x27;b&#x27;, fleet)
-match.attack(&#x27;a&#x27;, 0, 0)</code></pre></div><aside>10–25 min. Trace one example together.</aside></section>
-<section class="slide later-slide" aria-label="Open the playground"><div class="content"><h2>Open the playground</h2><p>Edit only the TODOs in <code>playground/day06.py</code>.</p><pre><code>python -m teaching.playground.day06</code></pre></div><aside>Ask students to predict the result before running.</aside></section>
-<section class="slide later-slide" aria-label="Task A"><div class="content"><h2>Task A</h2><p class="edit-card">Loop through self.player_ids in next_player.</p><details><summary>Check your guess</summary><p>One ready fleet leaves the match in placement.</p></details></div><aside>Have pairs compare the actual result with their prediction.</aside></section>
-<section class="slide later-slide" aria-label="Task B"><div class="content"><h2>Task B</h2><p class="edit-card">Return the identity other than the current one.</p><details><summary>Check your guess</summary><p>The first shot passes the turn to Bob. The last hit finishes the match at 340 points.</p></details></div><aside>Have pairs compare the actual result with their prediction.</aside></section>
-<section class="slide later-slide" aria-label="Explain what happened"><div class="content"><h2>Explain what happened</h2><p class="prompt">Predict the phase after one ready fleet, and the turn after Alice fires.</p></div><aside>100–120 min. Ask every student to point to a line and explain an observed result.</aside></section>
-<div id="footer"><span>Battleship Lab · Day 6</span><span id="page"></span></div>
+match.attack(&#x27;a&#x27;, 0, 0)</code></pre></div><aside>10–25 分钟：一起逐行分析示例。</aside></section>
+<section class="slide later-slide" aria-label="打开当天的填空文件"><div class="content"><h2>打开当天的填空文件</h2><p>填写这个文件里的 TODO：<code>playground/day06.py</code>.</p><pre><code>python -m teaching.playground.day06</code></pre></div><aside>先记录预测，再运行代码。</aside></section>
+<section class="slide later-slide" aria-label="任务 A"><div class="content"><h2>任务 A</h2><p class="edit-card">在 next_player 中遍历 self.player_ids。</p><details><summary>查看预期结果</summary><p>只有一方准备好时，比赛仍处在部署阶段。</p></details></div><aside>两人一组，把实际结果与预测对照。</aside></section>
+<section class="slide later-slide" aria-label="任务 B"><div class="content"><h2>任务 B</h2><p class="edit-card">返回另一位玩家的标识；没有对手时返回 None。</p><details><summary>查看预期结果</summary><p>第一发之后轮到 Bob，最后一次命中时胜者得到 340 分。</p></details></div><aside>两人一组，把实际结果与预测对照。</aside></section>
+<section class="slide later-slide" aria-label="解释运行结果"><div class="content"><h2>解释运行结果</h2><p class="prompt">一方准备好后是什么阶段？Alice 开火后轮到谁？</p></div><aside>100–120 分钟：请每位学生指出一行代码，解释它如何影响运行结果。</aside></section>
+<div id="footer"><span>海战实验室 · 第 6 课</span><span id="page"></span></div>
 <div id="progress"></div>
-<section class="slide" aria-label="Teacher demonstrations"><div class="content"><h2>Teacher demonstrations</h2><ul><li><a href="../lessons/day06/increments/01_lock_two_fleets.py">01_lock_two_fleets</a></li><li><a href="../lessons/day06/increments/02_pass_the_turn.py">02_pass_the_turn</a></li><li><a href="../lessons/day06/increments/03_finish_the_match.py">03_finish_the_match</a></li></ul></div><aside>Open a demonstration in VS Code and press F5.</aside></section>
+<section class="slide" aria-label="教师分步演示"><div class="content"><h2>教师分步演示</h2><ul><li><a href="../lessons/day06/increments/01_lock_two_fleets.py">两支舰队准备就绪后开始交战</a></li><li><a href="../lessons/day06/increments/02_pass_the_turn.py">一次有效射击之后轮到对方</a></li><li><a href="../lessons/day06/increments/03_finish_the_match.py">与行动顺序固定的对手完成一局练习</a></li></ul></div><aside>在 VS Code 中打开演示文件，按 F5 运行。</aside></section>
 </main>
-<div id="toolbar" aria-label="Slide controls">
-  <button type="button" id="previous">Previous</button>
-  <button type="button" id="next">Next</button>
-  <button type="button" id="noteButton">Notes</button>
-  <button type="button" id="overviewButton">Overview</button>
-  <button type="button" id="fullButton">Full screen</button>
+<div id="toolbar" aria-label="幻灯片控制">
+  <button type="button" id="previous">上一页</button>
+  <button type="button" id="next">下一页</button>
+  <button type="button" id="noteButton">讲稿</button>
+  <button type="button" id="overviewButton">总览</button>
+  <button type="button" id="fullButton">全屏</button>
 </div>
 <div id="notes" role="status"></div>
 <div id="overview"></div>

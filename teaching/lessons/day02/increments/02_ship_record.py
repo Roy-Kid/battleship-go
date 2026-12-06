@@ -1,4 +1,4 @@
-"""Change the fields of one ship dictionary."""
+"""修改舰船字典里的字段。"""
 
 
 from teaching.lab import Lab
@@ -6,7 +6,7 @@ from teaching.lessons.day02.records import can_place, draw_records
 
 
 def main():
-    # EDIT B1–B3 — Work in the same dictionary for all three edits.
+    # 练习 B1–B3 — 在同一个字典里修改三个字段。
     ship = {
         'name': 'Scout',
         'x': 2,

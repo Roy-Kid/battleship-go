@@ -1,4 +1,4 @@
-"""Compare the original ship on the left with a transformed ship on the right."""
+"""比较原图与缩放、旋转后的舰船。"""
 import pygame
 
 

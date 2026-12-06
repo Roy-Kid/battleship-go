@@ -1,17 +1,17 @@
-# Day 6 · State machines · Teacher guide
+# 第 6 课 · 状态机 · 教师讲稿
 
-Follow a match from placement to a winner. A match only accepts actions that make sense in its current phase. During battle a valid shot ends the current turn.
+从部署舰队追踪到分出胜负。每个阶段只接受特定操作。交战期间，一次有效射击结束当前回合。
 
-Before class, run `python -m teaching.playground.day06 --answer`. Open [the playground](../playground/day06.py), [the task map](../lessons/day06/README.md) and [the slides](day06.html).
+课前用 `python -m teaching.playground.day06 --answer` 运行参考答案。备好[课件](day06.html)、[学生练习](../playground/day06.py)和[分步演示](../lessons/day06/README.md)。
 
-| Minutes | Activity |
+| 时间（分钟） | 活动 |
 |---|---|
-| 0–10 | Demo the reference result and collect predictions. |
-| 10–25 | Trace the example below with the class. |
-| 25–55 | Ask students to fill their first TODO, run it and report the result. |
-| 55–65 | Break. |
-| 65–100 | Complete the remaining TODOs in pairs. Switch driver and observer. |
-| 100–120 | Have learners show one edit and explain one observed result. |
+| 0–10 | 演示参考结果，请学生预测修改后的变化。 |
+| 10–25 | 逐行跟踪下方示例，记录变量的值。 |
+| 25–55 | 学生完成第一处 TODO，按 F5 并对照预期现象。 |
+| 55–65 | 休息。 |
+| 65–100 | 两人一组轮流操作，完成其余任务。 |
+| 100–120 | 每人指出一行代码并解释观察到的结果。 |
 
 ```python
 match.ready('a', fleet)
@@ -19,9 +19,9 @@ match.ready('b', fleet)
 match.attack('a', 0, 0)
 ```
 
-## Expected observations
+## 检查理解
 
-- **A** One ready fleet leaves the match in placement.
-- **B** The first shot passes the turn to Bob. The last hit finishes the match at 340 points.
+- **A** 只有一方准备好时，比赛仍处在部署阶段。
+- **B** 第一发之后轮到 Bob，最后一次命中时胜者得到 340 分。
 
-Ask the class. Predict the phase after one ready fleet, and the turn after Alice fires.
+一方准备好后是什么阶段？Alice 开火后轮到谁？

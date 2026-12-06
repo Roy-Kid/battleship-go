@@ -1,68 +1,36 @@
-# Battleship Lab
+# 海战实验室
 
-Ten two-hour beginner Python lessons for a small K–12 group. The course leads from variables and collections to classes, composition, multiplayer and tests.
+十节面向初学者的 Python 课，每课两小时。从改变一个坐标开始，逐步学习对象、联机和测试。
 
-## Debug in VS Code
+## 开始第一课
 
-Open this folder, install the recommended Python extensions, and select a Python 3.13 environment. Install once with `python -m pip install -e .`. Open `playground/day01.py` and press **F5**. Set a breakpoint on the assignment inside `starting_values` to inspect the position. Use **Current playground · teacher answer** for the reference run.
+可以把整个教学目录单独发给学生。用 VS Code 打开此目录，安装推荐的 Python 和 Python Debugger 扩展，选择 Python 3.13 虚拟环境，然后在该环境的终端运行 `python -m pip install -e .`。在完整仓库中则运行 `python -m pip install -e ./teaching`。
 
-## Setup
+打开 [playground/day01.py](playground/day01.py)，在起始坐标赋值行设断点，按 **F5**。修改 TODO 后保存，再次运行。参考答案使用「当前练习 · 教师答案」，命令行等效命令为 `python -m teaching.playground.day01 --answer`。
 
-Give each learner the `teaching/` directory. Open that directory in the editor and in a terminal. Use Python 3.13.
-
-```bash
-python3.13 -m venv .venv
-source .venv/bin/activate
-python -m pip install -e .
-```
-
-On Windows, activate with `.venv\Scripts\activate`. From the full Battleship Go repository, install the course with `python -m pip install -e ./teaching`.
-
-Students open the day's file in `playground/`, fill its TODOs in order and save before running. For example, run Day 3 with `python -m teaching.playground.day03`. Teachers add `--answer` to run the same scene with completed code.
-
-## Course materials
-
-| Day | Topic | Materials |
+| 课次 | 主题 | 材料 |
 |---|---|---|
-| 1 | Data and operations | [Playground](playground/day01.py) · [Lesson](lessons/day01/README.md) · [Slides](slides/day01.html) · [Teacher guide](slides/day01_teacher.md) |
-| 2 | Data structures | [Playground](playground/day02.py) · [Lesson](lessons/day02/README.md) · [Slides](slides/day02.html) · [Teacher guide](slides/day02_teacher.md) |
-| 3 | Classes and inheritance | [Playground](playground/day03.py) · [Lesson](lessons/day03/README.md) · [Slides](slides/day03.html) · [Teacher guide](slides/day03_teacher.md) |
-| 4 | Object composition | [Playground](playground/day04.py) · [Lesson](lessons/day04/README.md) · [Slides](slides/day04.html) · [Teacher guide](slides/day04_teacher.md) |
-| 5 | Encapsulation | [Playground](playground/day05.py) · [Lesson](lessons/day05/README.md) · [Slides](slides/day05.html) · [Teacher guide](slides/day05_teacher.md) |
-| 6 | State machines | [Playground](playground/day06.py) · [Lesson](lessons/day06/README.md) · [Slides](slides/day06.html) · [Teacher guide](slides/day06_teacher.md) |
-| 7 | Algorithms | [Playground](playground/day07.py) · [Lesson](lessons/day07/README.md) · [Slides](slides/day07.html) · [Teacher guide](slides/day07_teacher.md) |
-| 8 | Serialization | [Playground](playground/day08.py) · [Lesson](lessons/day08/README.md) · [Slides](slides/day08.html) · [Teacher guide](slides/day08_teacher.md) |
-| 9 | Interfaces | [Playground](playground/day09.py) · [Lesson](lessons/day09/README.md) · [Slides](slides/day09.html) · [Teacher guide](slides/day09_teacher.md) |
-| 10 | Testing | [Playground](playground/day10.py) · [Lesson](lessons/day10/README.md) · [Slides](slides/day10.html) · [Teacher guide](slides/day10_teacher.md) |
+| 1 | 变量与运算 | [填空](playground/day01.py) · [教学代码](lessons/day01/README.md) · [课件](slides/day01.html) · [讲稿](slides/day01_teacher.md) |
+| 2 | 数据结构 | [填空](playground/day02.py) · [教学代码](lessons/day02/README.md) · [课件](slides/day02.html) · [讲稿](slides/day02_teacher.md) |
+| 3 | 类与继承 | [填空](playground/day03.py) · [教学代码](lessons/day03/README.md) · [课件](slides/day03.html) · [讲稿](slides/day03_teacher.md) |
+| 4 | 对象组合 | [填空](playground/day04.py) · [教学代码](lessons/day04/README.md) · [课件](slides/day04.html) · [讲稿](slides/day04_teacher.md) |
+| 5 | 封装 | [填空](playground/day05.py) · [教学代码](lessons/day05/README.md) · [课件](slides/day05.html) · [讲稿](slides/day05_teacher.md) |
+| 6 | 状态机 | [填空](playground/day06.py) · [教学代码](lessons/day06/README.md) · [课件](slides/day06.html) · [讲稿](slides/day06_teacher.md) |
+| 7 | 算法 | [填空](playground/day07.py) · [教学代码](lessons/day07/README.md) · [课件](slides/day07.html) · [讲稿](slides/day07_teacher.md) |
+| 8 | 序列化 | [填空](playground/day08.py) · [教学代码](lessons/day08/README.md) · [课件](slides/day08.html) · [讲稿](slides/day08_teacher.md) |
+| 9 | 接口 | [填空](playground/day09.py) · [教学代码](lessons/day09/README.md) · [课件](slides/day09.html) · [讲稿](slides/day09_teacher.md) |
+| 10 | 测试 | [填空](playground/day10.py) · [教学代码](lessons/day10/README.md) · [课件](slides/day10.html) · [讲稿](slides/day10_teacher.md) |
 
-Keep the slides folder together. Open a deck in a browser. The arrow keys change slides, **N** opens speaker notes, **O** opens the overview and **F** toggles full screen.
+浏览器打开 HTML 即可放映。方向键翻页，N 查看讲稿，O 显示总览，F 切换全屏。
 
-## Finished teaching game
+## 课程完整游戏
 
-Run `python -m teaching.game` to play the computer. Place Carrier, Cruiser and Scout (4, 3 and 2 cells) on the left board. Select ships with **1/2/3**, rotate with **R** and click **Ready** to lock the fleet. **Random fleet** and **Clear** are also available. Fire at the right board when it is your turn.
+运行 `python -m teaching.game` 与电脑对局。用 1、2、3 选船，R 旋转，点击左侧棋盘部署，点击 Ready 锁定舰队，再在右侧棋盘选择目标。三艘船分别占 4、3、2 格。每次命中得 10 分，每击沉一艘再得 50 分，获胜再得 100 分。
 
-A hit earns 10 points, sinking adds 50 and victory adds 100. Sinking all three ships earns 340 points. A repeat leaves both score and turn unchanged. In multiplayer, both captains vote to rematch and the starting captain alternates between rounds.
+联机时先运行 `python -m teaching.server`，两位玩家分别运行 `python -m teaching.game --connect 127.0.0.1 --name Alice`，第二位将名字改为 Bob。跨电脑时服务端加 `--host 0.0.0.0`，客户端填写服务端的实际地址。
 
-For multiplayer, run the following in separate terminals.
+在教学目录运行 `python -m unittest discover -s tests -v` 以检查规则和十课入口。双人活动见[第二周备课](week02.md)。
 
-```bash
-python -m teaching.server
-python -m teaching.game --connect 127.0.0.1 --name Alice
-python -m teaching.game --connect 127.0.0.1 --name Bob
-```
+## 素材来源
 
-For LAN play, start the server with `--host 0.0.0.0` and have students connect to the host's classroom address. The game uses port 65432. The Day 8 radio room uses port 65433.
-
-## Read the reference implementation
-
-- [Ship](ship.py) knows its own position, dimensions and direction. Cruiser calls the base constructor with its fixed dimensions.
-- [Board](board.py) contains ships and owns placement and shot history.
-- [Match](match.py) manages two players, readiness, turns, victory and rematch.
-- [LocalSession](session.py) and [Connection](network.py) offer the same game actions to the screen. The [server](server.py) owns the multiplayer match.
-- [BoardView](board_view.py) and [Window](window.py) draw results and process Pygame events.
-
-Prepare before class with `python -m unittest discover -s tests -v` from the course directory, or `python -m unittest discover -s teaching/tests -v` from the full repository. Use `python -m teaching.game --smoke` to render one frame. See the [week two teaching notes](week02.md) for partner work.
-
-## Asset credits
-
-The water tiles come from [Water+ by ninjikin](https://ninjikin.itch.io/water). Ship art comes from the [Sea Warfare set](https://opengameart.org/content/sea-warfare-set-ships-and-more).
+海面使用 [Water+](https://ninjikin.itch.io/water)，舰船来自 [Sea Warfare](https://opengameart.org/content/sea-warfare-set-ships-and-more)。

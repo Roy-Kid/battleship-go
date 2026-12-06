@@ -1,11 +1,11 @@
-"""Let the computer choose from a short list."""
+"""从候选列表中随机选择目标。"""
 import random
 from teaching.lab import Lab
 
 
 def main():
     rng = random.Random(7)
-    # EDIT A — Replace (4, 4) with (8, 2) in the list.
+    # 练习 A — 把列表中的 (4, 4) 换成 (8, 2)。
     choices = [(0, 0), (2, 3), (4, 4)]
     target = rng.choice(choices)
 

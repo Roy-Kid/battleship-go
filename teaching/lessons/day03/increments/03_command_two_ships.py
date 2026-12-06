@@ -1,4 +1,4 @@
-"""Two instances of the same class take separate orders."""
+"""分别控制同一个类的两个实例。"""
 from teaching.lab import Lab
 from teaching.ship import Scout, Cruiser
 
@@ -7,7 +7,7 @@ def main():
     scout = Scout(4, 1)
     cruiser = Cruiser(6, 2, vertical=True)
     fleet = [scout, cruiser]
-    # EDIT C — Change 0 to 1. The first R press should turn Cruiser.
+    # 练习 C — 把下标从 0 改为 1，预测按 R 时哪艘船会旋转。
     selected = 0
 
     def order(key):

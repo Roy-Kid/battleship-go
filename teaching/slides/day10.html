@@ -1,31 +1,31 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Day 10 · Testing · Battleship Lab</title>
+<title>第 10 课 · 测试 · 海战实验室</title>
 <link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="lesson.css">
 </head>
 <body>
 <main id="stage">
-<section class="slide cover lesson-cover" aria-label="Testing"><div class="content"><h1>Testing</h1><p class="lead">Reproduce a counting bug and prove the fix.</p></div><aside>0–10 min. Show the reference run and collect predictions.</aside></section>
-<section class="slide later-slide" aria-label="Read the code"><div class="content"><h2>Read the code</h2><p class="definition">A regression check records the intended behavior. The shot count must describe accepted shots, including when a request fails.</p><pre><code>assert actual == 1, f&#x27;Expected 1 shot, got {actual}&#x27;</code></pre></div><aside>10–25 min. Trace one example together.</aside></section>
-<section class="slide later-slide" aria-label="Open the playground"><div class="content"><h2>Open the playground</h2><p>Edit only the TODOs in <code>playground/day10.py</code>.</p><pre><code>python -m teaching.playground.day10</code></pre></div><aside>Ask students to predict the result before running.</aside></section>
-<section class="slide later-slide" aria-label="Task A"><div class="content"><h2>Task A</h2><p class="edit-card">Add the assertion first. Run with the supplied bug.</p><details><summary>Check your guess</summary><p>The board rejects the repeat, but the assertion sees a count of two.</p></details></div><aside>Have pairs compare the actual result with their prediction.</aside></section>
-<section class="slide later-slide" aria-label="Task B"><div class="content"><h2>Task B</h2><p class="edit-card">Update the count only after receive_shot succeeds.</p><details><summary>Check your guess</summary><p>The count is one and the program prints PASS.</p></details></div><aside>Have pairs compare the actual result with their prediction.</aside></section>
-<section class="slide later-slide" aria-label="Run together"><div class="content"><h2>Run together</h2><p>Follow the <a href="../lessons/day10/README.md">classroom commands</a>.</p></div><aside>Prepare the separate server or final game before students begin.</aside></section>
-<section class="slide later-slide" aria-label="Explain what happened"><div class="content"><h2>Explain what happened</h2><p class="prompt">Which line is skipped when receive_shot raises an exception?</p></div><aside>100–120 min. Ask every student to point to a line and explain an observed result.</aside></section>
-<div id="footer"><span>Battleship Lab · Day 10</span><span id="page"></span></div>
+<section class="slide cover lesson-cover" aria-label="测试"><div class="content"><h1>测试</h1><p class="lead">重现计数错误，并验证修复结果。</p></div><aside>0–10 分钟：演示参考结果，请学生预测修改后的变化。</aside></section>
+<section class="slide later-slide" aria-label="读代码"><div class="content"><h2>读代码</h2><p class="definition">回归测试记录预期行为。一次请求被拒绝时，计数只应包含已接受的射击。</p><pre><code>assert actual == 1, f&#x27;Expected 1 shot, got {actual}&#x27;</code></pre></div><aside>10–25 分钟：一起逐行分析示例。</aside></section>
+<section class="slide later-slide" aria-label="打开当天的填空文件"><div class="content"><h2>打开当天的填空文件</h2><p>填写这个文件里的 TODO：<code>playground/day10.py</code>.</p><pre><code>python -m teaching.playground.day10</code></pre></div><aside>先记录预测，再运行代码。</aside></section>
+<section class="slide later-slide" aria-label="任务 A"><div class="content"><h2>任务 A</h2><p class="edit-card">先写断言，检查一次有效射击后计数是否为一。</p><details><summary>查看预期结果</summary><p>棋盘拒绝重复射击，但有缺陷的计数器得到二，断言失败。</p></details></div><aside>两人一组，把实际结果与预测对照。</aside></section>
+<section class="slide later-slide" aria-label="任务 B"><div class="content"><h2>任务 B</h2><p class="edit-card">把计数更新放在 receive_shot 成功返回之后。</p><details><summary>查看预期结果</summary><p>计数为一，终端打印 PASS。</p></details></div><aside>两人一组，把实际结果与预测对照。</aside></section>
+<section class="slide later-slide" aria-label="一起运行"><div class="content"><h2>一起运行</h2><p>参照<a href="../lessons/day10/README.md">课堂运行命令</a>.</p></div><aside>课前准备好独立服务端或课程完整游戏。</aside></section>
+<section class="slide later-slide" aria-label="解释运行结果"><div class="content"><h2>解释运行结果</h2><p class="prompt">receive_shot 抛出异常时会跳过哪一行？</p></div><aside>100–120 分钟：请每位学生指出一行代码，解释它如何影响运行结果。</aside></section>
+<div id="footer"><span>海战实验室 · 第 10 课</span><span id="page"></span></div>
 <div id="progress"></div>
-<section class="slide" aria-label="Teacher demonstrations"><div class="content"><h2>Teacher demonstrations</h2><ul><li><a href="../lessons/day10/increments/01_predict_a_result.py">01_predict_a_result</a></li><li><a href="../lessons/day10/increments/02_find_a_bug.py">02_find_a_bug</a></li><li><a href="../lessons/day10/increments/check_game.py">check_game</a></li></ul></div><aside>Open a demonstration in VS Code and press F5.</aside></section>
+<section class="slide" aria-label="教师分步演示"><div class="content"><h2>教师分步演示</h2><ul><li><a href="../lessons/day10/increments/01_predict_a_result.py">把对射击结果的预测写成断言</a></li><li><a href="../lessons/day10/increments/02_find_a_bug.py">重现重复射击导致的计数错误</a></li><li><a href="../lessons/day10/increments/check_game.py">在双人演示前检验游戏规则</a></li></ul></div><aside>在 VS Code 中打开演示文件，按 F5 运行。</aside></section>
 </main>
-<div id="toolbar" aria-label="Slide controls">
-  <button type="button" id="previous">Previous</button>
-  <button type="button" id="next">Next</button>
-  <button type="button" id="noteButton">Notes</button>
-  <button type="button" id="overviewButton">Overview</button>
-  <button type="button" id="fullButton">Full screen</button>
+<div id="toolbar" aria-label="幻灯片控制">
+  <button type="button" id="previous">上一页</button>
+  <button type="button" id="next">下一页</button>
+  <button type="button" id="noteButton">讲稿</button>
+  <button type="button" id="overviewButton">总览</button>
+  <button type="button" id="fullButton">全屏</button>
 </div>
 <div id="notes" role="status"></div>
 <div id="overview"></div>

@@ -1,4 +1,4 @@
-"""Check the teaching game rules before a partner demo."""
+"""在双人演示前检验游戏规则。"""
 import unittest
 
 from teaching.board import Board

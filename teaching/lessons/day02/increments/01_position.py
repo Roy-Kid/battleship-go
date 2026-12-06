@@ -1,11 +1,11 @@
-"""Select a board cell with a tuple."""
+"""用元组选择一个格子。"""
 
 
 from teaching.lab import Lab
 
 
 def main():
-    # EDIT A1/A2 — Change the starting cell, then save and restart.
+    # 练习 A1/A2 — 改变起始格子，保存并重新运行。
     position = (2, 3)
 
     def click(x, y):

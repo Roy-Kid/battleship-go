@@ -1,11 +1,11 @@
-# Days 6–10 · From a practice round to a tested game
+# 第二周备课
 
-| Day | Students do | Evidence |
-|---|---|---|
-| [6](lessons/day06/README.md) | Return the other player's identity | One locked fleet leaves placement active. The first shot passes the turn to Bob. |
-| [7](lessons/day07/README.md) | Filter previously targeted cells | Three observed computer targets are distinct. |
-| [8](lessons/day08/README.md) | Encode and decode a shot | The sender and receiver report the same coordinates. |
-| [9](lessons/day09/README.md) | Send commands through either session | Both clients see the result of a valid shot. |
-| [10](lessons/day10/README.md) | Reproduce a counting bug and verify the fix | The assertion fails at two and passes at one. |
+每节课先预测，再运行教师示例。结对练习时一人操作、一人观察，每完成一处填空就交换。
 
-In each pair, one student predicts and runs while the other records the result. Swap after the first task. For Days 8–9, start the appropriate server before pairs connect. Use two loopback clients if classroom LAN is unavailable. End the week with each student showing one edit and explaining one observation that supports the result.
+- [第 6 课 · 状态机](lessons/day06/README.md)：从部署舰队追踪到分出胜负。
+- [第 7 课 · 算法](lessons/day07/README.md)：给电脑选一个尚未射击的目标。
+- [第 8 课 · 序列化](lessons/day08/README.md)：把目标坐标编码成 JSON 消息。
+- [第 9 课 · 接口](lessons/day09/README.md)：通过本地会话和远程会话下达相同命令。
+- [第 10 课 · 测试](lessons/day10/README.md)：重现计数错误，并验证修复结果。
+
+第八课先启动无线电服务，默认端口为 65433，再启动接收端和发送端。第九课的比赛服务默认使用 65432。第十课先让学生复现断言失败，再调整语句顺序，解释为什么重复射击不计数。

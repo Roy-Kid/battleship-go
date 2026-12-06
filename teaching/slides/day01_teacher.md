@@ -1,27 +1,27 @@
-# Day 1 · Data and operations · Teacher guide
+# 第 1 课 · 变量与运算 · 教师讲稿
 
-Move, resize and turn a ship. A variable stores a value. An operation computes a new value from existing values.
+移动、缩放并旋转一艘船。变量保存值，表达式用已有的值算出新值。
 
-Before class, run `python -m teaching.playground.day01 --answer`. Open [the playground](../playground/day01.py), [the task map](../lessons/day01/README.md) and [the slides](day01.html).
+课前用 `python -m teaching.playground.day01 --answer` 运行参考答案。备好[课件](day01.html)、[学生练习](../playground/day01.py)和[分步演示](../lessons/day01/README.md)。
 
-| Minutes | Activity |
+| 时间（分钟） | 活动 |
 |---|---|
-| 0–10 | Demo the reference result and collect predictions. |
-| 10–25 | Trace the example below. Use the interactive Coordinate lab and Drawing order slides. |
-| 25–55 | Ask students to fill their first TODO, run it and report the result. |
-| 55–65 | Break. |
-| 65–100 | Complete the remaining TODOs in pairs. Switch driver and observer. |
-| 100–120 | Have learners show one edit and explain one observed result. |
+| 0–10 | 演示参考结果，请学生预测修改后的变化。 |
+| 10–25 | 逐行跟踪下方示例，记录变量的值。 |
+| 25–55 | 学生完成第一处 TODO，按 F5 并对照预期现象。 |
+| 55–65 | 休息。 |
+| 65–100 | 两人一组轮流操作，完成其余任务。 |
+| 100–120 | 每人指出一行代码并解释观察到的结果。 |
 
 ```python
 x, y = 200, 180
 angle = angle + 90
 ```
 
-## Expected observations
+## 检查理解
 
-- **A** The starting location moves. Larger x moves right, and larger y moves down.
-- **B** Smaller dimensions draw a smaller sprite.
-- **C** Each press applies one quarter-turn.
+- **A** x 增大时船向右移动，y 增大时船向下移动。
+- **B** 宽度和高度越小，画出来的船越小。
+- **C** 每按一次 R，船旋转四分之一圈。
 
-Ask the class. Which value changes when you press R? Which values change when you press an arrow?
+按 R 和按方向键分别改变了哪些值？

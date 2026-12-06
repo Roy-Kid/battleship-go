@@ -1,27 +1,20 @@
-# Day 5 · Encapsulation
+# 第 5 课 · 封装
 
-Ask the board what a shot did. Board.receive_shot validates the target and updates the history. Its shot_result method classifies a new target using the ship cells and previous shots.
+向棋盘查询一次射击的结果。receive_shot 验证目标并记录射击。shot_result 根据船的位置和已射击的格子判断结果。
 
-## Edit and run
+打开 [day05.py](../../playground/day05.py)，设好断点，按 **F5**。也可以运行 `python -m teaching.playground.day05`。
 
-Open [day05.py](../../playground/day05.py). This is the file you edit today.
-
-```bash
-python -m teaching.playground.day05
-```
-
-| TODO | Edit | What you should see |
+| 填空 | 修改 | 预期现象 |
 |---|---|---|
-| A | Find a ship covering the target. Return miss when there is none. | A shot at open water reports miss. |
-| B | Count the current cell when deciding whether the ship just sank. | The Scout reports hit, then sunk. The repeated target is rejected. |
+| A | 检查目标是否被船覆盖，空水面返回 miss。 | 向空水面射击得到 miss。 |
+| B | 判断是否击沉时，把当前命中的格子也算进去。 | 连续命中侦察舰得到 hit、sunk；再次射击同一格会被拒绝。 |
 
+## 课堂讨论
 
-## Explain what happened
+为什么要调用棋盘的方法来射击？
 
-Why should the interface ask the board instead of editing its shot history?
+## 分步演示
 
-## Teacher demonstrations
-
-- [01_read_the_result](increments/01_read_the_result.py)
-- [02_try_a_repeat](increments/02_try_a_repeat.py)
-- [03_sink_the_scout](increments/03_sink_the_scout.py)
+- [让棋盘返回射击结果](increments/01_read_the_result.py)
+- [记录目标并拒绝重复射击](increments/02_try_a_repeat.py)
+- [命中最后一个格子，观察击沉结果](increments/03_sink_the_scout.py)

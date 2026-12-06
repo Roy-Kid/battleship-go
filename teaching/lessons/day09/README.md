@@ -1,38 +1,28 @@
-# Day 9 · Interfaces
+# 第 9 课 · 接口
 
-Send the same commands to local and remote sessions. Both sessions expose ready and attack. The local session calls a match in this program. The remote session sends the command to the server.
+通过本地会话和远程会话下达相同命令。两种会话都提供 ready 和 attack。本地会话直接调用比赛对象，远程会话将命令发送到服务端。
 
-## Edit and run
+打开 [day09.py](../../playground/day09.py)，设好断点，按 **F5**。也可以运行 `python -m teaching.playground.day09`。
 
-Open [day09.py](../../playground/day09.py). This is the file you edit today.
-
-```bash
-python -m teaching.playground.day09
-```
-
-| TODO | Edit | What you should see |
+| 填空 | 修改 | 预期现象 |
 |---|---|---|
-| A | Call ready on the supplied session from lock_fleet. | The fleet is submitted in either mode. |
-| B | Call attack from fire. | The terminal prints the result for the same target in either mode. |
+| A | 在 lock_fleet 中调用会话的 ready 方法。 | 两种模式都可以提交舰队。 |
+| B | 在 fire 中调用会话的 attack 方法。 | 两种模式都能得到同一目标的射击结果。 |
 
-### Two remote sessions
+## 双人实验
 
-Start `python -m teaching.server` in a separate terminal, then run both clients with different names.
+先在独立终端运行 `python -m teaching.server`，两位玩家使用不同的名字加入。然后逐个运行以下命令。
 
 ```bash
 python -m teaching.playground.day09 --connect 127.0.0.1 --name Alice
 python -m teaching.playground.day09 --connect 127.0.0.1 --name Bob
 ```
 
-Both students lock their fleet and fire once. Both terminals print the result for `(3, 4)`.
+## 课堂讨论
 
-## Explain what happened
+单人游戏和联机游戏分别在哪里执行规则？
 
-Where do the rules run in solo and in multiplayer?
+## 分步演示
 
-## Teacher demonstrations
-
-- [01_try_local_commands](increments/01_try_local_commands.py)
-- [02_try_remote_commands](increments/02_try_remote_commands.py)
-
-Launch the complete game with `python -m teaching.game`.
+- [用会话接口指挥本地游戏](increments/01_try_local_commands.py)
+- [用相同的操作指挥远程游戏](increments/02_try_remote_commands.py)

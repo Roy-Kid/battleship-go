@@ -1,4 +1,4 @@
-"""Add a computer opponent to the shared Match rules."""
+"""调整电脑对手思考的时间。"""
 import argparse
 from teaching.game import Game
 from teaching.session import LocalSession
@@ -12,7 +12,7 @@ def main():
     args = parser.parse_args()
 
     opponent = ComputerOpponent()
-    # EDIT C — Try a 1.2-second pause so you can see the turn change.
+    # 练习 C — 把暂停时间改为 1.2 秒，观察回合交替。
     session = LocalSession(args.name, opponent, delay=0.55)
     Game(session).run(smoke=args.smoke)
 

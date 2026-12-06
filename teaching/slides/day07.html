@@ -1,31 +1,31 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Day 7 · Algorithms · Battleship Lab</title>
+<title>第 7 课 · 算法 · 海战实验室</title>
 <link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="lesson.css">
 </head>
 <body>
 <main id="stage">
-<section class="slide cover later-cover" aria-label="Algorithms"><div class="content"><div><p class="chapter">Lesson 7</p><h1>Algorithms</h1><p class="lead">Pick an untried target for the computer.</p></div><figure><img src="day07_game.png" alt="Lesson reference result"></figure></div><aside>0–10 min. Show the reference run and collect predictions.</aside></section>
-<section class="slide later-slide" aria-label="Read the code"><div class="content"><h2>Read the code</h2><p class="definition">Start with all cells. Discard cells in the set of previous targets. Choose from the candidates that remain.</p><pre><code>tried = {(0, 0), (1, 0)}
-cell = opponent.choose_target(tried)</code></pre></div><aside>10–25 min. Trace one example together.</aside></section>
-<section class="slide later-slide" aria-label="Open the playground"><div class="content"><h2>Open the playground</h2><p>Edit only the TODOs in <code>playground/day07.py</code>.</p><pre><code>python -m teaching.playground.day07</code></pre></div><aside>Ask students to predict the result before running.</aside></section>
-<section class="slide later-slide" aria-label="Task A"><div class="content"><h2>Task A</h2><p class="edit-card">Loop over the grid and collect only fresh targets.</p><details><summary>Check your guess</summary><p>Previously tried cells are absent from the list.</p></details></div><aside>Have pairs compare the actual result with their prediction.</aside></section>
-<section class="slide later-slide" aria-label="Task B"><div class="content"><h2>Task B</h2><p class="edit-card">Use self.rng.choice to select a candidate.</p><details><summary>Check your guess</summary><p>Three different targets print, and the game opens with this opponent.</p></details></div><aside>Have pairs compare the actual result with their prediction.</aside></section>
-<section class="slide later-slide" aria-label="Explain what happened"><div class="content"><h2>Explain what happened</h2><p class="prompt">What happens if you choose before filtering?</p></div><aside>100–120 min. Ask every student to point to a line and explain an observed result.</aside></section>
-<div id="footer"><span>Battleship Lab · Day 7</span><span id="page"></span></div>
+<section class="slide cover later-cover" aria-label="算法"><div class="content"><div><p class="chapter">第 7 课</p><h1>算法</h1><p class="lead">给电脑选一个尚未射击的目标。</p></div><figure><img src="day07_game.png" alt="本课参考运行结果"></figure></div><aside>0–10 分钟：演示参考结果，请学生预测修改后的变化。</aside></section>
+<section class="slide later-slide" aria-label="读代码"><div class="content"><h2>读代码</h2><p class="definition">遍历所有格子，排除已经射击过的位置，再从候选格子中随机选择。</p><pre><code>tried = {(0, 0), (1, 0)}
+cell = opponent.choose_target(tried)</code></pre></div><aside>10–25 分钟：一起逐行分析示例。</aside></section>
+<section class="slide later-slide" aria-label="打开当天的填空文件"><div class="content"><h2>打开当天的填空文件</h2><p>填写这个文件里的 TODO：<code>playground/day07.py</code>.</p><pre><code>python -m teaching.playground.day07</code></pre></div><aside>先记录预测，再运行代码。</aside></section>
+<section class="slide later-slide" aria-label="任务 A"><div class="content"><h2>任务 A</h2><p class="edit-card">遍历整个棋盘，只收集不在 tried 里的坐标。</p><details><summary>查看预期结果</summary><p>候选列表只包含尚未射击的格子。</p></details></div><aside>两人一组，把实际结果与预测对照。</aside></section>
+<section class="slide later-slide" aria-label="任务 B"><div class="content"><h2>任务 B</h2><p class="edit-card">用 self.rng.choice 选择一个候选目标。</p><details><summary>查看预期结果</summary><p>终端显示三个不同的目标，游戏使用这个对手。</p></details></div><aside>两人一组，把实际结果与预测对照。</aside></section>
+<section class="slide later-slide" aria-label="解释运行结果"><div class="content"><h2>解释运行结果</h2><p class="prompt">如果先随机选择再过滤，会遇到什么问题？</p></div><aside>100–120 分钟：请每位学生指出一行代码，解释它如何影响运行结果。</aside></section>
+<div id="footer"><span>海战实验室 · 第 7 课</span><span id="page"></span></div>
 <div id="progress"></div>
-<section class="slide" aria-label="Teacher demonstrations"><div class="content"><h2>Teacher demonstrations</h2><ul><li><a href="../lessons/day07/increments/01_pick_a_cell.py">01_pick_a_cell</a></li><li><a href="../lessons/day07/increments/02_rule_out_repeats.py">02_rule_out_repeats</a></li><li><a href="../lessons/day07/increments/03_play_the_computer.py">03_play_the_computer</a></li></ul></div><aside>Open a demonstration in VS Code and press F5.</aside></section>
+<section class="slide" aria-label="教师分步演示"><div class="content"><h2>教师分步演示</h2><ul><li><a href="../lessons/day07/increments/01_pick_a_cell.py">从候选列表中随机选择目标</a></li><li><a href="../lessons/day07/increments/02_rule_out_repeats.py">从候选列表排除已尝试的格子</a></li><li><a href="../lessons/day07/increments/03_play_the_computer.py">调整电脑对手思考的时间</a></li></ul></div><aside>在 VS Code 中打开演示文件，按 F5 运行。</aside></section>
 </main>
-<div id="toolbar" aria-label="Slide controls">
-  <button type="button" id="previous">Previous</button>
-  <button type="button" id="next">Next</button>
-  <button type="button" id="noteButton">Notes</button>
-  <button type="button" id="overviewButton">Overview</button>
-  <button type="button" id="fullButton">Full screen</button>
+<div id="toolbar" aria-label="幻灯片控制">
+  <button type="button" id="previous">上一页</button>
+  <button type="button" id="next">下一页</button>
+  <button type="button" id="noteButton">讲稿</button>
+  <button type="button" id="overviewButton">总览</button>
+  <button type="button" id="fullButton">全屏</button>
 </div>
 <div id="notes" role="status"></div>
 <div id="overview"></div>

@@ -1,4 +1,4 @@
-"""Play a full practice round against a predictable rival."""
+"""与行动顺序固定的对手完成一局练习。"""
 from teaching.lab import Lab
 from teaching.board import SIZE
 from teaching.lessons.day06.practice import draw_practice, training_match, training_fleet
@@ -8,7 +8,7 @@ def main():
     match = training_match()
     match.ready('gold', training_fleet())
     match.ready('blue', training_fleet())
-    # EDIT C — Start with 0 instead of 9 and see where Blue starts firing.
+    # 练习 C — 把初始行从 9 改为 0，观察蓝方的射击顺序。
     blue_row = 9
     targets = [(x, (blue_row - offset) % SIZE) for offset in range(SIZE) for x in range(SIZE)]
     blue_order = iter(targets)

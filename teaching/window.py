@@ -22,7 +22,8 @@ class Window:
     def font(size):
         if not pygame.font.get_init():
             pygame.font.init()
-        return pygame.font.Font(str(ASSETS / 'font.ttf'), size)
+        face = pygame.font.match_font('pingfangsc,microsoftyahei,notosanscjksc,wenquanyizenhei')
+        return pygame.font.Font(face or str(ASSETS / 'font.ttf'), size)
 
     def run(self, frame, *, smoke=False, escape=True):
         try:

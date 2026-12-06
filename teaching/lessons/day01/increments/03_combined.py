@@ -1,4 +1,4 @@
-"""Arrows move, R rotates, +/- scales and Space resets."""
+"""用方向键移动，R 旋转，加减键缩放，空格复位。"""
 import pygame
 
 

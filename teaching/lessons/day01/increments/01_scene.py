@@ -1,4 +1,4 @@
-"""Draw a sea scene and change where the ship starts."""
+"""绘制海面和舰船，改变起点与绘制顺序。"""
 import pygame
 
 

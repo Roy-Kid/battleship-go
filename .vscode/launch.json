@@ -2,14 +2,14 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Current Python file",
+      "name": "当前 Python 文件",
       "type": "debugpy",
       "request": "launch",
       "console": "integratedTerminal",
       "program": "${file}"
     },
     {
-      "name": "Current playground · teacher answer",
+      "name": "当前练习 · 教师答案",
       "type": "debugpy",
       "request": "launch",
       "console": "integratedTerminal",
@@ -19,14 +19,14 @@
       ]
     },
     {
-      "name": "Teaching game",
+      "name": "课程完整游戏",
       "type": "debugpy",
       "request": "launch",
       "console": "integratedTerminal",
       "module": "teaching.game"
     },
     {
-      "name": "Game server",
+      "name": "游戏服务端",
       "type": "debugpy",
       "request": "launch",
       "console": "integratedTerminal",
@@ -36,14 +36,14 @@
       ]
     },
     {
-      "name": "Player 1",
+      "name": "玩家一",
       "type": "debugpy",
       "request": "launch",
       "console": "integratedTerminal",
       "module": "battleship_go"
     },
     {
-      "name": "Player 2",
+      "name": "玩家二",
       "type": "debugpy",
       "request": "launch",
       "console": "integratedTerminal",
@@ -52,11 +52,11 @@
   ],
   "compounds": [
     {
-      "name": "Local two-player game",
+      "name": "本地双人对局",
       "configurations": [
-        "Game server",
-        "Player 1",
-        "Player 2"
+        "游戏服务端",
+        "玩家一",
+        "玩家二"
       ],
       "stopAll": true
     }

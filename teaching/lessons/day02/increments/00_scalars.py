@@ -1,4 +1,4 @@
-"""Compare two separate coordinate values with a tuple."""
+"""分别用两个数和一个元组记录坐标。"""
 
 
 from teaching.lab import Lab

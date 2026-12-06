@@ -1,23 +1,23 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Day 2 · Data structures · Battleship Lab</title>
+<title>第 2 课 · 数据结构 · 海战实验室</title>
 <link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="lesson.css">
 </head>
 <body>
 <main id="stage">
-<section class="slide cover later-cover" aria-label="Data structures"><div class="content"><div><p class="chapter">Lesson 2</p><h1>Data structures</h1><p class="lead">Describe a fleet with tuples, dictionaries and lists.</p></div><figure><img src="day02_fleet.png" alt="Lesson reference result"></figure></div><aside>0–10 min. Show the reference run and collect predictions.</aside></section>
-<section class="slide later-slide" aria-label="Read the code"><div class="content"><h2>Read the code</h2><p class="definition">A tuple can hold a coordinate pair. A dictionary gives names to fields. A list keeps several records together.</p><pre><code>position = (2, 3)
+<section class="slide cover later-cover" aria-label="数据结构"><div class="content"><div><p class="chapter">第 2 课</p><h1>数据结构</h1><p class="lead">用元组、字典和列表描述舰队。</p></div><figure><img src="day02_fleet.png" alt="本课参考运行结果"></figure></div><aside>0–10 分钟：演示参考结果，请学生预测修改后的变化。</aside></section>
+<section class="slide later-slide" aria-label="读代码"><div class="content"><h2>读代码</h2><p class="definition">元组保存一对坐标，字典为每个字段命名，列表将多条记录放在一起。</p><pre><code>position = (2, 3)
 cruiser = {&#x27;position&#x27;: position, &#x27;length&#x27;: 3, &#x27;vertical&#x27;: False}
-fleet = [cruiser]</code></pre></div><aside>10–25 min. Trace one example together.</aside></section>
-<section class="slide later-slide" aria-label="Open the playground"><div class="content"><h2>Open the playground</h2><p>Edit only the TODOs in <code>playground/day02.py</code>.</p><pre><code>python -m teaching.playground.day02</code></pre></div><aside>Ask students to predict the result before running.</aside></section>
-<section class="slide later-slide" aria-label="Task A"><div class="content"><h2>Task A</h2><p class="edit-card">Edit the coordinate tuple.</p><details><summary>Check your guess</summary><p>The Cruiser starts in the new cell.</p></details></div><aside>Have pairs compare the actual result with their prediction.</aside></section>
-<section class="slide later-slide" aria-label="Task B"><div class="content"><h2>Task B</h2><p class="edit-card">Set the Cruiser direction to vertical.</p><details><summary>Check your guess</summary><p>The same three cells extend down instead of across.</p></details></div><aside>Have pairs compare the actual result with their prediction.</aside></section>
-<section class="slide later-slide" aria-label="Task C"><div class="content"><h2>Task C</h2><p class="edit-card">Add a Scout record to the fleet list.</p><details><summary>Check your guess</summary><p>The scene shows two ships.</p></details></div><aside>Have pairs compare the actual result with their prediction.</aside></section>
-<section class="slide later-slide" aria-label="Explain what happened"><div class="content"><h2>Explain what happened</h2><p class="prompt">Point out one tuple, one dictionary key and one list item.</p></div><aside>100–120 min. Ask every student to point to a line and explain an observed result.</aside></section>
-<div id="footer"><span>Battleship Lab · Day 2</span><span id="page"></span></div><div id="progress"></div><section class="slide" aria-label="Teacher demonstrations"><div class="content"><h2>Teacher demonstrations</h2><ul><li><a href="../lessons/day02/increments/00_scalars.py">00_scalars</a></li><li><a href="../lessons/day02/increments/01_position.py">01_position</a></li><li><a href="../lessons/day02/increments/02_ship_record.py">02_ship_record</a></li><li><a href="../lessons/day02/increments/03_fleet.py">03_fleet</a></li><li><a href="../lessons/day02/increments/data_structures.py">data_structures</a></li></ul></div><aside>Open a demonstration in VS Code and press F5.</aside></section>
+fleet = [cruiser]</code></pre></div><aside>10–25 分钟：一起逐行分析示例。</aside></section>
+<section class="slide later-slide" aria-label="打开当天的填空文件"><div class="content"><h2>打开当天的填空文件</h2><p>填写这个文件里的 TODO：<code>playground/day02.py</code>.</p><pre><code>python -m teaching.playground.day02</code></pre></div><aside>先记录预测，再运行代码。</aside></section>
+<section class="slide later-slide" aria-label="任务 A"><div class="content"><h2>任务 A</h2><p class="edit-card">修改表示坐标的元组。</p><details><summary>查看预期结果</summary><p>巡洋舰出现在新位置。</p></details></div><aside>两人一组，把实际结果与预测对照。</aside></section>
+<section class="slide later-slide" aria-label="任务 B"><div class="content"><h2>任务 B</h2><p class="edit-card">把巡洋舰的 vertical 设为 True。</p><details><summary>查看预期结果</summary><p>船占据的三个格子向下排列。</p></details></div><aside>两人一组，把实际结果与预测对照。</aside></section>
+<section class="slide later-slide" aria-label="任务 C"><div class="content"><h2>任务 C</h2><p class="edit-card">向舰队列表添加侦察舰记录。</p><details><summary>查看预期结果</summary><p>画面中出现两艘船。</p></details></div><aside>两人一组，把实际结果与预测对照。</aside></section>
+<section class="slide later-slide" aria-label="解释运行结果"><div class="content"><h2>解释运行结果</h2><p class="prompt">在代码中分别指出一个元组、一个字典键和一个列表元素。</p></div><aside>100–120 分钟：请每位学生指出一行代码，解释它如何影响运行结果。</aside></section>
+<div id="footer"><span>海战实验室 · 第 2 课</span><span id="page"></span></div><div id="progress"></div><section class="slide" aria-label="教师分步演示"><div class="content"><h2>教师分步演示</h2><ul><li><a href="../lessons/day02/increments/00_scalars.py">分别用两个数和一个元组记录坐标</a></li><li><a href="../lessons/day02/increments/01_position.py">用元组选择一个格子</a></li><li><a href="../lessons/day02/increments/02_ship_record.py">修改舰船字典里的字段</a></li><li><a href="../lessons/day02/increments/03_fleet.py">从列表中选择并移动一条舰船记录</a></li><li><a href="../lessons/day02/increments/data_structures.py">先预测再运行：观察元组、字典、列表和集合</a></li></ul></div><aside>在 VS Code 中打开演示文件，按 F5 运行。</aside></section>
 </main>
-<nav id="toolbar" aria-label="Presentation controls"><button id="previous" aria-label="Previous slide">←</button><button id="next" aria-label="Next slide">→</button><button id="noteButton">Notes N</button><button id="overviewButton">Overview O</button><button id="fullButton">Full screen F</button></nav><div id="notes" aria-live="polite"></div><div id="overview" aria-label="Slide overview"></div><script src="presentation.js"></script></body></html>
+<nav id="toolbar" aria-label="演示控制"><button id="previous" aria-label="上一页">←</button><button id="next" aria-label="下一页">→</button><button id="noteButton">讲稿 N</button><button id="overviewButton">总览 O</button><button id="fullButton">全屏 F</button></nav><div id="notes" aria-live="polite"></div><div id="overview" aria-label="课件总览"></div><script src="presentation.js"></script></body></html>

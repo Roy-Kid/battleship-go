@@ -1,27 +1,20 @@
-# Day 4 · Object composition
+# 第 4 课 · 对象组合
 
-Fit a fleet onto a board. A Board contains Ship objects. Each Ship knows its cells. The Board can compare those cells with occupied cells and board limits.
+把舰队放进棋盘。Board 包含多艘 Ship。每艘船计算自己占据的格子，棋盘检查边界和冲突。
 
-## Edit and run
+打开 [day04.py](../../playground/day04.py)，设好断点，按 **F5**。也可以运行 `python -m teaching.playground.day04`。
 
-Open [day04.py](../../playground/day04.py). This is the file you edit today.
-
-```bash
-python -m teaching.playground.day04
-```
-
-| TODO | Edit | What you should see |
+| 填空 | 修改 | 预期现象 |
 |---|---|---|
-| A | Inside can_place, collect the cells belonging to the other ships. | Moving a ship may reuse its own former cells. |
-| B | Check every proposed cell for bounds and overlap. | The edge and overlap moves return False. The free move returns True. |
+| A | 在 can_place 中收集其他船占用的格子。 | 移动时可以再次使用这艘船原先占据的格子。 |
+| B | 逐格检查边界和重叠。 | 越界或重叠返回 False，空位返回 True。 |
 
+## 课堂讨论
 
-## Explain what happened
+谁知道船的尺寸？谁负责判断两艘船是否重叠？
 
-Which object knows the dimensions of one ship? Which object checks overlap?
+## 分步演示
 
-## Teacher demonstrations
-
-- [01_board_has_ships](increments/01_board_has_ships.py)
-- [02_check_the_edge](increments/02_check_the_edge.py)
-- [03_share_the_harbor](increments/03_share_the_harbor.py)
+- [在棋盘上放置舰船对象](increments/01_board_has_ships.py)
+- [让棋盘检查一艘船是否越界](increments/02_check_the_edge.py)
+- [让两艘船遵守同一套部署规则](increments/03_share_the_harbor.py)

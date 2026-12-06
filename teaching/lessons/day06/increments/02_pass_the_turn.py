@@ -1,4 +1,4 @@
-"""A valid attack passes the turn to the other player."""
+"""一次有效射击之后轮到对方。"""
 from teaching.lab import Lab
 from teaching.board import SIZE
 from teaching.lessons.day06.practice import draw_practice, training_match, training_fleet
@@ -9,7 +9,7 @@ def main():
     match.ready('gold', training_fleet())
     match.ready('blue', training_fleet())
     message = 'Gold attacks first.'
-    # EDIT B — Change this cell to (0, 0) for a Blue hit instead of a miss.
+    # 练习 B — 把蓝方目标改为 (0, 0)，观察是否命中。
     blue_target = (9, 9)
     start = blue_target[0] + SIZE * blue_target[1]
     order = ((start + offset) % (SIZE * SIZE) for offset in range(SIZE * SIZE))

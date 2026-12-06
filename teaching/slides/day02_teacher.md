@@ -1,17 +1,17 @@
-# Day 2 · Data structures · Teacher guide
+# 第 2 课 · 数据结构 · 教师讲稿
 
-Describe a fleet with tuples, dictionaries and lists. A tuple can hold a coordinate pair. A dictionary gives names to fields. A list keeps several records together.
+用元组、字典和列表描述舰队。元组保存一对坐标，字典为每个字段命名，列表将多条记录放在一起。
 
-Before class, run `python -m teaching.playground.day02 --answer`. Open [the playground](../playground/day02.py), [the task map](../lessons/day02/README.md) and [the slides](day02.html).
+课前用 `python -m teaching.playground.day02 --answer` 运行参考答案。备好[课件](day02.html)、[学生练习](../playground/day02.py)和[分步演示](../lessons/day02/README.md)。
 
-| Minutes | Activity |
+| 时间（分钟） | 活动 |
 |---|---|
-| 0–10 | Demo the reference result and collect predictions. |
-| 10–25 | Trace the example below with the class. |
-| 25–55 | Ask students to fill their first TODO, run it and report the result. |
-| 55–65 | Break. |
-| 65–100 | Complete the remaining TODOs in pairs. Switch driver and observer. |
-| 100–120 | Have learners show one edit and explain one observed result. |
+| 0–10 | 演示参考结果，请学生预测修改后的变化。 |
+| 10–25 | 逐行跟踪下方示例，记录变量的值。 |
+| 25–55 | 学生完成第一处 TODO，按 F5 并对照预期现象。 |
+| 55–65 | 休息。 |
+| 65–100 | 两人一组轮流操作，完成其余任务。 |
+| 100–120 | 每人指出一行代码并解释观察到的结果。 |
 
 ```python
 position = (2, 3)
@@ -19,10 +19,10 @@ cruiser = {'position': position, 'length': 3, 'vertical': False}
 fleet = [cruiser]
 ```
 
-## Expected observations
+## 检查理解
 
-- **A** The Cruiser starts in the new cell.
-- **B** The same three cells extend down instead of across.
-- **C** The scene shows two ships.
+- **A** 巡洋舰出现在新位置。
+- **B** 船占据的三个格子向下排列。
+- **C** 画面中出现两艘船。
 
-Ask the class. Point out one tuple, one dictionary key and one list item.
+在代码中分别指出一个元组、一个字典键和一个列表元素。

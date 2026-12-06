@@ -1,4 +1,4 @@
-"""Let the board decide whether a candidate fits."""
+"""让棋盘检查一艘船是否越界。"""
 from teaching.lab import Lab
 from teaching.board import Board
 from teaching.ship import Scout
@@ -7,7 +7,7 @@ from teaching.ship import Scout
 def main():
     board = Board()
     board.place(Scout(4, 1))
-    # EDIT B — Change this test from (9, 1) to (8, 1).
+    # 练习 B — 把 (9, 1) 改为 (8, 1)，再检查边界。
     target = (9, 1)
     message = ''
 

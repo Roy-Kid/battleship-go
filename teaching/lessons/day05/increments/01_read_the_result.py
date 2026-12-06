@@ -1,4 +1,4 @@
-"""Ask a Board object to handle one shot."""
+"""让棋盘返回射击结果。"""
 from teaching.lab import Lab
 from teaching.board import Board
 from teaching.ship import Scout
@@ -7,7 +7,7 @@ from teaching.ship import Scout
 def main():
     board = Board()
     board.place(Scout(4, 1))
-    # EDIT A — Try (4, 1) in place of (0, 0).
+    # 练习 A — 把射击目标从 (0, 0) 改为 (4, 1)。
     target = (0, 0)
     result = board.receive_shot(*target)
 

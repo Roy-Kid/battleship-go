@@ -1,4 +1,4 @@
-"""A Board object contains Ship objects."""
+"""在棋盘上放置舰船对象。"""
 from teaching.lab import Lab
 from teaching.board import Board
 from teaching.ship import Scout, Cruiser
@@ -7,7 +7,7 @@ from teaching.ship import Scout, Cruiser
 def main():
     board = Board()
     board.place(Scout(4, 1))
-    # EDIT A — Remove the # to add a Cruiser to the same Board.
+    # 练习 A — 取消注释，在同一个棋盘中增加一艘巡洋舰。
     # board.place(Cruiser(6, 2, vertical=True))
 
     def draw(lab):

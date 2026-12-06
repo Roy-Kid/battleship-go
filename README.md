@@ -1,36 +1,32 @@
-# Battleship Go
+# 海战 Battleship Go
 
-A two-player Pygame game on a 20×20 board. Each player commands five ships.
+两位玩家在 20 × 20 的棋盘上部署各自的五艘舰船。English 是主分支，Chinese 提供中文课程。
 
-## Debug in VS Code
+| 内容 | 入口 |
+|---|---|
+| 成品游戏 | [客户端和服务端](battleship_go/) |
+| HTML 课件和讲稿 | [课件目录](teaching/slides/) |
+| 教师演示代码 | [分课示例](teaching/lessons/) |
+| 学生填空 | [每日练习](teaching/playground/) |
 
-Open this folder, install the recommended Python extensions, and select a Python 3.13 environment. Install once with `python -m pip install -e . -e ./teaching`. Open `teaching/playground/day01.py` and press **F5**. Set a breakpoint on the assignment inside `starting_values` to inspect the position. Use **Current playground · teacher answer** for the reference run. Choose **Local two-player game** to launch the server and both clients. Enter different usernames to join.
+## 在 VS Code 中调试
 
-## Run the game
+打开仓库根目录，安装工作区推荐的 Python 和 Python Debugger 扩展。创建 Python 3.13 虚拟环境，在 VS Code 中选中该解释器，用这个环境的终端安装：
 
-Use Python 3.13. From the repository root, install the game into a virtual environment.
-
-```bash
-python3.13 -m venv .venv
-source .venv/bin/activate
-python -m pip install -e .
-python -m battleship_go.server
+```sh
+python -m pip install -e . -e ./teaching
 ```
 
-On Windows, activate the environment with `.venv\Scripts\activate`. Click **Start** in the server window, then run `python -m battleship_go` in each of two terminals. Enter different usernames. The client defaults to `127.0.0.1:65432`. For LAN play, start the server with `--host 0.0.0.0` and enter the server computer's address in each client. Add `--headless` to run the server in the terminal.
+打开 [第一课练习](teaching/playground/day01.py)，点击起始坐标赋值行左侧设置断点，按 **F5**。调试下拉菜单可切换到「当前练习 · 教师答案」。十课的目标与操作见[课程索引](teaching/README.md)。
 
-Drag your ships and select **Rotate** or press **R** to turn the selected ship. Click **Lock ships** when ready. Both captains lock their fleets before battle. Select **Enemy map** to shoot on your turn. The winner appears after the last enemy ship sinks. Either player can select **New game**.
+## 运行成品游戏
 
-## Project structure
+选择「本地双人对局」并按 F5，同时打开服务端和两个客户端。使用不同的玩家名连接，拖动舰船部署，点击旋转按钮调整方向，锁定后在敌方棋盘上射击。双方同意后可以重新开局。
 
-Ship geometry, board placement and the match state are independent of Pygame. The server owns the match. The client handles input and renders the state visible to its captain. Both use newline-delimited JSON and should come from the same checkout.
+命令行运行 `python -m battleship_go.server`，在服务端窗口点击 Start，再分别运行两次 `python -m battleship_go`。默认地址为 `127.0.0.1:65432`。局域网对局在服务端加 `--host 0.0.0.0`，客户端输入服务端的局域网地址。
 
-Run the original game's tests with `python -m unittest discover -s tests -v`.
+运行成品测试：`python -m unittest discover -s tests -v`。
 
-## Battleship Lab
+## 素材来源
 
-The [ten-lesson Python course](teaching/README.md) is a separate installable project under `teaching/`. It has its own three-ship game, exercises, assets and tests.
-
-## Asset credits
-
-The water tiles come from [Water+ by ninjikin](https://ninjikin.itch.io/water). Ship art comes from the [Sea Warfare set](https://opengameart.org/content/sea-warfare-set-ships-and-more).
+海面使用 [Water+](https://ninjikin.itch.io/water)，舰船来自 [Sea Warfare](https://opengameart.org/content/sea-warfare-set-ships-and-more)。

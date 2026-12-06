@@ -1,4 +1,4 @@
-"""Let the board remember a target and reject a repeat."""
+"""记录目标并拒绝重复射击。"""
 from teaching.lab import Lab
 from teaching.board import Board
 from teaching.ship import Scout
@@ -8,7 +8,7 @@ def main():
     board = Board()
     board.place(Scout(4, 1))
     message = 'Click the same cell twice.'
-    # EDIT B — Change the first recorded target to (0, 1).
+    # 练习 B — 把预先记录的目标改为 (0, 1)。
     board.receive_shot(0, 0)
 
     def shoot(x, y):

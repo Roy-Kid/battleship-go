@@ -1,29 +1,25 @@
-# Day 10 · Testing · Teacher guide
+# 第 10 课 · 测试 · 教师讲稿
 
-Reproduce a counting bug and prove the fix. A regression check records the intended behavior. The shot count must describe accepted shots, including when a request fails.
+重现计数错误，并验证修复结果。回归测试记录预期行为。一次请求被拒绝时，计数只应包含已接受的射击。
 
-Before class, run `python -m teaching.playground.day10 --answer`. Open [the playground](../playground/day10.py), [the task map](../lessons/day10/README.md) and [the slides](day10.html).
+课前用 `python -m teaching.playground.day10 --answer` 运行参考答案。备好[课件](day10.html)、[学生练习](../playground/day10.py)和[分步演示](../lessons/day10/README.md)。
 
-| Minutes | Activity |
+| 时间（分钟） | 活动 |
 |---|---|
-| 0–10 | Demo the reference result and collect predictions. |
-| 10–25 | Trace the example below with the class. |
-| 25–55 | Ask students to fill their first TODO, run it and report the result. |
-| 55–65 | Break. |
-| 65–100 | Complete the remaining TODOs in pairs. Switch driver and observer. |
-| 100–120 | Have learners show one edit and explain one observed result. |
+| 0–10 | 演示参考结果，请学生预测修改后的变化。 |
+| 10–25 | 逐行跟踪下方示例，记录变量的值。 |
+| 25–55 | 学生完成第一处 TODO，按 F5 并对照预期现象。 |
+| 55–65 | 休息。 |
+| 65–100 | 两人一组轮流操作，完成其余任务。 |
+| 100–120 | 每人指出一行代码并解释观察到的结果。 |
 
 ```python
 assert actual == 1, f'Expected 1 shot, got {actual}'
 ```
 
-## Expected observations
+## 检查理解
 
-- **A** The board rejects the repeat, but the assertion sees a count of two.
-- **B** The count is one and the program prints PASS.
+- **A** 棋盘拒绝重复射击，但有缺陷的计数器得到二，断言失败。
+- **B** 计数为一，终端打印 PASS。
 
-Ask the class. Which line is skipped when receive_shot raises an exception?
-
-### Final demo
-
-After the assertion passes, run `python -m teaching.game` and demonstrate the related rule in a match.
+receive_shot 抛出异常时会跳过哪一行？

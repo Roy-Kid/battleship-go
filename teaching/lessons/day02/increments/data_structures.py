@@ -1,6 +1,4 @@
-"""Day 2: predict each result, then run this file. No Pygame required.
-Coordinates in this lesson are zero-based board columns and rows.
-"""
+"""先预测再运行：观察元组、字典、列表和集合。"""
 # Tuple: an ordered sequence whose entries cannot be replaced.
 position = (2, 3)
 print('Tuple:', position, 'x:', position[0], 'y:', position[1])

@@ -1,28 +1,21 @@
-# Day 1 · Data and operations
+# 第 1 课 · 变量与运算
 
-Move, resize and turn a ship. A variable stores a value. An operation computes a new value from existing values.
+移动、缩放并旋转一艘船。变量保存值，表达式用已有的值算出新值。
 
-## Edit and run
+打开 [day01.py](../../playground/day01.py)，设好断点，按 **F5**。也可以运行 `python -m teaching.playground.day01`。
 
-Open [day01.py](../../playground/day01.py). This is the file you edit today.
-
-```bash
-python -m teaching.playground.day01
-```
-
-| TODO | Edit | What you should see |
+| 填空 | 修改 | 预期现象 |
 |---|---|---|
-| A | Change the starting x and y values. | The starting location moves. Larger x moves right, and larger y moves down. |
-| B | Change width and height. | Smaller dimensions draw a smaller sprite. |
-| C | Return angle plus 90 from turn. Press R twice. | Each press applies one quarter-turn. |
+| A | 修改起始位置 x 和 y。 | x 增大时船向右移动，y 增大时船向下移动。 |
+| B | 修改 width 和 height。 | 宽度和高度越小，画出来的船越小。 |
+| C | 在 turn 中返回原角度加 90，然后按两次 R。 | 每按一次 R，船旋转四分之一圈。 |
 
+## 课堂讨论
 
-## Explain what happened
+按 R 和按方向键分别改变了哪些值？
 
-Which value changes when you press R? Which values change when you press an arrow?
+## 分步演示
 
-## Teacher demonstrations
-
-- [01_scene](increments/01_scene.py)
-- [02_transform](increments/02_transform.py)
-- [03_combined](increments/03_combined.py)
+- [绘制海面和舰船，改变起点与绘制顺序](increments/01_scene.py)
+- [比较原图与缩放、旋转后的舰船](increments/02_transform.py)
+- [用方向键移动，R 旋转，加减键缩放，空格复位](increments/03_combined.py)

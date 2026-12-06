@@ -1,4 +1,4 @@
-"""The last new hit on a ship produces a sunk result."""
+"""命中最后一个格子，观察击沉结果。"""
 from teaching.lab import Lab
 from teaching.board import Board
 from teaching.ship import Scout
@@ -6,7 +6,7 @@ from teaching.ship import Scout
 
 def main():
     board = Board()
-    # EDIT C — Change False to True and predict Scout's two new target cells.
+    # 练习 C — 把 False 改为 True，预测侦察舰占据的两个格子。
     board.place(Scout(4, 1, vertical=False))
     message = 'Can you sink Scout in exactly two shots?'
 

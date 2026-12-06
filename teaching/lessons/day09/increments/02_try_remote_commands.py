@@ -1,4 +1,4 @@
-"""Talk to the classroom server using the same operations."""
+"""用相同的操作指挥远程游戏。"""
 import argparse
 from teaching.network import Connection
 from teaching.lessons.day06.practice import training_fleet
@@ -17,7 +17,7 @@ def main():
         session.ready(training_fleet())
         print('Fleet sent. Waiting for my turn...', flush=True)
         wait_for(session, lambda state: state['my_turn'])
-        # EDIT B — Replace (0, 0) with (9, 9). Both partners use the same fleet.
+        # 练习 B — 两位玩家使用相同舰队，把目标改为 (9, 9)。
         target = (0, 0)
         session.attack(*target)
         state = wait_for(session, lambda state: bool(state['shots']))

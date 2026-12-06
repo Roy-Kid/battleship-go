@@ -1,4 +1,4 @@
-"""A small display bug for students to reproduce and fix."""
+"""重现重复射击导致的计数错误。"""
 from teaching.board import Board
 
 
@@ -8,7 +8,7 @@ class ShotCounter:
         self.count = 0
 
     def shoot(self, x, y):
-        # EDIT B — Move this line below receive_shot() so a repeat skips it.
+        # 练习 B — 把计数更新移到 receive_shot 成功返回之后。
         self.count += 1
         self.board.receive_shot(x, y)
 

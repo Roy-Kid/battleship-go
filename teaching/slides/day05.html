@@ -1,31 +1,31 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Day 5 · Encapsulation · Battleship Lab</title>
+<title>第 5 课 · 封装 · 海战实验室</title>
 <link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="lesson.css">
 </head>
 <body>
 <main id="stage">
-<section class="slide cover later-cover" aria-label="Encapsulation"><div class="content"><div><p class="chapter">Lesson 5</p><h1>Encapsulation</h1><p class="lead">Ask the board what a shot did.</p></div><figure><img src="day05_game.png" alt="Lesson reference result"></figure></div><aside>0–10 min. Show the reference run and collect predictions.</aside></section>
-<section class="slide later-slide" aria-label="Read the code"><div class="content"><h2>Read the code</h2><p class="definition">Board.receive_shot validates the target and updates the history. Its shot_result method classifies a new target using the ship cells and previous shots.</p><pre><code>result = board.receive_shot(4, 4)
-print(result[&#x27;kind&#x27;])</code></pre></div><aside>10–25 min. Trace one example together.</aside></section>
-<section class="slide later-slide" aria-label="Open the playground"><div class="content"><h2>Open the playground</h2><p>Edit only the TODOs in <code>playground/day05.py</code>.</p><pre><code>python -m teaching.playground.day05</code></pre></div><aside>Ask students to predict the result before running.</aside></section>
-<section class="slide later-slide" aria-label="Task A"><div class="content"><h2>Task A</h2><p class="edit-card">Find a ship covering the target. Return miss when there is none.</p><details><summary>Check your guess</summary><p>A shot at open water reports miss.</p></details></div><aside>Have pairs compare the actual result with their prediction.</aside></section>
-<section class="slide later-slide" aria-label="Task B"><div class="content"><h2>Task B</h2><p class="edit-card">Count the current cell when deciding whether the ship just sank.</p><details><summary>Check your guess</summary><p>The Scout reports hit, then sunk. The repeated target is rejected.</p></details></div><aside>Have pairs compare the actual result with their prediction.</aside></section>
-<section class="slide later-slide" aria-label="Explain what happened"><div class="content"><h2>Explain what happened</h2><p class="prompt">Why should the interface ask the board instead of editing its shot history?</p></div><aside>100–120 min. Ask every student to point to a line and explain an observed result.</aside></section>
-<div id="footer"><span>Battleship Lab · Day 5</span><span id="page"></span></div>
+<section class="slide cover later-cover" aria-label="封装"><div class="content"><div><p class="chapter">第 5 课</p><h1>封装</h1><p class="lead">向棋盘查询一次射击的结果。</p></div><figure><img src="day05_game.png" alt="本课参考运行结果"></figure></div><aside>0–10 分钟：演示参考结果，请学生预测修改后的变化。</aside></section>
+<section class="slide later-slide" aria-label="读代码"><div class="content"><h2>读代码</h2><p class="definition">receive_shot 验证目标并记录射击。shot_result 根据船的位置和已射击的格子判断结果。</p><pre><code>result = board.receive_shot(4, 4)
+print(result[&#x27;kind&#x27;])</code></pre></div><aside>10–25 分钟：一起逐行分析示例。</aside></section>
+<section class="slide later-slide" aria-label="打开当天的填空文件"><div class="content"><h2>打开当天的填空文件</h2><p>填写这个文件里的 TODO：<code>playground/day05.py</code>.</p><pre><code>python -m teaching.playground.day05</code></pre></div><aside>先记录预测，再运行代码。</aside></section>
+<section class="slide later-slide" aria-label="任务 A"><div class="content"><h2>任务 A</h2><p class="edit-card">检查目标是否被船覆盖，空水面返回 miss。</p><details><summary>查看预期结果</summary><p>向空水面射击得到 miss。</p></details></div><aside>两人一组，把实际结果与预测对照。</aside></section>
+<section class="slide later-slide" aria-label="任务 B"><div class="content"><h2>任务 B</h2><p class="edit-card">判断是否击沉时，把当前命中的格子也算进去。</p><details><summary>查看预期结果</summary><p>连续命中侦察舰得到 hit、sunk；再次射击同一格会被拒绝。</p></details></div><aside>两人一组，把实际结果与预测对照。</aside></section>
+<section class="slide later-slide" aria-label="解释运行结果"><div class="content"><h2>解释运行结果</h2><p class="prompt">为什么要调用棋盘的方法来射击？</p></div><aside>100–120 分钟：请每位学生指出一行代码，解释它如何影响运行结果。</aside></section>
+<div id="footer"><span>海战实验室 · 第 5 课</span><span id="page"></span></div>
 <div id="progress"></div>
-<section class="slide" aria-label="Teacher demonstrations"><div class="content"><h2>Teacher demonstrations</h2><ul><li><a href="../lessons/day05/increments/01_read_the_result.py">01_read_the_result</a></li><li><a href="../lessons/day05/increments/02_try_a_repeat.py">02_try_a_repeat</a></li><li><a href="../lessons/day05/increments/03_sink_the_scout.py">03_sink_the_scout</a></li></ul></div><aside>Open a demonstration in VS Code and press F5.</aside></section>
+<section class="slide" aria-label="教师分步演示"><div class="content"><h2>教师分步演示</h2><ul><li><a href="../lessons/day05/increments/01_read_the_result.py">让棋盘返回射击结果</a></li><li><a href="../lessons/day05/increments/02_try_a_repeat.py">记录目标并拒绝重复射击</a></li><li><a href="../lessons/day05/increments/03_sink_the_scout.py">命中最后一个格子，观察击沉结果</a></li></ul></div><aside>在 VS Code 中打开演示文件，按 F5 运行。</aside></section>
 </main>
-<div id="toolbar" aria-label="Slide controls">
-  <button type="button" id="previous">Previous</button>
-  <button type="button" id="next">Next</button>
-  <button type="button" id="noteButton">Notes</button>
-  <button type="button" id="overviewButton">Overview</button>
-  <button type="button" id="fullButton">Full screen</button>
+<div id="toolbar" aria-label="幻灯片控制">
+  <button type="button" id="previous">上一页</button>
+  <button type="button" id="next">下一页</button>
+  <button type="button" id="noteButton">讲稿</button>
+  <button type="button" id="overviewButton">总览</button>
+  <button type="button" id="fullButton">全屏</button>
 </div>
 <div id="notes" role="status"></div>
 <div id="overview"></div>

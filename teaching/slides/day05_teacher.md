@@ -1,26 +1,26 @@
-# Day 5 · Encapsulation · Teacher guide
+# 第 5 课 · 封装 · 教师讲稿
 
-Ask the board what a shot did. Board.receive_shot validates the target and updates the history. Its shot_result method classifies a new target using the ship cells and previous shots.
+向棋盘查询一次射击的结果。receive_shot 验证目标并记录射击。shot_result 根据船的位置和已射击的格子判断结果。
 
-Before class, run `python -m teaching.playground.day05 --answer`. Open [the playground](../playground/day05.py), [the task map](../lessons/day05/README.md) and [the slides](day05.html).
+课前用 `python -m teaching.playground.day05 --answer` 运行参考答案。备好[课件](day05.html)、[学生练习](../playground/day05.py)和[分步演示](../lessons/day05/README.md)。
 
-| Minutes | Activity |
+| 时间（分钟） | 活动 |
 |---|---|
-| 0–10 | Demo the reference result and collect predictions. |
-| 10–25 | Trace the example below with the class. |
-| 25–55 | Ask students to fill their first TODO, run it and report the result. |
-| 55–65 | Break. |
-| 65–100 | Complete the remaining TODOs in pairs. Switch driver and observer. |
-| 100–120 | Have learners show one edit and explain one observed result. |
+| 0–10 | 演示参考结果，请学生预测修改后的变化。 |
+| 10–25 | 逐行跟踪下方示例，记录变量的值。 |
+| 25–55 | 学生完成第一处 TODO，按 F5 并对照预期现象。 |
+| 55–65 | 休息。 |
+| 65–100 | 两人一组轮流操作，完成其余任务。 |
+| 100–120 | 每人指出一行代码并解释观察到的结果。 |
 
 ```python
 result = board.receive_shot(4, 4)
 print(result['kind'])
 ```
 
-## Expected observations
+## 检查理解
 
-- **A** A shot at open water reports miss.
-- **B** The Scout reports hit, then sunk. The repeated target is rejected.
+- **A** 向空水面射击得到 miss。
+- **B** 连续命中侦察舰得到 hit、sunk；再次射击同一格会被拒绝。
 
-Ask the class. Why should the interface ask the board instead of editing its shot history?
+为什么要调用棋盘的方法来射击？

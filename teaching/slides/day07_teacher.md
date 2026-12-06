@@ -1,26 +1,26 @@
-# Day 7 · Algorithms · Teacher guide
+# 第 7 课 · 算法 · 教师讲稿
 
-Pick an untried target for the computer. Start with all cells. Discard cells in the set of previous targets. Choose from the candidates that remain.
+给电脑选一个尚未射击的目标。遍历所有格子，排除已经射击过的位置，再从候选格子中随机选择。
 
-Before class, run `python -m teaching.playground.day07 --answer`. Open [the playground](../playground/day07.py), [the task map](../lessons/day07/README.md) and [the slides](day07.html).
+课前用 `python -m teaching.playground.day07 --answer` 运行参考答案。备好[课件](day07.html)、[学生练习](../playground/day07.py)和[分步演示](../lessons/day07/README.md)。
 
-| Minutes | Activity |
+| 时间（分钟） | 活动 |
 |---|---|
-| 0–10 | Demo the reference result and collect predictions. |
-| 10–25 | Trace the example below with the class. |
-| 25–55 | Ask students to fill their first TODO, run it and report the result. |
-| 55–65 | Break. |
-| 65–100 | Complete the remaining TODOs in pairs. Switch driver and observer. |
-| 100–120 | Have learners show one edit and explain one observed result. |
+| 0–10 | 演示参考结果，请学生预测修改后的变化。 |
+| 10–25 | 逐行跟踪下方示例，记录变量的值。 |
+| 25–55 | 学生完成第一处 TODO，按 F5 并对照预期现象。 |
+| 55–65 | 休息。 |
+| 65–100 | 两人一组轮流操作，完成其余任务。 |
+| 100–120 | 每人指出一行代码并解释观察到的结果。 |
 
 ```python
 tried = {(0, 0), (1, 0)}
 cell = opponent.choose_target(tried)
 ```
 
-## Expected observations
+## 检查理解
 
-- **A** Previously tried cells are absent from the list.
-- **B** Three different targets print, and the game opens with this opponent.
+- **A** 候选列表只包含尚未射击的格子。
+- **B** 终端显示三个不同的目标，游戏使用这个对手。
 
-Ask the class. What happens if you choose before filtering?
+如果先随机选择再过滤，会遇到什么问题？

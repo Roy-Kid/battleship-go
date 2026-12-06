@@ -1,37 +1,29 @@
-# Day 8 · Serialization
+# 第 8 课 · 序列化
 
-Send coordinates as a JSON message. json.dumps turns Python data into text. json.loads turns that text back into Python data.
+把目标坐标编码成 JSON 消息。json.dumps 把 Python 数据编码成文本，json.loads 将文本还原成数据。
 
-## Edit and run
+打开 [day08.py](../../playground/day08.py)，设好断点，按 **F5**。也可以运行 `python -m teaching.playground.day08`。
 
-Open [day08.py](../../playground/day08.py). This is the file you edit today.
-
-```bash
-python -m teaching.playground.day08
-```
-
-| TODO | Edit | What you should see |
+| 填空 | 修改 | 预期现象 |
 |---|---|---|
-| A | Encode the shot dictionary in pack_shot. | The terminal prints a JSON object. |
-| B | Decode JSON in read_shot and return x and y. | The terminal prints (3, 4). Two radio participants see the same coordinates. |
+| A | 在 pack_shot 中编码射击字典，action 取 attack。 | 终端显示一条 JSON 消息。 |
+| B | 在 read_shot 中解码并返回 x 和 y。 | 终端打印 (3, 4)，收发双方看到同一坐标。 |
 
-### Partner radio
+## 双人实验
 
-Start `python -m teaching.lessons.day08.radio` in a separate terminal. Start the listener first.
+先在独立终端运行 `python -m teaching.lessons.day08.radio`，先启动接收端，再启动发送端。然后逐个运行以下命令。
 
 ```bash
 python -m teaching.playground.day08 --connect 127.0.0.1 --name Bob --listen
 python -m teaching.playground.day08 --connect 127.0.0.1 --name Alice
 ```
 
-The listener waits for one shot. Both students should see coordinates `(3, 4)`.
+## 课堂讨论
 
-## Explain what happened
+接收方需要哪些字段才能知道射击的位置？
 
-Which fields will the receiver need to show the same target?
+## 分步演示
 
-## Teacher demonstrations
-
-- [01_pack_a_shot](increments/01_pack_a_shot.py)
-- [02_read_the_signal](increments/02_read_the_signal.py)
-- [03_radio_a_partner](increments/03_radio_a_partner.py)
+- [把射击命令编码成 JSON](increments/01_pack_a_shot.py)
+- [解码收到的目标坐标](increments/02_read_the_signal.py)
+- [和同学交换 JSON 射击消息](increments/03_radio_a_partner.py)

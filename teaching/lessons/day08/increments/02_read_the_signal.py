@@ -1,9 +1,9 @@
-"""Unpack JSON text into a usable command."""
+"""解码收到的目标坐标。"""
 import json
 
 
 def main():
-    # EDIT B — Change 6 to 8 inside the text. Keep the double quotes.
+    # 练习 B — 保留双引号，把消息里的 6 改为 8。
     signal = '{"action": "attack", "x": 6, "y": 2}'
     command = json.loads(signal)
     target = (command['x'], command['y'])

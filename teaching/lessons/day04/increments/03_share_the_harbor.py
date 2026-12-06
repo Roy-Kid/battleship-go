@@ -1,4 +1,4 @@
-"""Two ships share one board's placement rules."""
+"""让两艘船遵守同一套部署规则。"""
 from teaching.lab import Lab
 from teaching.board import Board
 from teaching.ship import Scout, Cruiser, FLEET
@@ -8,7 +8,7 @@ def main():
     board = Board()
     board.place(Scout(4, 1))
     board.place(Cruiser(6, 2, vertical=True))
-    # EDIT C — Change this to 'Cruiser' to give it the first move.
+    # 练习 C — 把初始选择改为 Cruiser。
     chosen = 'Scout'
     message = 'Predict, then click.'
 
