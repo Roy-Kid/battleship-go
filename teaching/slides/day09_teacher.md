@@ -1,6 +1,6 @@
 # 第 9 课 · 接口 · 教师讲稿
 
-通过本地会话和远程会话下达相同命令。两种会话都提供 ready 和 attack。本地会话直接调用比赛对象，远程会话将命令发送到服务端。
+为舰长提供本地或远程会话。Captain 持有会话。deploy_and_fire 通过同一接口完成部署、等待回合、射击并获取结果。
 
 课前用 `python -m teaching.playground.day09 --answer` 运行参考答案。备好[课件](day09.html)、[学生练习](../playground/day09.py)和[分步演示](../lessons/day09/README.md)。
 
@@ -14,8 +14,10 @@
 | 100–120 | 每人指出一行代码并解释观察到的结果。 |
 
 ```python
-session.ready(fleet)
-session.attack(3, 4)
+session = LocalSession("Alice")
+captain = Captain(session)
+report = captain.deploy_and_fire(Board.random_fleet().ships, (3, 4))
+print(report["kind"])
 ```
 
 ## 检查理解
@@ -23,7 +25,7 @@ session.attack(3, 4)
 - **A** 两种模式都可以提交舰队。
 - **B** 两种模式都能得到同一目标的射击结果。
 
-单人游戏和联机游戏分别在哪里执行规则？
+更换会话对象后，游戏规则在哪里执行？
 
 ## 双人实验
 

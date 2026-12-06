@@ -1,6 +1,6 @@
 # 第 1 课 · 变量与运算 · 教师讲稿
 
-移动、缩放并旋转一艘船。变量保存值，表达式用已有的值算出新值。
+用对象的状态控制舰船。每个 ShipSprite 独立保存位置、尺寸和角度。调用 rotate 会改变接收命令的那个实例。
 
 课前用 `python -m teaching.playground.day01 --answer` 运行参考答案。备好[课件](day01.html)、[学生练习](../playground/day01.py)和[分步演示](../lessons/day01/README.md)。
 
@@ -14,8 +14,10 @@
 | 100–120 | 每人指出一行代码并解释观察到的结果。 |
 
 ```python
-x, y = 200, 180
-angle = angle + 90
+first = ShipSprite(200, 180)
+second = ShipSprite(400, 180)
+first.rotate()
+print(first.angle, second.angle)  # 90 0
 ```
 
 ## 检查理解
@@ -24,4 +26,4 @@ angle = angle + 90
 - **B** 宽度和高度越小，画出来的船越小。
 - **C** 每按一次 R，船旋转四分之一圈。
 
-按 R 和按方向键分别改变了哪些值？
+第一艘船旋转时，第二艘的角度会变吗？

@@ -1,11 +1,20 @@
-"""Translate between Python data and one JSON message."""
+from dataclasses import dataclass
 import json
 
 
-def pack_shot(name, x, y):
-    return json.dumps({'action': 'attack', 'name': name, 'x': x, 'y': y})
+@dataclass
+class Shot:
+    name: str
+    x: int
+    y: int
 
+    def message(self):
+        return {'action': 'attack', 'name': self.name, 'x': self.x, 'y': self.y}
 
-def read_shot(signal):
-    message = json.loads(signal)
-    return message['x'], message['y']
+    def to_json(self):
+        return json.dumps(self.message())
+
+    @classmethod
+    def from_json(cls, signal):
+        message = json.loads(signal)
+        return cls(message['name'], message['x'], message['y'])

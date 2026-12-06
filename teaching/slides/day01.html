@@ -9,9 +9,11 @@
 </head>
 <body>
 <main id="stage">
-<section class="slide cover later-cover" aria-label="变量与运算"><div class="content"><div><p class="chapter">第 1 课</p><h1>变量与运算</h1><p class="lead">移动、缩放并旋转一艘船。</p></div><figure><img src="day01_game.png" alt="本课参考运行结果"></figure></div><aside>0–10 分钟：演示参考结果，请学生预测修改后的变化。</aside></section>
-<section class="slide later-slide" aria-label="读代码"><div class="content"><h2>读代码</h2><p class="definition">变量保存值，表达式用已有的值算出新值。</p><pre><code>x, y = 200, 180
-angle = angle + 90</code></pre></div><aside>10–25 分钟：一起逐行分析示例。</aside></section>
+<section class="slide cover later-cover" aria-label="变量与运算"><div class="content"><div><p class="chapter">第 1 课</p><h1>变量与运算</h1><p class="lead">用对象的状态控制舰船。</p></div><figure><img src="day01_game.png" alt="本课参考运行结果"></figure></div><aside>0–10 分钟：演示参考结果，请学生预测修改后的变化。</aside></section>
+<section class="slide later-slide" aria-label="读代码"><div class="content"><h2>读代码</h2><p class="definition">每个 ShipSprite 独立保存位置、尺寸和角度。调用 rotate 会改变接收命令的那个实例。</p><pre><code>first = ShipSprite(200, 180)
+second = ShipSprite(400, 180)
+first.rotate()
+print(first.angle, second.angle)  # 90 0</code></pre></div><aside>10–25 分钟：一起逐行分析示例。</aside></section>
 <section class="slide " aria-label="语句通常从上往下执行"><div class="content"><h2>语句通常从上往下执行</h2><pre><code>print(&quot;Ready to sail&quot;)
 x = 200
 print(x)
@@ -31,10 +33,10 @@ screen.blit(sea, (0, 0))
 screen.blit(ship, (x, y))
 pygame.display.flip()</code></pre><p>清屏 → 海面 → 舰船 → 显示</p></div><div class="layer-demo"><div class="layer-sea"></div><img id="layerShip" alt="舰船图层"><button id="swapLayers">试试先画船再画海</button><p id="layerResult">舰船在海面上方。</p></div></div></div><aside>46–50 分钟：点击按钮切换图层。海面盖住了背景色，注释掉绘制海面的语句即可查看背景色。</aside></section>
 <section class="slide later-slide" aria-label="打开当天的填空文件"><div class="content"><h2>打开当天的填空文件</h2><p>填写这个文件里的 TODO：<code>playground/day01.py</code>.</p><pre><code>python -m teaching.playground.day01</code></pre></div><aside>先记录预测，再运行代码。</aside></section>
-<section class="slide later-slide" aria-label="任务 A"><div class="content"><h2>任务 A</h2><p class="edit-card">修改起始位置 x 和 y。</p><details><summary>查看预期结果</summary><p>x 增大时船向右移动，y 增大时船向下移动。</p></details></div><aside>两人一组，把实际结果与预测对照。</aside></section>
-<section class="slide later-slide" aria-label="任务 B"><div class="content"><h2>任务 B</h2><p class="edit-card">修改 width 和 height。</p><details><summary>查看预期结果</summary><p>宽度和高度越小，画出来的船越小。</p></details></div><aside>两人一组，把实际结果与预测对照。</aside></section>
-<section class="slide later-slide" aria-label="任务 C"><div class="content"><h2>任务 C</h2><p class="edit-card">在 turn 中返回原角度加 90，然后按两次 R。</p><details><summary>查看预期结果</summary><p>每按一次 R，船旋转四分之一圈。</p></details></div><aside>两人一组，把实际结果与预测对照。</aside></section>
-<section class="slide later-slide" aria-label="解释运行结果"><div class="content"><h2>解释运行结果</h2><p class="prompt">按 R 和按方向键分别改变了哪些值？</p></div><aside>100–120 分钟：请每位学生指出一行代码，解释它如何影响运行结果。</aside></section>
+<section class="slide later-slide" aria-label="任务 A"><div class="content"><h2>任务 A</h2><p class="edit-card">在 PracticeShip.__init__ 中修改初始坐标。</p><details><summary>查看预期结果</summary><p>x 增大时船向右移动，y 增大时船向下移动。</p></details></div><aside>两人一组，把实际结果与预测对照。</aside></section>
+<section class="slide later-slide" aria-label="任务 B"><div class="content"><h2>任务 B</h2><p class="edit-card">把选好的宽度与高度传给构造方法。</p><details><summary>查看预期结果</summary><p>宽度和高度越小，画出来的船越小。</p></details></div><aside>两人一组，把实际结果与预测对照。</aside></section>
+<section class="slide later-slide" aria-label="任务 C"><div class="content"><h2>任务 C</h2><p class="edit-card">在 rotate 中将 self.angle 增加 90，然后按两次 R。</p><details><summary>查看预期结果</summary><p>每按一次 R，船旋转四分之一圈。</p></details></div><aside>两人一组，把实际结果与预测对照。</aside></section>
+<section class="slide later-slide" aria-label="解释运行结果"><div class="content"><h2>解释运行结果</h2><p class="prompt">第一艘船旋转时，第二艘的角度会变吗？</p></div><aside>100–120 分钟：请每位学生指出一行代码，解释它如何影响运行结果。</aside></section>
 <div id="footer"><span>海战实验室 · 第 1 课</span><span id="page"></span></div><div id="progress"></div><section class="slide" aria-label="教师分步演示"><div class="content"><h2>教师分步演示</h2><ul><li><a href="../lessons/day01/increments/01_scene.py">绘制海面和舰船，改变起点与绘制顺序</a></li><li><a href="../lessons/day01/increments/02_transform.py">比较原图与缩放、旋转后的舰船</a></li><li><a href="../lessons/day01/increments/03_combined.py">用方向键移动，R 旋转，加减键缩放，空格复位</a></li></ul></div><aside>在 VS Code 中打开演示文件，按 F5 运行。</aside></section>
 </main>
 <nav id="toolbar" aria-label="演示控制"><button id="previous" aria-label="上一页">←</button><button id="next" aria-label="下一页">→</button><button id="noteButton">讲稿 N</button><button id="overviewButton">总览 O</button><button id="fullButton">全屏 F</button></nav><div id="notes" aria-live="polite"></div><div id="overview" aria-label="课件总览"></div><script>const SEA_SOURCE='../assets/sea.png';const SHIP_SOURCE='../assets/ship.png';

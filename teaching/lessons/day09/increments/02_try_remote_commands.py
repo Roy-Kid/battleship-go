@@ -2,7 +2,7 @@
 import argparse
 from teaching.network import Connection
 from teaching.lessons.day06.practice import training_fleet
-from teaching.lessons.day09.scene import wait_for
+from teaching.lessons.day09.solution import Captain
 
 
 def main():
@@ -13,16 +13,11 @@ def main():
     args = parser.parse_args()
     session = Connection(args.host, args.port, args.name or input('Captain name: ').strip())
     try:
-        wait_for(session, lambda state: state['phase'] == 'placement')
-        session.ready(training_fleet())
-        print('Fleet sent. Waiting for my turn...', flush=True)
-        wait_for(session, lambda state: state['my_turn'])
         # 练习 B — 两位玩家使用相同舰队，把目标改为 (9, 9)。
         target = (0, 0)
-        session.attack(*target)
-        state = wait_for(session, lambda state: bool(state['shots']))
+        report = Captain(session).deploy_and_fire(training_fleet(), target)
         print('Remote session')
-        print('Target:', target, 'Report:', state['shots'])
+        print('Target:', target, 'Report:', report)
         input('Wait for your partner to finish. Press Enter to leave. ')
     except (ValueError, RuntimeError) as error:
         parser.exit(1, f'{error}\n')

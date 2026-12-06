@@ -9,13 +9,16 @@
 </head>
 <body>
 <main id="stage">
-<section class="slide cover lesson-cover" aria-label="测试"><div class="content"><h1>测试</h1><p class="lead">重现计数错误，并验证修复结果。</p></div><aside>0–10 分钟：演示参考结果，请学生预测修改后的变化。</aside></section>
-<section class="slide later-slide" aria-label="读代码"><div class="content"><h2>读代码</h2><p class="definition">回归测试记录预期行为。一次请求被拒绝时，计数只应包含已接受的射击。</p><pre><code>assert actual == 1, f&#x27;Expected 1 shot, got {actual}&#x27;</code></pre></div><aside>10–25 分钟：一起逐行分析示例。</aside></section>
+<section class="slide cover lesson-cover" aria-label="测试"><div class="content"><h1>测试</h1><p class="lead">用测试对象验证射击计数器。</p></div><aside>0–10 分钟：演示参考结果，请学生预测修改后的变化。</aside></section>
+<section class="slide later-slide" aria-label="读代码"><div class="content"><h2>读代码</h2><p class="definition">每个 RepeatShotTest 使用独立的计数器。测试连续向同一格射击两次，再检查有效次数。</p><pre><code>class RepeatShotTest(TestCase):
+    # setUp 连续两次向同一格射击。
+    def test_count(self):
+        self.assertEqual(self.counter.count, 1)</code></pre></div><aside>10–25 分钟：一起逐行分析示例。</aside></section>
 <section class="slide later-slide" aria-label="打开当天的填空文件"><div class="content"><h2>打开当天的填空文件</h2><p>填写这个文件里的 TODO：<code>playground/day10.py</code>.</p><pre><code>python -m teaching.playground.day10</code></pre></div><aside>先记录预测，再运行代码。</aside></section>
-<section class="slide later-slide" aria-label="任务 A"><div class="content"><h2>任务 A</h2><p class="edit-card">先写断言，检查一次有效射击后计数是否为一。</p><details><summary>查看预期结果</summary><p>棋盘拒绝重复射击，但有缺陷的计数器得到二，断言失败。</p></details></div><aside>两人一组，把实际结果与预测对照。</aside></section>
-<section class="slide later-slide" aria-label="任务 B"><div class="content"><h2>任务 B</h2><p class="edit-card">把计数更新放在 receive_shot 成功返回之后。</p><details><summary>查看预期结果</summary><p>计数为一，终端打印 PASS。</p></details></div><aside>两人一组，把实际结果与预测对照。</aside></section>
+<section class="slide later-slide" aria-label="任务 A"><div class="content"><h2>任务 A</h2><p class="edit-card">在 test_count 中断言 self.counter.count 等于一。</p><details><summary>查看预期结果</summary><p>棋盘拒绝重复射击，但有缺陷的计数器得到二，断言失败。</p></details></div><aside>两人一组，把实际结果与预测对照。</aside></section>
+<section class="slide later-slide" aria-label="任务 B"><div class="content"><h2>任务 B</h2><p class="edit-card">棋盘接受射击后再增加计数。</p><details><summary>查看预期结果</summary><p>计数为一，终端打印 PASS。</p></details></div><aside>两人一组，把实际结果与预测对照。</aside></section>
 <section class="slide later-slide" aria-label="一起运行"><div class="content"><h2>一起运行</h2><p>参照<a href="../lessons/day10/README.md">课堂运行命令</a>.</p></div><aside>课前准备好独立服务端或课程完整游戏。</aside></section>
-<section class="slide later-slide" aria-label="解释运行结果"><div class="content"><h2>解释运行结果</h2><p class="prompt">receive_shot 抛出异常时会跳过哪一行？</p></div><aside>100–120 分钟：请每位学生指出一行代码，解释它如何影响运行结果。</aside></section>
+<section class="slide later-slide" aria-label="解释运行结果"><div class="content"><h2>解释运行结果</h2><p class="prompt">哪个对象拒绝重复射击？哪个对象负责检查计数？</p></div><aside>100–120 分钟：请每位学生指出一行代码，解释它如何影响运行结果。</aside></section>
 <div id="footer"><span>海战实验室 · 第 10 课</span><span id="page"></span></div>
 <div id="progress"></div>
 <section class="slide" aria-label="教师分步演示"><div class="content"><h2>教师分步演示</h2><ul><li><a href="../lessons/day10/increments/01_predict_a_result.py">把对射击结果的预测写成断言</a></li><li><a href="../lessons/day10/increments/02_find_a_bug.py">重现重复射击导致的计数错误</a></li><li><a href="../lessons/day10/increments/check_game.py">在双人演示前检验游戏规则</a></li></ul></div><aside>在 VS Code 中打开演示文件，按 F5 运行。</aside></section>

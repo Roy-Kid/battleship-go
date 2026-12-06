@@ -1,21 +1,19 @@
 """第 8 课 · 把目标坐标编码成 JSON 消息。"""
 import json
 
-from teaching.lessons.day08 import solution
-from teaching.lessons.day08.scene import configure, show
+from teaching.lessons.day08.solution import Shot
 from teaching.lesson import run
+from teaching.lessons.day08.scene import configure, show
 
 
-def pack_shot(name, x, y):
-    # TODO A: 在 pack_shot 中编码射击字典，action 取 attack。
-    raise NotImplementedError('TODO A: 在 pack_shot 中编码射击字典，action 取 attack。')
+class PracticeShot(Shot):
+    def to_json(self):
+        raise NotImplementedError('TODO A: 用 json.dumps 编码玩家、动作和坐标。')
 
-
-def read_shot(signal):
-    # TODO B: 在 read_shot 中解码并返回 x 和 y。
-    raise NotImplementedError('TODO B: 在 read_shot 中解码并返回 x 和 y。')
+    @classmethod
+    def from_json(cls, signal):
+        raise NotImplementedError('TODO B: 解析 JSON，再用 cls 创建射击对象。')
 
 
 if __name__ == '__main__':
-    run(show, (pack_shot, read_shot), (solution.pack_shot, solution.read_shot),
-        configure=configure)
+    run(show, PracticeShot, Shot, configure=configure)

@@ -1,8 +1,9 @@
-"""One possible fleet."""
+from teaching.board import Board
+from teaching.ship import Cruiser, Scout
 
 
-def make_fleet():
-    position = (3, 2)
-    cruiser = {'position': position, 'length': 3, 'vertical': True}
-    scout = {'position': (6, 5), 'length': 2, 'vertical': False}
-    return [cruiser, scout]
+class StartingBoard(Board):
+    def __init__(self):
+        super().__init__()
+        self.place(Cruiser(3, 2, vertical=True))
+        self.place(Scout(6, 5))

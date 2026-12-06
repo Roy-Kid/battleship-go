@@ -5,7 +5,8 @@ import argparse
 import socket
 import threading
 
-from teaching.network import send_message, receive_message
+from teaching.lessons.day08.solution import Shot
+from teaching.network import receive_message, send_message
 
 
 class Radio:
@@ -25,8 +26,8 @@ class Radio:
         self.stream.close()
         self.socket.close()
 
-    def send(self, data):
-        send_message(self.stream, data)
+    def send(self, shot):
+        send_message(self.stream, shot.message())
 
     def listen(self, handle_message):
         def read():
@@ -40,10 +41,6 @@ class Radio:
 
     def reply(self):
         return receive_message(self.stream)
-
-def shot(name, x, y):
-    # READ C — This dictionary is sent as JSON by radio.send().
-    return {'action': 'attack', 'name': name, 'x': x, 'y': y}
 
 
 def show(message):
@@ -63,7 +60,7 @@ def main():
     try:
         with Radio(args.host, args.port) as radio:
             if args.once is not None:
-                radio.send(shot(args.name, *args.once))
+                radio.send(Shot(args.name, *args.once))
                 while True:
                     reply = radio.reply()
                     if reply['kind'] in ('ack', 'error'):
@@ -72,7 +69,7 @@ def main():
             radio.listen(show)
             print('Type two coordinates like 4 1, or q to quit.')
             # 练习 C — 把首次发送的坐标改为 (6, 2)。
-            radio.send(shot(args.name, 4, 1))
+            radio.send(Shot(args.name, 4, 1))
             while True:
                 line = input('Radio> ').strip()
                 if line.lower() == 'q':
@@ -82,7 +79,7 @@ def main():
                 except ValueError:
                     print('Type exactly two whole numbers, separated by a space.')
                 else:
-                    radio.send(shot(args.name, x, y))
+                    radio.send(Shot(args.name, x, y))
     except (EOFError, KeyboardInterrupt):
         pass
     except OSError as error:

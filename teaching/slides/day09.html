@@ -9,14 +9,16 @@
 </head>
 <body>
 <main id="stage">
-<section class="slide cover later-cover" aria-label="接口"><div class="content"><div><p class="chapter">第 9 课</p><h1>接口</h1><p class="lead">通过本地会话和远程会话下达相同命令。</p></div><figure><img src="day09_game.png" alt="本课参考运行结果"></figure></div><aside>0–10 分钟：演示参考结果，请学生预测修改后的变化。</aside></section>
-<section class="slide later-slide" aria-label="读代码"><div class="content"><h2>读代码</h2><p class="definition">两种会话都提供 ready 和 attack。本地会话直接调用比赛对象，远程会话将命令发送到服务端。</p><pre><code>session.ready(fleet)
-session.attack(3, 4)</code></pre></div><aside>10–25 分钟：一起逐行分析示例。</aside></section>
+<section class="slide cover later-cover" aria-label="接口"><div class="content"><div><p class="chapter">第 9 课</p><h1>接口</h1><p class="lead">为舰长提供本地或远程会话。</p></div><figure><img src="day09_game.png" alt="本课参考运行结果"></figure></div><aside>0–10 分钟：演示参考结果，请学生预测修改后的变化。</aside></section>
+<section class="slide later-slide" aria-label="读代码"><div class="content"><h2>读代码</h2><p class="definition">Captain 持有会话。deploy_and_fire 通过同一接口完成部署、等待回合、射击并获取结果。</p><pre><code>session = LocalSession(&quot;Alice&quot;)
+captain = Captain(session)
+report = captain.deploy_and_fire(Board.random_fleet().ships, (3, 4))
+print(report[&quot;kind&quot;])</code></pre></div><aside>10–25 分钟：一起逐行分析示例。</aside></section>
 <section class="slide later-slide" aria-label="打开当天的填空文件"><div class="content"><h2>打开当天的填空文件</h2><p>填写这个文件里的 TODO：<code>playground/day09.py</code>.</p><pre><code>python -m teaching.playground.day09</code></pre></div><aside>先记录预测，再运行代码。</aside></section>
-<section class="slide later-slide" aria-label="任务 A"><div class="content"><h2>任务 A</h2><p class="edit-card">在 lock_fleet 中调用会话的 ready 方法。</p><details><summary>查看预期结果</summary><p>两种模式都可以提交舰队。</p></details></div><aside>两人一组，把实际结果与预测对照。</aside></section>
-<section class="slide later-slide" aria-label="任务 B"><div class="content"><h2>任务 B</h2><p class="edit-card">在 fire 中调用会话的 attack 方法。</p><details><summary>查看预期结果</summary><p>两种模式都能得到同一目标的射击结果。</p></details></div><aside>两人一组，把实际结果与预测对照。</aside></section>
+<section class="slide later-slide" aria-label="任务 A"><div class="content"><h2>任务 A</h2><p class="edit-card">通过 self.session 提交舰队，等待己方回合。</p><details><summary>查看预期结果</summary><p>两种模式都可以提交舰队。</p></details></div><aside>两人一组，把实际结果与预测对照。</aside></section>
+<section class="slide later-slide" aria-label="任务 B"><div class="content"><h2>任务 B</h2><p class="edit-card">射击并等待报告，返回本次射击结果。</p><details><summary>查看预期结果</summary><p>两种模式都能得到同一目标的射击结果。</p></details></div><aside>两人一组，把实际结果与预测对照。</aside></section>
 <section class="slide later-slide" aria-label="一起运行"><div class="content"><h2>一起运行</h2><p>参照<a href="../lessons/day09/README.md">课堂运行命令</a>.</p></div><aside>课前准备好独立服务端或课程完整游戏。</aside></section>
-<section class="slide later-slide" aria-label="解释运行结果"><div class="content"><h2>解释运行结果</h2><p class="prompt">单人游戏和联机游戏分别在哪里执行规则？</p></div><aside>100–120 分钟：请每位学生指出一行代码，解释它如何影响运行结果。</aside></section>
+<section class="slide later-slide" aria-label="解释运行结果"><div class="content"><h2>解释运行结果</h2><p class="prompt">更换会话对象后，游戏规则在哪里执行？</p></div><aside>100–120 分钟：请每位学生指出一行代码，解释它如何影响运行结果。</aside></section>
 <div id="footer"><span>海战实验室 · 第 9 课</span><span id="page"></span></div>
 <div id="progress"></div>
 <section class="slide" aria-label="教师分步演示"><div class="content"><h2>教师分步演示</h2><ul><li><a href="../lessons/day09/increments/01_try_local_commands.py">用会话接口指挥本地游戏</a></li><li><a href="../lessons/day09/increments/02_try_remote_commands.py">用相同的操作指挥远程游戏</a></li></ul></div><aside>在 VS Code 中打开演示文件，按 F5 运行。</aside></section>

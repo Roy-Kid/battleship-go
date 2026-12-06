@@ -1,22 +1,20 @@
 """第 1 课 · 移动、缩放并旋转一艘船。"""
-
-from teaching.lessons.day01 import solution
-from teaching.lessons.day01.scene import show
+from teaching.lessons.day01.solution import ShipSprite
 from teaching.lesson import run
+from teaching.lessons.day01.scene import show
 
 
-def starting_values():
-    x, y = 200, 180
-    # TODO A: 修改起始位置 x 和 y。
-    width, height = 60, 120
-    # TODO B: 修改 width 和 height。
-    return x, y, width, height
+class PracticeShip(ShipSprite):
+    def __init__(self):
+        # TODO A: 修改起始位置。
+        x, y = 200, 180
+        # TODO B: 修改舰船尺寸。
+        super().__init__(x, y, width=60, height=120)
 
-
-def turn(angle):
-    # TODO C: 在 turn 中返回原角度加 90，然后按两次 R。
-    raise NotImplementedError('TODO C: 在 turn 中返回原角度加 90，然后按两次 R。')
+    def rotate(self):
+        # TODO C: 将这艘船的角度增加 90 度。
+        raise NotImplementedError('TODO C: self.angle += 90')
 
 
 if __name__ == '__main__':
-    run(show, (starting_values, turn), (solution.starting_values, solution.turn))
+    run(show, PracticeShip, ShipSprite)

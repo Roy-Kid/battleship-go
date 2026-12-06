@@ -1,7 +1,7 @@
 """绘制海面和舰船，改变起点与绘制顺序。"""
 import pygame
 
-
+from teaching.lessons.day01.solution import ShipSprite
 from teaching.window import Window
 
 
@@ -16,17 +16,15 @@ def main():
     ship = window.image('ship.png')
 
     # [Focus 2] The coordinates give the ship's top-left corner.
-    x = 200
-    y = 180
+    model = ShipSprite(x=200, y=180)
     background = (15, 60, 85)
 
     def draw(_events):
-        nonlocal x
-        x = x + 1  # Move one pixel to the right on each frame.
+        model.move(1, 0)  # Move one pixel to the right on each frame.
         # [Focus 3] Swap the two blit lines and see which image covers the other.
         screen.fill(background)
         screen.blit(sea, (0, 0))
-        screen.blit(ship, (x, y))
+        screen.blit(ship, (model.x, model.y))
 
     window.run(draw)
 

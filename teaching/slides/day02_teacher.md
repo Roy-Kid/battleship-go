@@ -1,6 +1,6 @@
 # 第 2 课 · 数据结构 · 教师讲稿
 
-用元组、字典和列表描述舰队。元组保存一对坐标，字典为每个字段命名，列表将多条记录放在一起。
+用舰船对象组建舰队。Board 容纳舰船。每艘船知道自己的位置、朝向和占用的格子。Board.place 负责检查能否部署。
 
 课前用 `python -m teaching.playground.day02 --answer` 运行参考答案。备好[课件](day02.html)、[学生练习](../playground/day02.py)和[分步演示](../lessons/day02/README.md)。
 
@@ -14,9 +14,10 @@
 | 100–120 | 每人指出一行代码并解释观察到的结果。 |
 
 ```python
-position = (2, 3)
-cruiser = {'position': position, 'length': 3, 'vertical': False}
-fleet = [cruiser]
+board = Board()
+cruiser = Cruiser(3, 2, vertical=True)
+board.place(cruiser)
+print(cruiser.cells())
 ```
 
 ## 检查理解
@@ -25,4 +26,4 @@ fleet = [cruiser]
 - **B** 船占据的三个格子向下排列。
 - **C** 画面中出现两艘船。
 
-在代码中分别指出一个元组、一个字典键和一个列表元素。
+哪个对象知道巡洋舰的长度？哪个对象检查舰船能否放在这里？

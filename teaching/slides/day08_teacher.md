@@ -1,6 +1,6 @@
 # 第 8 课 · 序列化 · 教师讲稿
 
-把目标坐标编码成 JSON 消息。json.dumps 把 Python 数据编码成文本，json.loads 将文本还原成数据。
+通过无线电传输 Shot 对象。Shot 保存发送者和目标坐标。to_json 将它编码为文本，类方法 from_json 从文本创建一个新的 Shot。
 
 课前用 `python -m teaching.playground.day08 --answer` 运行参考答案。备好[课件](day08.html)、[学生练习](../playground/day08.py)和[分步演示](../lessons/day08/README.md)。
 
@@ -14,8 +14,9 @@
 | 100–120 | 每人指出一行代码并解释观察到的结果。 |
 
 ```python
-message = {'action': 'attack', 'name': 'Alice', 'x': 3, 'y': 4}
-print(json.dumps(message))
+shot = Shot("Alice", 3, 4)
+received = Shot.from_json(shot.to_json())
+print(received.name, received.x, received.y)
 ```
 
 ## 检查理解
@@ -23,7 +24,7 @@ print(json.dumps(message))
 - **A** 终端显示一条 JSON 消息。
 - **B** 终端打印 (3, 4)，收发双方看到同一坐标。
 
-接收方需要哪些字段才能知道射击的位置？
+两个不同的 Shot 对象怎样表示同一个目标？
 
 ## 双人实验
 
